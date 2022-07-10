@@ -28,8 +28,6 @@ public:
 
     typedef std::shared_ptr<TInternalImageData<T>> SPtr;
 
-    TInternalImageData(const T & d);
-
     TInternalImageData(InternalImageData::SPtr d);
 
     unsigned width() const override;
@@ -40,9 +38,9 @@ public:
 
     const unsigned char * data() const override;
 
-    inline void set(const T & d);
+    const T & cget() const;
 
-    inline T & get();
+    const T & get();
 };
 
 class EmptyInternalImageData : public InternalImageData {
@@ -72,17 +70,29 @@ public:
 
     unsigned spectrum() const { return m_data->spectrum(); }
 
-    template<class T>
-    inline void operator=(const T & d) { _from(d); }
+    inline bool empty() const {
+        return width()*height()*spectrum() == 0;
+    }
+
+//    template<class T>
+//    inline void operator=(const T & d) { _from(d); }
+
+//    template<class T>
+//    inline operator T&() const { return get<T>(); }
 
     template<class T>
-    inline operator T&() const { return _to<T>(); }
+    const T & cget() const {
+        if (typename TInternalImageData<T>::SPtr p = std::dynamic_pointer_cast<TInternalImageData<T> >(m_data))
+            return p->cget();
 
-private:
-    mutable InternalImageData::SPtr m_data;
+        //automatic copy from previous type
+        TInternalImageData<T> * ptr = new TInternalImageData<T>(m_data);
+        m_data=InternalImageData::SPtr(ptr);
+        return ptr->cget();
+    }
 
     template<class T>
-    T & _to() const {
+    T & get() {
         if (typename TInternalImageData<T>::SPtr p = std::dynamic_pointer_cast<TInternalImageData<T> >(m_data))
             return p->get();
 
@@ -92,14 +102,19 @@ private:
         return ptr->get();
     }
 
-    template<class T>
-    inline void _from(const T & img) {
-        if (typename TInternalImageData<T>::SPtr p = std::dynamic_pointer_cast<TInternalImageData<T> >(m_data))
-            p->set(img);
+//    template<class T>
+//    inline void from(const T & img) {
+//        if (typename TInternalImageData<T>::SPtr p = std::dynamic_pointer_cast<TInternalImageData<T> >(m_data))
+//            p->set(img);
 
-        //automatic conversion to another type
-        m_data=InternalImageData::SPtr(new TInternalImageData<T>(img));
-    }
+//        //automatic conversion to another type
+//        m_data=InternalImageData::SPtr(new TInternalImageData<T>(img));
+//    }
+
+private:
+    mutable InternalImageData::SPtr m_data;
+
+
 
 };
 
