@@ -30,9 +30,9 @@ public:
         c_scheduler.addInput(&d_scheduler);
         c_scheduler.addCallback([=]() { display(); });
 
-//        glutInitWindowSize(800, 600);
-//        glutCreateWindow("glut buffer");
-//        glutHideWindow();
+        glutInitWindowSize(800, 600);
+        glutCreateWindow("glut buffer");
+        glutHideWindow();
     }
 
     void display(void) {
