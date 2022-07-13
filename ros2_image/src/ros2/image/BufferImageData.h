@@ -1,16 +1,10 @@
 #pragma once
 
-#define GL_GLEXT_PROTOTYPES 1
-#include <GL/gl.h>
-#include <GL/glu.h>
-#include <GL/glut.h>
-#include <GL/glext.h>
-
 #include <ros2/image/ImageData.h>
 
 namespace ros2::image {
 
-struct OpenGLBuffer {
+struct BufferImageData {
     std::vector<unsigned char> m_data;
     unsigned m_width;
     unsigned m_height;
@@ -18,12 +12,12 @@ struct OpenGLBuffer {
 };
 
 template<>
-class TInternalImageData<OpenGLBuffer> : public image::InternalImageData {
+class TInternalImageData<BufferImageData> : public image::InternalImageData {
 public:
 
-    typedef OpenGLBuffer T;
+    typedef BufferImageData T;
 
-    typedef std::shared_ptr<TInternalImageData<OpenGLBuffer> > SPtr;
+    typedef std::shared_ptr<TInternalImageData<BufferImageData> > SPtr;
 
     TInternalImageData(InternalImageData::SPtr d) {
         m_opengl.m_width = d->width();

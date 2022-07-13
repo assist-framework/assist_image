@@ -7,7 +7,7 @@
 #include <GL/glext.h>
 #include <assert.h>
 
-#include <ros2/image/gl/GlImageData.h>
+#include <ros2/image/BufferImageData.h>
 #include <ros2/flow/data/DataCallback.h>
 #include <ros2/flow/BaseObject.h>
 
@@ -37,14 +37,13 @@ public:
 
     void display(void) {
         if (glGetGraphicsResetStatus() != GL_NO_ERROR) {
-            std::cout << "POPO3 " << std::endl;
             serr << "Error with openGL context" << sendl;
             return;
         }
 
         glFlush();
 
-        OpenGLBuffer & buffer = d_image.beginEdit()->get<OpenGLBuffer>();
+        BufferImageData & buffer = d_image.beginEdit()->get<BufferImageData>();
 
         GLint viewport[4];
         glGetIntegerv( GL_VIEWPORT, viewport );
