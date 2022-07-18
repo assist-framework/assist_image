@@ -4,7 +4,7 @@
 namespace ros2::image::qt {
 
 int regimageWidgets = flow::qt::DataWidgetFactory::RegisterClass()
-.add<Data<ImageData> , QImageWidget>()
+.add<DataImage , QImageWidget>()
 ;
 
 }

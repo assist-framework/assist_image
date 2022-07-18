@@ -17,13 +17,13 @@ class GLImageRendering : public flow::BaseObject {
 public:
 
     Data<unsigned> d_scheduler;
-    Data< image::ImageData > d_image;
+    DataImage d_image;
 
     flow::DataCallback c_scheduler;
 
     GLImageRendering()
     : d_scheduler(initData(&d_scheduler, "scheduler", "Scheduler"))
-    , d_image(initData(&d_image, "image", "Image loaded")) {
+    , d_image("image", "Image loaded",this) {
 
         d_scheduler.setOption(flow::DataOption::IN);
 
@@ -43,7 +43,7 @@ public:
 
         glFlush();
 
-        BufferImageData & buffer = d_image.beginEdit()->get<BufferImageData>();
+        BufferImageData & buffer = d_image.beginEdit<BufferImageData>();
 
         GLint viewport[4];
         glGetIntegerv( GL_VIEWPORT, viewport );
