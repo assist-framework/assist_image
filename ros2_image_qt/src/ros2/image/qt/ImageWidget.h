@@ -44,9 +44,9 @@ public:
 //        ImageData::SPtr img_copy = data_img->copy();
 
         QImage::Format format;
-        if (data_img.spectrum() == 1) format = QImage::Format_Grayscale8;
-        else if (data_img.spectrum() == 3) format = QImage::Format_RGB888;
-        else if (data_img.spectrum() == 4) format = QImage::Format_RGBA8888;
+        if (data_img.channels() == 1) format = QImage::Format_Grayscale8;
+        else if (data_img.channels() == 3) format = QImage::Format_RGB888;
+        else if (data_img.channels() == 4) format = QImage::Format_RGBA8888;
         else format = QImage::Format_ARGB32;
 
 //        Format_RGB888
