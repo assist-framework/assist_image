@@ -36,7 +36,7 @@ public:
 
         if (data_img == NULL) return;
 
-        if (data_img->width()*data_img->height()== 0) return;
+        if (data_img->empty()) return;
 
 //        QImage::Format format = getFormat<T>();
 

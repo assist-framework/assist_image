@@ -1,6 +1,7 @@
 #pragma once
 
 #include <ros2/image/ImageData.h>
+#include <vector>
 
 namespace ros2::image {
 
@@ -9,6 +10,7 @@ struct BufferImageData {
     unsigned m_width;
     unsigned m_height;
     unsigned m_channel;
+    unsigned m_depth;
 };
 
 template<>
@@ -37,6 +39,8 @@ public:
     unsigned height() const override { return m_opengl.m_height; }
 
     unsigned channels() const override { return m_opengl.m_channel; }
+
+    unsigned depth() const override { return m_opengl.m_depth; }
 
     const unsigned char * data() const override { return m_opengl.m_data.data(); }
 

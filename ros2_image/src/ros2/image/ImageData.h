@@ -5,6 +5,7 @@
 #include <cstring>
 #include <ros2/flow/data/Data.h>
 #include <ros2/flow/BaseObject.h>
+#include <ros2/flow/type/Quat.h>
 
 namespace ros2::image {
 
@@ -18,7 +19,14 @@ public:
 
     virtual unsigned channels() const = 0;
 
+    virtual unsigned depth() const = 0;
+
     virtual const unsigned char * data() const = 0;
+
+    inline const unsigned char * data(unsigned i)
+    {
+        return data() + i*width()*height()*channels();
+    }
 
     inline bool empty() {
         return width()*height()*channels() == 0;
@@ -33,6 +41,7 @@ public:
     unsigned width() const { return 0; }
     unsigned height() const { return 0; }
     unsigned channels() const { return 0; }
+    unsigned depth() const { return 0; }
     const unsigned char * data() const { return NULL; }
     SPtr copy() const { return NULL; }
 
@@ -58,6 +67,8 @@ public:
 
     unsigned channels() const override;
 
+    unsigned depth() const override;
+
     const unsigned char * data() const override;
 
     const T & cget() const;
@@ -65,6 +76,20 @@ public:
     const T & get();
 
     virtual InternalImageData::SPtr copy() const override;
+};
+
+class VolumeImageTransform {
+public:
+    void setPos(const Vector3 & p) { m_position = p; }
+
+    void setScale(const Vector3 & s) { m_scale = s; }
+
+    void setOrientation(const Quat & q) { m_orientation = q; }
+
+private:
+    Vector3 m_position;
+    Vector3 m_scale;
+    Quat m_orientation;
 };
 
 inline std::istream& operator >> ( std::istream& in, InternalImageData::SPtr & ) { return in; }
@@ -82,6 +107,7 @@ public:
 
     DataImage(const std::string & name, const std::string & help, flow::BaseObject * o)
     : flow::BaseData(name,help,o)
+    , m_link(NULL)
     , m_local(false) {
         this->m_value = image::EmptyInternalImageData::get();
     }
