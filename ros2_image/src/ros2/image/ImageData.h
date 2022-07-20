@@ -6,6 +6,7 @@
 #include <ros2/flow/data/Data.h>
 #include <ros2/flow/BaseObject.h>
 #include <ros2/flow/type/Quat.h>
+#include <ros2/flow/type/Vec.h>
 
 namespace ros2::image {
 
@@ -86,11 +87,39 @@ public:
 
     void setOrientation(const Quat & q) { m_orientation = q; }
 
+    Vector3 getPos() const { return m_position; }
+
+    Vector3 getScale() const { return m_scale; }
+
+    Quat getOrientation() const { return m_orientation; }
+
 private:
     Vector3 m_position;
     Vector3 m_scale;
     Quat m_orientation;
+
+
 };
+
+inline std::istream& operator >> ( std::istream& in, VolumeImageTransform & data)
+{
+    Vec3d pose;
+    Vec3d scale;
+    Quat orientation;
+
+    in >> pose >> scale >> orientation;
+
+    data.setOrientation(orientation);
+    data.setPos(pose);
+    data.setScale(scale);
+
+    return in;
+}
+
+inline std::ostream& operator << (std::ostream& out, const VolumeImageTransform & data)
+{
+    return  out << data.getPos() << data.getScale() << data.getOrientation();
+}
 
 inline std::istream& operator >> ( std::istream& in, InternalImageData::SPtr & ) { return in; }
 
