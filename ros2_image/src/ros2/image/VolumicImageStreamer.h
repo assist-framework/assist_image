@@ -73,10 +73,15 @@ public:
             InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
             if(!inputImage->depth()) return;
             ++m_imageId;
-            m_imageId = m_imageId % (d_range.getValue()[1]-d_range.getValue()[0]+1);
+            if((d_range.getValue()[1]-d_range.getValue()[0]+1) <= 0 )
+                m_imageId = 0;
+            else
+                m_imageId = m_imageId % (d_range.getValue()[1]-d_range.getValue()[0]+1);
+
+
 
             BufferImageData outBuff;
-            create2DBufferFromVolume(inputImage,outBuff,d_range.getValue().min() + m_imageId);
+            create2DBufferFromVolume(inputImage,outBuff,d_range.getValue()[0] + m_imageId);
 
             d_imageOut.beginEdit<BufferImageData>() = outBuff;
             d_imageOut.endEdit();
