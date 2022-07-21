@@ -48,6 +48,8 @@ public:
             InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
             if(!inputImage->depth()) return;
             d_range.beginEdit()->setInterval(0,inputImage->depth()-1,1);
+            if(d_range.getValue().getValue() > d_range.getValue().max() || d_range.getValue().getValue() < d_range.getValue().min())
+                d_range.beginEdit()->setVal(0,0.0);
             d_range.beginEdit()->setVal(0.0);
             BufferImageData outBuff;
             create2DBufferFromVolume(inputImage,outBuff,m_imageId);

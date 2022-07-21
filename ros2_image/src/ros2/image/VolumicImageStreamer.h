@@ -51,11 +51,15 @@ public:
             InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
             if(!inputImage->depth()) return;
 
+
             d_range.beginEdit()->setMin(0);
             d_range.beginEdit()->setMax(inputImage->depth()-1);
 
-            d_range.beginEdit()->setVal(0,0.0);
-            d_range.beginEdit()->setVal(1,inputImage->depth()-1);
+            //Keep old parameters
+            if(d_range.getValue()[0] > d_range.getValue().max() || d_range.getValue()[0] < d_range.getValue().min())
+                d_range.beginEdit()->setVal(0,0.0);
+            if(d_range.getValue()[1] > d_range.getValue().max() || d_range.getValue()[1] < d_range.getValue().min())
+                d_range.beginEdit()->setVal(1,inputImage->depth()-1);
 
 
 
