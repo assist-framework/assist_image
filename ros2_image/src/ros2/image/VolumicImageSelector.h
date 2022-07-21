@@ -19,7 +19,7 @@ namespace ros2::image {
 class VolumicImageSelector : public flow::BaseObject {
 public:
 
-    Data<flow::Range1> d_range;
+    Data<flow::intRange1> d_range;
     image::DataImage d_imageIn;
     image::DataImage d_imageOut;
 

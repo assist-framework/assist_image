@@ -7,6 +7,7 @@
 #include <ros2/image/ImageData.h>
 #include <ros2/image/BufferImageData.h>
 #include <ros2/flow/type/Quat.h>
+#include <ros2/flow/data/RangeData.h>
 
 
 namespace ros2::image {
@@ -18,6 +19,7 @@ namespace ros2::image {
 class VolumicImageStreamer : public flow::BaseObject {
 public:
 
+    Data<flow::intRange2> d_range;
     Data<unsigned> d_scheduler;
     image::DataImage d_imageIn;
     image::DataImage d_imageOut;
@@ -33,10 +35,12 @@ public:
     */
     VolumicImageStreamer()
     : d_scheduler(initData(&d_scheduler,"scheduler","scheduler"))
+    , d_range(initData(&d_range,"range","scheduler"))
     , d_imageIn("imageIn", "Volumic image input",this)
     , d_imageOut("imageOut", "2D image output",this)
     {
         m_imageId = 0;
+        d_range.setOption(0);
 
         d_imageIn.setOption(flow::DataOption::IN|flow::DataOption::NO_SAVE);
         d_imageOut.setOption(flow::DataOption::OUT|flow::DataOption::NO_SAVE);
@@ -47,6 +51,13 @@ public:
             InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
             if(!inputImage->depth()) return;
 
+            d_range.beginEdit()->setMin(0);
+            d_range.beginEdit()->setMax(inputImage->depth()-1);
+
+            d_range.beginEdit()->setVal(0,0.0);
+            d_range.beginEdit()->setVal(1,inputImage->depth()-1);
+
+
 
             BufferImageData outBuff;
             create2DBufferFromVolume(inputImage,outBuff,m_imageId);
@@ -56,16 +67,16 @@ public:
 
         });
 
-        c_scheduler.addInput(&d_scheduler);
+        c_scheduler.addInputs({&d_scheduler});
         c_scheduler.addCallback([=](){
 
             InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
             if(!inputImage->depth()) return;
             ++m_imageId;
-            m_imageId = m_imageId % inputImage->depth();
+            m_imageId = m_imageId % (d_range.getValue()[1]-d_range.getValue()[0]+1);
 
             BufferImageData outBuff;
-            create2DBufferFromVolume(inputImage,outBuff,m_imageId);
+            create2DBufferFromVolume(inputImage,outBuff,d_range.getValue().min() + m_imageId);
 
             d_imageOut.beginEdit<BufferImageData>() = outBuff;
             d_imageOut.endEdit();
