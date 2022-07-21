@@ -41,6 +41,7 @@ public:
 
         d_imageIn.setOption(flow::DataOption::IN|flow::DataOption::NO_SAVE);
         d_imageOut.setOption(flow::DataOption::OUT|flow::DataOption::NO_SAVE);
+        d_range.setOption(0);
 
         c_imageInput.addInput(&d_imageIn);
         c_imageInput.addCallback([=](){

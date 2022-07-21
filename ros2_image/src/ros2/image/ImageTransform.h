@@ -50,7 +50,7 @@ namespace ros2::image {
 
     inline std::ostream& operator << (std::ostream& out, const ImageTransform & data)
     {
-        return  out << data.getPos() << data.getScale() << data.getOrientation();
+        return  out << data.getPos()<<' ' << data.getScale()<<' ' << data.getOrientation();
     }
 
 
