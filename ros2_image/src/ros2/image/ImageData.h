@@ -161,6 +161,7 @@ public:
         return m_link!=NULL;
     }
 
+    /*
     bool acceptInput(DDGNode * in) override {
         if (! (m_option&flow::DataOption::IN)) return false;
         if (m_link != NULL) return false;
@@ -171,7 +172,7 @@ public:
         return false;
     }
 
-    bool acceptOutput(DDGNode * /*out*/) override {
+    bool acceptOutput(DDGNode * ) override {
         //if (m_output.find(out) != m_output.cend()) return false;
         //return out->acceptInput(this);
         return true;
@@ -204,6 +205,34 @@ public:
             notify_disconnect(m_link);
             m_link = NULL;
         }
+    }*/
+
+    virtual bool doAddInput(BaseData * in) override {
+        if (! (hasOption(flow::DataOption::IN))) return false;
+        if (m_link != NULL) return false;
+//        if (! (d->m_option&flow::DataOption::OUT)) return false;
+//        if (DataImage* d  = dynamic_cast<DataImage*>(in)) {
+//            return true;
+//        }
+
+        if (DataImage* data = dynamic_cast<DataImage*>(in)) {
+            m_link = data;
+            m_local = false;
+//            notify_connect(m_link);
+//            notifyEndEdit();
+            return true;
+        }
+        return false;
+    }
+
+    virtual bool doDelInput(BaseData * in) override {
+        if (m_link == in) {
+            m_value = m_link->getBaseValue()->copy();
+//            notify_disconnect(m_link);
+            m_link = NULL;
+            return true;
+        }
+        return false;
     }
 
     void notifyEndEdit() override {
