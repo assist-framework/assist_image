@@ -19,7 +19,7 @@ class QImageWidget : public QLabel {
     Q_OBJECT
 public:
 
-    typedef flow::Data<ImageData> MyData;
+    typedef DataImage MyData;
 
     QImageWidget(flow::qt::DataWidget * parent,const MyData& /*data*/)
     : QLabel(parent)
@@ -32,9 +32,11 @@ public:
     }
 
     void readFromData(const MyData& data) {
-        const ImageData & data_img = data.getValue();
+        const InternalImageData::SPtr & data_img = data.getBaseValue();
 
-        if (data_img.width()*data_img.height()== 0) return;
+        if (data_img == NULL) return;
+
+        if (data_img->empty()) return;
 
 //        QImage::Format format = getFormat<T>();
 
@@ -44,18 +46,18 @@ public:
 //        ImageData::SPtr img_copy = data_img->copy();
 
         QImage::Format format;
-        if (data_img.spectrum() == 1) format = QImage::Format_Grayscale8;
-        else if (data_img.spectrum() == 3) format = QImage::Format_RGB888;
-        else if (data_img.spectrum() == 4) format = QImage::Format_RGBA8888;
+        if (data_img->channels() == 1) format = QImage::Format_Grayscale8;
+        else if (data_img->channels() == 3) format = QImage::Format_RGB888;
+        else if (data_img->channels() == 4) format = QImage::Format_RGBA8888;
         else format = QImage::Format_ARGB32;
 
 //        Format_RGB888
 //        std::cout << "DEPTH = " << img_copy.spectrum() << std::endl;;
 
         QPixmap p;
-        p.convertFromImage(QImage (data_img.data(),
-                                   data_img.width(),
-                                   data_img.height(),
+        p.convertFromImage(QImage (data_img->data(),
+                                   data_img->width(),
+                                   data_img->height(),
                                    format));
 
         setPixmap(p);
