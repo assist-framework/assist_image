@@ -19,8 +19,8 @@ namespace ros2::image {
 class VolumicImageStreamer : public flow::BaseObject {
 public:
 
-    Data<flow::intRange2> d_range;
     Data<unsigned> d_scheduler;
+    Data<flow::intRange2> d_range;
     image::DataImage d_imageIn;
     image::DataImage d_imageOut;
 
