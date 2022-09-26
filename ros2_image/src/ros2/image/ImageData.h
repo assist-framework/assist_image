@@ -107,7 +107,7 @@ public:
         if (typename TInternalImageData<T>::SPtr p = std::dynamic_pointer_cast<TInternalImageData<T> >(currentValue))
             return p->cget();
 
-        std::cout << this->getOwner()->getName() << " starts conversion" << std::endl;
+//        std::cout << this->getOwner()->getName() << " starts conversion" << std::endl;
 
         //automatic copy from previous type
         TInternalImageData<T> * image = new TInternalImageData<T>(currentValue);
@@ -132,7 +132,7 @@ public:
         if (typename TInternalImageData<T>::SPtr p = std::dynamic_pointer_cast<TInternalImageData<T> >(currentValue))
             return p->get();
 
-        std::cout << "BEGIN EDIT CONVERSION NO LINK" << std::endl;
+//        std::cout << "BEGIN EDIT CONVERSION NO LINK" << std::endl;
 
         //automatic copy from previous type
         TInternalImageData<T> * image = new TInternalImageData<T>(currentValue);
@@ -243,7 +243,7 @@ public:
     InternalImageData::SPtr getBaseValue() const {
         if (m_link) {
             if (m_local) {
-                std::cout << this->getOwner()->getName() << " gives local image" << std::endl;
+//                std::cout << this->getOwner()->getName() << " gives local image" << std::endl;
                 return m_value;
             } else return m_link->getBaseValue();
         }
