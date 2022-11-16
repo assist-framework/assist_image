@@ -5,7 +5,6 @@
 namespace ros2::flow::visual {
 
 int imageWidgets = WidgetFactory::RegisterClass()
-.add<flow::DataNode<ros2::image::BaseImageData>, ImageDataWidget<ros2::image::BaseImageData> >()
 .add<flow::DataNode<ros2::image::BufferImageData>, ImageDataWidget<ros2::image::BufferImageData> >()
         ;
 

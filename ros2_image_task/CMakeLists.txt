@@ -16,8 +16,9 @@ file(GLOB_RECURSE SOURCE_FILES
 )
 
 find_package(ros2_flow REQUIRED)
+find_package(ros2_image_data REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
-target_link_libraries(${PROJECT_NAME} ros2_flow)
+target_link_libraries(${PROJECT_NAME} ros2_flow ros2_image_data)
 
 create_package()

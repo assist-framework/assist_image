@@ -1,13 +1,8 @@
 #pragma once
 
-#include <ros2/flow/BaseObject.h>
-#include <ros2/flow/data/DataCallback.h>
-#include <ros2/flow/data/RangeData.h>
-#include <ros2/flow/helper/FileRepository.h>
-#include <ros2/flow/data/DataFileName.h>
+#include <ros2/flow/model/Base.h>
+#include <ros2/flow/model/TaskNode.h>
 #include <ros2/image/ImageData.h>
-#include <ros2/image/BufferImageData.h>
-#include <ros2/flow/type/Quat.h>
 
 
 namespace ros2::image {
@@ -16,16 +11,12 @@ namespace ros2::image {
 * \class VTKDicomLoader
 * \brief For Dicom files streaming
 */
-class VolumicImageSelector : public flow::BaseObject {
+class VolumicImageSelector : public flow::TaskNode {
 public:
 
-    Data<flow::intRange1> d_range;
-    image::DataImage d_imageIn;
-    image::DataImage d_imageOut;
-
-    DataCallback c_imageInput;
-    DataCallback c_scheduler;
-
+    flow::Params<unsigned> d_id;
+    flow::DataLinkIn<BufferImageData> d_imageIn;
+    flow::DataLinkOut<BufferImageData> d_imageOut;
 
 
     /*!
@@ -33,62 +24,70 @@ public:
     * \brief default constructor
     */
     VolumicImageSelector()
-    : d_range(initData(&d_range,"range","scheduler"))
-    , d_imageIn("imageIn", "Volumic image input",this)
-    , d_imageOut("imageOut", "2D image output",this)
+    : d_id(initParams(&d_id,(unsigned) 1,"id","Image id"))
+    , d_imageIn(initLink(&d_imageIn,"imageIn", "Volumic image input"))
+    , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
-        m_imageId = 0;
+        d_imageIn.addOption(flow::LinkOption::REQUIRED);
+        d_imageOut.addOption(flow::LinkOption::REQUIRED);
 
-        d_imageIn.setOption(flow::DataOption::IN|flow::DataOption::NO_SAVE);
-        d_imageOut.setOption(flow::DataOption::OUT|flow::DataOption::NO_SAVE);
-        d_range.setOption(0);
-
-        c_imageInput.addInput(&d_imageIn);
-        c_imageInput.addCallback([=](){
-            InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
-            if(!inputImage->depth()) return;
-            d_range.beginEdit()->setInterval(0,inputImage->depth()-1,1);
-            if(d_range.getValue().getValue() > d_range.getValue().max() || d_range.getValue().getValue() < d_range.getValue().min())
-                d_range.beginEdit()->setVal(0,0.0);
-            d_range.beginEdit()->setVal(0.0);
-            BufferImageData outBuff;
-            create2DBufferFromVolume(inputImage,outBuff,m_imageId);
-
-            d_imageOut.beginEdit<BufferImageData>() = outBuff;
-            d_imageOut.endEdit();
-
-        });
-
-        c_scheduler.addInput(&d_range);
-        c_scheduler.addCallback([=](){
-
-            InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
-            if(!inputImage->depth()) return;
-
-            BufferImageData outBuff;
-            create2DBufferFromVolume(inputImage,outBuff,d_range.getValue().getValue());
-
-            d_imageOut.beginEdit<BufferImageData>() = outBuff;
-            d_imageOut.endEdit();
-
-        });
+        d_id.addCallback([=](){
+             this->execute();
+         });
     }
 
-    inline static void create2DBufferFromVolume(InternalImageData::SPtr in, BufferImageData & out, unsigned i )
+//        c_imageInput.addInput(&d_imageIn);
+//        c_imageInput.addCallback([=](){
+//            InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
+//            if(!inputImage->depth()) return;
+//            d_range.beginEdit()->setInterval(0,inputImage->depth()-1,1);
+//            if(d_range.getValue().getValue() > d_range.getValue().max() || d_range.getValue().getValue() < d_range.getValue().min())
+//                d_range.beginEdit()->setVal(0,0.0);
+//            d_range.beginEdit()->setVal(0.0);
+//            BufferImageData outBuff;
+//            create2DBufferFromVolume(inputImage,outBuff,m_imageId);
+//
+//            d_imageOut.beginEdit<BufferImageData>() = outBuff;
+//            d_imageOut.endEdit();
+//
+//        });
+//
+//        c_scheduler.addInput(&d_range);
+//        c_scheduler.addCallback([=](){
+//
+//            InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
+//            if(!inputImage->depth()) return;
+//
+//            BufferImageData outBuff;
+//            create2DBufferFromVolume(inputImage,outBuff,d_range.getValue().getValue());
+//
+//            d_imageOut.beginEdit<BufferImageData>() = outBuff;
+//            d_imageOut.endEdit();
+//
+//        });
+//    }
+
+
+    virtual void execute() override
     {
-        out.m_width   = in->width();
-        out.m_height  = in->height();
-        out.m_channel = in->channels();
-        out.m_depth = 1;
+        auto imageIn = d_imageIn->getValue();
+        std::vector<unsigned char > temp;
 
+        unsigned id = std::max(std::min(d_id.getValue(),d_imageIn->getValue().depth()),(unsigned) 1);
+        if(id == 0)
+        {
+            d_imageOut->setValue(BufferImageData(0,0,0,0,temp));
+            return;
+        };
 
-        unsigned nbuchar = out.m_width*out.m_height*out.m_channel;
-        out.m_data.resize(nbuchar);
+        unsigned nbuchar = imageIn.width()*imageIn.height()*imageIn.channels();
+        temp.resize(nbuchar);
 
-        memcpy(out.m_data.data(), in->data(i), nbuchar*sizeof(unsigned char));
+        memcpy(temp.data(),imageIn.data(id-1), nbuchar*sizeof(unsigned char));
+        d_imageOut->setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
+
     }
 
-    unsigned m_imageId;
 };
 
 }
