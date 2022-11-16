@@ -5,7 +5,8 @@
 
 namespace ros2::image {
 
-int DataIntClass = flow::RegisterObject("EmptyImage").add<flow::DataNode<BufferImageData> >();
+int DataIntClass = flow::RegisterObject("BufferImage")
+        .add<flow::DataNode<BufferImageData> >();
 
 
 }

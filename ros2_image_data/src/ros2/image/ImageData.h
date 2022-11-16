@@ -9,17 +9,20 @@
 
 namespace ros2::image {
 
-class BaseImageData {
+class BaseImageData  {
 public:
-    virtual unsigned width() const = 0;
+    virtual unsigned width() const {return 0;};
 
-    virtual unsigned height() const = 0;
+    virtual unsigned height() const {return 0;};
 
-    virtual unsigned channels() const = 0;
+    virtual unsigned channels() const {return 0;};
 
-    virtual unsigned depth() const = 0;
+    virtual unsigned depth() const {return 0;};
 
-    virtual const unsigned char * data() const = 0;
+    virtual const unsigned char * data() const
+    {
+        return NULL;
+    };
 
     inline const unsigned char * data(unsigned i)
     {
@@ -44,7 +47,21 @@ public:
     const unsigned char * data() const { return m_data.data(); }
 
 
-    BufferImageData() : m_width(0), m_height(0), m_channel(0), m_depth(0){};
+    BufferImageData() : m_width(0), m_height(0), m_channel(0), m_depth(0)
+    {
+        m_width = 500;
+        m_height = 500;
+        m_channel = 1;
+        m_depth = 1;
+
+        unsigned nbuchar = m_width*m_height*m_channel*m_depth;
+        m_data.resize(nbuchar);
+        for(unsigned i=0; i<nbuchar; i++)
+        {
+            m_data[i] = std::rand();
+        }
+
+    };
     BufferImageData(BufferImageData & in) : m_width(in.m_width), m_height(in.m_height), m_channel(in.m_channel), m_depth(in.m_depth)
     {
         if(in.empty()) return;
