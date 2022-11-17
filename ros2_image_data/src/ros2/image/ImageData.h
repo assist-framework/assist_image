@@ -43,7 +43,7 @@ public:
     {
         m_width = 5;
         m_height = 5;
-        m_channel = 1;
+        m_channel = 3;
         m_depth = 3;
 
         unsigned nbuchar = m_width*m_height*m_channel*m_depth;
@@ -75,13 +75,14 @@ public:
     const unsigned char * data(unsigned i) const { return BaseImageData::data(i); }
 
 
-    inline BufferImageData& operator = (const BufferImageData in)
+    inline BufferImageData& operator = (const BufferImageData& in)
     {
         m_width=in.m_width;
         m_height=in.m_height;
         m_channel=in.m_channel;
         m_depth=in.m_depth;
-        m_data = in.m_data;
+		m_data=in.m_data;
+		return *this;
     }
 
     friend inline std::istream& operator >> ( std::istream& in, BufferImageData & dataImage )
@@ -90,6 +91,8 @@ public:
         in >> dataImage.m_height;
         in >> dataImage.m_channel;
         in >> dataImage.m_depth;
+		unsigned char space;
+        in >> space;
 
         unsigned nbuchar = dataImage.m_width*dataImage.m_height*dataImage.m_channel*dataImage.m_depth;
 
@@ -114,8 +117,8 @@ public:
         for(unsigned i=0; i<dataImage.m_data.size(); i++)
         {
             out << dataImage.m_data[i];
-            if(i!=(dataImage.m_data.size()-1))
-                out << " ";
+//            if(i!=(dataImage.m_data.size()-1))
+//                out << " ";
         }
 
         return out;

@@ -14,7 +14,7 @@ public:
 
     void draw(float width, float height) override {
 
-        if(height == -1)
+        if(height < 0.0)
             height = width/((float)m_data->getValue().width())*m_data->getValue().height();
 
         const unsigned char* image_data = m_data->getValue().data();
@@ -40,8 +40,8 @@ public:
         glBindTexture(GL_TEXTURE_2D, image_texture);
 
         // Setup filtering parameters for display
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); // This is required on WebGL for non power-of-two textures
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); // Same
 

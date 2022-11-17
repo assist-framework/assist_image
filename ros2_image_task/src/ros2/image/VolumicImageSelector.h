@@ -32,49 +32,23 @@ public:
         d_imageOut.addOption(flow::LinkOption::REQUIRED);
 
         d_id.addCallback([=](){
-             this->execute();
+			if((!d_imageIn.isSatisfied()) || (!d_imageOut.isSatisfied()))
+			{
+				std::cout<<"Link option not satisfied !!"<<std::endl;
+				return;
+			}
+		 	this->execute();
          });
     }
 
-//        c_imageInput.addInput(&d_imageIn);
-//        c_imageInput.addCallback([=](){
-//            InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
-//            if(!inputImage->depth()) return;
-//            d_range.beginEdit()->setInterval(0,inputImage->depth()-1,1);
-//            if(d_range.getValue().getValue() > d_range.getValue().max() || d_range.getValue().getValue() < d_range.getValue().min())
-//                d_range.beginEdit()->setVal(0,0.0);
-//            d_range.beginEdit()->setVal(0.0);
-//            BufferImageData outBuff;
-//            create2DBufferFromVolume(inputImage,outBuff,m_imageId);
-//
-//            d_imageOut.beginEdit<BufferImageData>() = outBuff;
-//            d_imageOut.endEdit();
-//
-//        });
-//
-//        c_scheduler.addInput(&d_range);
-//        c_scheduler.addCallback([=](){
-//
-//            InternalImageData::SPtr inputImage = d_imageIn.getBaseValue();
-//            if(!inputImage->depth()) return;
-//
-//            BufferImageData outBuff;
-//            create2DBufferFromVolume(inputImage,outBuff,d_range.getValue().getValue());
-//
-//            d_imageOut.beginEdit<BufferImageData>() = outBuff;
-//            d_imageOut.endEdit();
-//
-//        });
-//    }
-
-
     virtual void execute() override
     {
+
         auto imageIn = d_imageIn->getValue();
         std::vector<unsigned char > temp;
 
         unsigned id = std::max(std::min(d_id.getValue(),d_imageIn->getValue().depth()),(unsigned) 1);
-        if(id == 0)
+        if(d_imageIn->getValue().depth() == 0)
         {
             d_imageOut->setValue(BufferImageData(0,0,0,0,temp));
             return;
