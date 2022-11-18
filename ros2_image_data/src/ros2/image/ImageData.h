@@ -122,9 +122,7 @@ public:
 
         for(unsigned i=0; i<dataImage.m_data.size(); i++)
         {
-            out << (unsigned) dataImage.m_data[i];
-            if(i!=(dataImage.m_data.size()-1))
-                out << " ";
+            out <<  dataImage.m_data[i];
         }
 
         return out;
