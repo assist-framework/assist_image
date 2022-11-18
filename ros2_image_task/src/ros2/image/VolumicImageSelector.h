@@ -25,7 +25,7 @@ public:
     */
     VolumicImageSelector()
     : d_id(initParams(&d_id,(unsigned) 1,"id","Image id"))
-    , d_imageIn(initLink(&d_imageIn,"imageIn", "Volumic image input"))
+    , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
         d_imageIn.addOption(flow::LinkOption::REQUIRED);
@@ -54,7 +54,7 @@ public:
             return;
         };
 
-        unsigned nbuchar = imageIn.width()*imageIn.height()*imageIn.channels();
+        unsigned nbuchar = imageIn.width()*imageIn.height()*imageIn.channels()*1;
         temp.resize(nbuchar);
 
         memcpy(temp.data(),imageIn.data(id-1), nbuchar*sizeof(unsigned char));

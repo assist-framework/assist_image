@@ -6,6 +6,7 @@
 #include <ros2/flow/model/DataNode.h>
 #include <ros2/flow/type/Quat.h>
 #include <ros2/flow/type/Vec.h>
+#include <time.h>
 
 namespace ros2::image {
 
@@ -46,6 +47,8 @@ public:
         m_channel = 3;
         m_depth = 3;
 
+        std::srand(time(NULL));
+
         unsigned nbuchar = m_width*m_height*m_channel*m_depth;
         m_data.resize(nbuchar);
         for(unsigned i=0; i<nbuchar; i++)
@@ -55,7 +58,8 @@ public:
 
     };
 
-    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data) : m_width(width), m_height(height), m_channel(channel), m_depth(depth), m_data(data){};
+    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data) : m_width(width), m_height(height), m_channel(channel), m_depth(depth), m_data(data)
+    {    };
 
     BufferImageData(const BufferImageData & in) : m_width(in.m_width), m_height(in.m_height), m_channel(in.m_channel), m_depth(in.m_depth)
     {
@@ -82,7 +86,9 @@ public:
         m_channel=in.m_channel;
         m_depth=in.m_depth;
 		m_data=in.m_data;
-		return *this;
+        return *this;
+
+
     }
 
     friend inline std::istream& operator >> ( std::istream& in, BufferImageData & dataImage )
@@ -116,9 +122,9 @@ public:
 
         for(unsigned i=0; i<dataImage.m_data.size(); i++)
         {
-            out << dataImage.m_data[i];
-//            if(i!=(dataImage.m_data.size()-1))
-//                out << " ";
+            out << (unsigned) dataImage.m_data[i];
+            if(i!=(dataImage.m_data.size()-1))
+                out << " ";
         }
 
         return out;
