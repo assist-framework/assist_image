@@ -44,7 +44,7 @@ public:
     {
         m_width = 5;
         m_height = 5;
-        m_channel = 3;
+        m_channel  = 1;
         m_depth = 3;
 
         std::srand(time(NULL));
