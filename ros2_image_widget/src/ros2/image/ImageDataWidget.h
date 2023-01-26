@@ -10,13 +10,14 @@ template < class T>
 class ImageDataWidget : public WidgetData {
 public:
 
-    ImageDataWidget(flow::DataNode<T> * p) : m_data(p) {}
+    ImageDataWidget(BaseDataContainer  * p) { m_data = dynamic_cast<flow::DataNode<T> *>(p);}
 
     void draw(float width, float height) override {
 
         if(height < 0.0)
             height = width/((float)m_data->getValue().width())*m_data->getValue().height();
 
+		if(m_data->getValue().empty()) return;
         const unsigned char* image_data = m_data->getValue().data();
         if (image_data == NULL)
             return;
