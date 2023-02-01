@@ -61,6 +61,13 @@ public:
     BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data) : m_width(width), m_height(height), m_channel(channel), m_depth(depth), m_data(data)
     {    };
 
+    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,unsigned char * data) : m_width(width), m_height(height), m_channel(channel), m_depth(depth)
+    {
+        unsigned nbuchar = m_width*m_height*m_channel*m_depth;
+        m_data.resize(nbuchar);
+
+        memcpy(m_data.data(), data, nbuchar*sizeof(unsigned char));  };
+
     BufferImageData(const BufferImageData & in) : m_width(in.m_width), m_height(in.m_height), m_channel(in.m_channel), m_depth(in.m_depth)
     {
         if(in.empty()) return;
@@ -76,6 +83,7 @@ public:
     unsigned depth() const { return m_depth; }
 //    unsigned empty() const { return  BaseImageData::empty(); }
     const unsigned char * data() const { return m_data.data(); }
+    const std::vector<unsigned char> & dataVector() const { return m_data; }
     const unsigned char * data(unsigned i) const { return BaseImageData::data(i); }
 
 
