@@ -63,7 +63,8 @@ public:
 #if defined(GL_UNPACK_ROW_LENGTH) && !defined(__EMSCRIPTEN__)
         glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
 #endif
-		glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
+		glPixelStorei(GL_UNPACK_ALIGNMENT, m_data->getValue().channels()),
+
 
         glTexImage2D(GL_TEXTURE_2D, 0, imageType8, m_data->getValue().width(), m_data->getValue().height(), 0, imageType, GL_UNSIGNED_BYTE, image_data);
 

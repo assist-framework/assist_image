@@ -35,9 +35,7 @@ public:
 
     void update(const BaseImageData* in) override
 	{
-		std::cout<<"TOTO"<<std::endl;
         if (!m_data.getOwner()->linksSatisfied()) return;
-		std::cout<<"TOTO2"<<std::endl;
 
 		m_data->beginEdit().copyFrom(in->width(),in->height(),in->channels(),in->depth(),in->data());
 		m_data->endEdit();
