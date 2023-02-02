@@ -10,7 +10,11 @@ template < class T>
 class ImageDataWidget : public WidgetData {
 public:
 
-    ImageDataWidget(BaseDataContainer  * p) { m_data = dynamic_cast<flow::DataNode<T> *>(p);}
+    ImageDataWidget(BaseDataContainer  * p)
+	{
+		m_data = dynamic_cast<flow::DataNode<T> *>(p);
+		glGenTextures(1, &m_image_texture);
+	}
 
     void draw(float width, float height) override {
 
@@ -18,8 +22,7 @@ public:
             height = width/((float)m_data->getValue().width())*m_data->getValue().height();
 
 		if(m_data->getValue().empty()) return;
-        const unsigned char* image_data = m_data->getValue().data();
-        if (image_data == NULL)
+        if (m_data->getValue().data() == NULL)
             return;
 
         GLenum imageType;
@@ -46,9 +49,7 @@ public:
         }
 
         // Create a OpenGL texture identifier
-        GLuint image_texture;
-        glGenTextures(1, &image_texture);
-        glBindTexture(GL_TEXTURE_2D, image_texture);
+        glBindTexture(GL_TEXTURE_2D, m_image_texture);
 
         // Setup filtering parameters for display
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
@@ -61,19 +62,22 @@ public:
 
         // Upload pixels into texture
 #if defined(GL_UNPACK_ROW_LENGTH) && !defined(__EMSCRIPTEN__)
-        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) m_data->getValue().width());
+        glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) m_data->getValue().height());
 #endif
-		glPixelStorei(GL_UNPACK_ALIGNMENT, m_data->getValue().channels()),
+		glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
+
+		glTexImage2D(GL_TEXTURE_2D, 0, imageType8, m_data->getValue().width(), m_data->getValue().height(), 0, imageType, GL_UNSIGNED_BYTE, m_data->getValue().data());
+
+		ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
+		glBindTexture(GL_TEXTURE_2D, 0);
 
 
-        glTexImage2D(GL_TEXTURE_2D, 0, imageType8, m_data->getValue().width(), m_data->getValue().height(), 0, imageType, GL_UNSIGNED_BYTE, image_data);
-
-        ImGui::Image((void*)(intptr_t)image_texture, ImVec2(width, height));
-
-    }
+	}
 
 private:
     flow::DataNode<T> * m_data;
+	GLuint m_image_texture;
 };
 
 
