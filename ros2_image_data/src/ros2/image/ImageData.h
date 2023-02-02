@@ -12,15 +12,15 @@ namespace ros2::image {
 
 class BaseImageData {
 public:
-    virtual unsigned width() const = 0;
+    virtual unsigned width() const {return 0;} ;
 
-    virtual unsigned height() const = 0;
+    virtual unsigned height() const {return 0;} ;
 
-    virtual unsigned channels() const = 0;
+    virtual unsigned channels() const {return 0;} ;
 
-    virtual unsigned depth() const = 0;
+    virtual unsigned depth() const {return 0;} ;
 
-    virtual const unsigned char * data() const = 0;
+    virtual const unsigned char * data() const { return NULL; };
 
     virtual const unsigned char * data(unsigned i) const
     {
@@ -30,6 +30,8 @@ public:
     inline bool empty() const {
         return width()*height()*channels() == 0;
     }
+
+	virtual inline void copyFrom(unsigned width,unsigned height,unsigned channel,unsigned depth,const unsigned char *  data ) {};
 
     friend inline std::istream& operator >> ( std::istream& in, BaseImageData & ) { return in; }
 
@@ -58,26 +60,38 @@ public:
 
     };
 
-    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data) : m_width(width), m_height(height), m_channel(channel), m_depth(depth), m_data(data)
-    {    };
-
-    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,unsigned char * data) : m_width(width), m_height(height), m_channel(channel), m_depth(depth)
+    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data)
     {
-        unsigned nbuchar = m_width*m_height*m_channel*m_depth;
-        m_data.resize(nbuchar);
+		copyFrom(width,height,channel,depth,data.data());
 
-        memcpy(m_data.data(), data, nbuchar*sizeof(unsigned char));  };
+	};
 
-    BufferImageData(const BufferImageData & in) : m_width(in.m_width), m_height(in.m_height), m_channel(in.m_channel), m_depth(in.m_depth)
+    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,unsigned char * data)
+	{
+		copyFrom(width,height,channel,depth,data);
+	}
+
+    BufferImageData(const BufferImageData & in)
     {
-        if(in.empty()) return;
-        unsigned nbuchar = m_width*m_height*m_channel*m_depth;
-        m_data.resize(nbuchar);
-
-        memcpy(m_data.data(), in.data(), nbuchar*sizeof(unsigned char));
+		copyFrom(in.width(),in.height(),in.channels(),in.depth(),in.data());
     };
 
-    unsigned width() const { return m_width; }
+
+	virtual inline void copyFrom(unsigned width,unsigned height,unsigned channel,unsigned depth,const unsigned char *  data ) override
+	{
+		m_width = width;
+		m_height = height;
+		m_channel = channel;
+		m_depth = depth;
+		unsigned nbuchar = width*height*channel*depth;
+		m_data.resize(nbuchar);
+
+		memcpy(m_data.data(), data, nbuchar*sizeof(unsigned char));
+	}
+
+
+
+	unsigned width() const { return m_width; }
     unsigned height() const { return m_height; }
     unsigned channels() const { return m_channel; }
     unsigned depth() const { return m_depth; }
@@ -99,43 +113,53 @@ public:
 
     }
 
-    friend inline std::istream& operator >> ( std::istream& in, BufferImageData & dataImage )
-    {
-        in >> dataImage.m_width;
-        in >> dataImage.m_height;
-        in >> dataImage.m_channel;
-        in >> dataImage.m_depth;
-		unsigned char space;
-        in >> space;
+	inline std::istream& operator >> ( std::istream& in)
+	{
+		return in;
+	}
 
-        unsigned nbuchar = dataImage.m_width*dataImage.m_height*dataImage.m_channel*dataImage.m_depth;
-
-        dataImage.m_data.resize(nbuchar);
-
-        for(unsigned i=0; i<nbuchar; i++)
-        {
-            in >> dataImage.m_data[i];
-        }
-
-        return in;
-    }
-
-    friend inline std::ostream& operator << (std::ostream& out, const BufferImageData & dataImage)
-    {
-        out <<  dataImage.m_width << " ";
-        out <<  dataImage.m_height<< " ";
-        out <<  dataImage.m_channel<< " ";
-        out <<  dataImage.m_depth<< " ";
-
-
-        for(unsigned i=0; i<dataImage.m_data.size(); i++)
-        {
-            out <<  dataImage.m_data[i];
-        }
-
-        return out;
-
-    }
+	inline std::ostream& operator << (std::ostream& out)
+	{
+		return out;
+	}
+//
+//    friend inline std::istream& operator >> ( std::istream& in, BufferImageData & dataImage )
+//    {
+//        in >> dataImage.m_width;
+//        in >> dataImage.m_height;
+//        in >> dataImage.m_channel;
+//        in >> dataImage.m_depth;
+//		unsigned char space;
+//        in >> space;
+//
+//        unsigned nbuchar = dataImage.m_width*dataImage.m_height*dataImage.m_channel*dataImage.m_depth;
+//
+//        dataImage.m_data.resize(nbuchar);
+//
+//        for(unsigned i=0; i<nbuchar; i++)
+//        {
+//            in >> dataImage.m_data[i];
+//        }
+//
+//        return in;
+//    }
+//
+//    friend inline std::ostream& operator << (std::ostream& out, const BufferImageData & dataImage)
+//    {
+//        out <<  dataImage.m_width << " ";
+//        out <<  dataImage.m_height<< " ";
+//        out <<  dataImage.m_channel<< " ";
+//        out <<  dataImage.m_depth<< " ";
+//
+//
+//        for(unsigned i=0; i<dataImage.m_data.size(); i++)
+//        {
+//            out <<  dataImage.m_data[i];
+//        }
+//
+//        return out;
+//
+//    }
 
 private:
     std::vector<unsigned char> m_data;

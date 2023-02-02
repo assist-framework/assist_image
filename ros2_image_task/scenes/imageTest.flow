@@ -1,0 +1,41 @@
+<?xml version="1.0" ?>
+<Node>
+    <RequiredPlugin plugin="ros2_cimg_data" />
+    <RequiredPlugin plugin="ros2_cimg_task" />
+    <RequiredPlugin plugin="ros2_cimg_widget" />
+    <RequiredPlugin plugin="ros2_cv_data" />
+    <RequiredPlugin plugin="ros2_cv_widget" />
+    <RequiredPlugin plugin="ros2_flow" />
+    <RequiredPlugin plugin="ros2_glfw" />
+    <RequiredPlugin plugin="ros2_image_data" />
+    <RequiredPlugin plugin="ros2_image_task" />
+    <RequiredPlugin plugin="ros2_image_widget" />
+    <RequiredPlugin plugin="ros2_imgui" />
+    <RequiredPlugin plugin="ros2_node-editor" />
+    <RequiredPlugin plugin="ros2_vtkdicom_data" />
+    <RequiredPlugin plugin="ros2_vtkdicom_task" />
+    <RequiredPlugin plugin="ros2_vtkdicom_widget" />
+    <DataNode name="DataNode94329465289472" template="ros2::cimg::CImageData" value="" />
+    <DataNode name="DataNode94278904689936" template="unsigned int" value="3" />
+    <DataNode name="DataNode94278905181240" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
+    <DataNode name="DataNode94278905467944" template="ros2::image::BufferImageData" value="" />
+    <DataNode name="DataNode94259642090992" template="unsigned int" value="3" />
+    <DataNode name="DataNode94259643501576" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
+    <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="/home/paul/Data/sources/sofaProject/icube-forge.unistra.fr/ros2/image/ros2_image/ros2_image_task/scenes/IMG_5827.jpg">
+        <OutputLink name="image" linked="DataNode94329465289472" />
+    </ImageLoader>
+    <ImageInsight name="ImageInsight94278905189824" printLog="1">
+        <InputLink name="image" linked="DataNode94278905467944" />
+        <OutputLink name="channels" linked="DataNode94278904689936" />
+        <OutputLink name="resolution" linked="DataNode94278905181240" />
+    </ImageInsight>
+    <ImageConvertor name="ImageConvertor94278905377392" printLog="1" type="BufferImageData">
+        <InputLink name="input" linked="DataNode94329465289472" />
+        <OutputLink name="output" linked="DataNode94278905467944" />
+    </ImageConvertor>
+    <ImageInsight name="ImageInsight94259643618864" printLog="1">
+        <InputLink name="image" linked="DataNode94329465289472" />
+        <OutputLink name="channels" linked="DataNode94259642090992" />
+        <OutputLink name="resolution" linked="DataNode94259643501576" />
+    </ImageInsight>
+</Node>

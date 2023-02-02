@@ -13,7 +13,7 @@ public:
 
     flow::DataLinkOut<unsigned> d_channels;
     flow::DataLinkOut<Vec3u> d_resolution;
-    flow::DataLinkIn<BufferImageData> d_imageIn;
+    flow::DataLinkIn<BaseImageData> d_imageIn;
 
 
     ImageInsight()
