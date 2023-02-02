@@ -27,7 +27,7 @@
     <DataNode name="DataNode94844542609976" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
     <DataNode name="DataNode94844543516048" template="unsigned int" value="3" />
     <DataNode name="DataNode94844552447096" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
-    <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="/home/paul/Data/sources/sofaProject/icube-forge.unistra.fr/ros2/image/ros2_image/ros2_image_task/scenes/IMG_5827.jpg">
+    <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg">
         <OutputLink name="image" linked="DataNode94329465289472" />
     </ImageLoader>
     <ImageInsight name="ImageInsight94278905189824" printLog="1">
@@ -44,7 +44,7 @@
         <OutputLink name="channels" linked="DataNode94259642090992" />
         <OutputLink name="resolution" linked="DataNode94259643501576" />
     </ImageInsight>
-    <ImageLoader name="ImageLoader94844546026864" printLog="1" filename="/home/paul/Data/sources/sofaProject/icube-forge.unistra.fr/ros2/image/ros2_image/ros2_image_task/scenes/IMG_0677-01.jpeg">
+    <ImageLoader name="ImageLoader94844546026864" printLog="1" filename="IMG_0677-01.jpeg">
         <OutputLink name="image" linked="DataNode94844542246272" />
     </ImageLoader>
     <ImageConvertor name="ImageConvertor94844549728464" printLog="1" type="OpenCVImageData">
@@ -61,4 +61,12 @@
         <OutputLink name="channels" linked="DataNode94844543516048" />
         <OutputLink name="resolution" linked="DataNode94844542609976" />
     </ImageInsight>
+    <ImageClickViewer name="ImageClickViewer94714445719312" printLog="1">
+        <InputLink name="image" linked="DataNode94844541387088" />
+        <OutputLink name="clickedPoints" linked="~" />
+    </ImageClickViewer>
+    <ImageClickViewer name="ImageClickViewer94563201595040" printLog="1">
+        <InputLink name="image" linked="DataNode94844541387088" />
+        <OutputLink name="clickedPoints" linked="~" />
+    </ImageClickViewer>
 </Node>

@@ -1,10 +1,12 @@
 <?xml version="1.0" ?>
 <Node>
     <Context>
-        <GuiLocation viewLocation="-2195.06 -881.362 1204.94 1188.64" />
+        <GuiLocation viewLocation="-885.082 664.435 -178.415 1139.1" />
+        <ImageClickViewerContainer />
+        <ImageClickViewerContainer />
     </Context>
     <DataNode name="DataNode94844541387088">
-        <DataNodeGui position="-820 620" size="354 214" />
+        <DataNodeGui position="-1012 620" size="354 262" />
     </DataNode>
     <DataNode name="DataNode94329465289472">
         <DataNodeGui position="-1546 -452" size="312 40" />
@@ -16,7 +18,7 @@
         <DataNodeGui position="-180 44" size="389 132" />
     </DataNode>
     <DataNode name="DataNode94278905467944">
-        <DataNodeGui position="-916 -116" size="354 182" />
+        <DataNodeGui position="-900 -116" size="354 262" />
     </DataNode>
     <DataNode name="DataNode94259642090992">
         <DataNodeGui position="-756.885 -634.029" size="242 140" />
@@ -25,19 +27,19 @@
         <DataNodeGui position="-788 -436" size="389 102" />
     </DataNode>
     <DataNode name="DataNode94844542147056">
-        <DataNodeGui position="-532 236" size="242 118" />
+        <DataNodeGui position="-340 220" size="242 118" />
     </DataNode>
     <DataNode name="DataNode94844542246272">
-        <DataNodeGui position="-1487.85 340.44" size="312 40" />
+        <DataNodeGui position="-1322 332" size="312 40" />
     </DataNode>
     <DataNode name="DataNode94844542609976">
-        <DataNodeGui position="-135 716" size="389 150" />
+        <DataNodeGui position="-276 716" size="389 150" />
     </DataNode>
     <DataNode name="DataNode94844543516048">
-        <DataNodeGui position="-132 572" size="242 86" />
+        <DataNodeGui position="-260 572" size="242 86" />
     </DataNode>
     <DataNode name="DataNode94844552447096">
-        <DataNodeGui position="-532 396" size="389 118" />
+        <DataNodeGui position="-391 396" size="389 118" />
     </DataNode>
     <ImageLoader name="ImageLoader94329465715680">
         <NodeTaskGui position="-1835.58 -359.217" />
@@ -52,15 +54,21 @@
         <NodeTaskGui position="-1036.89 -522.029" />
     </ImageInsight>
     <ImageLoader name="ImageLoader94844546026864">
-        <NodeTaskGui position="-1821.85 286.44" />
+        <NodeTaskGui position="-1525 214" />
     </ImageLoader>
     <ImageConvertor name="ImageConvertor94844549728464">
-        <NodeTaskGui position="-1124 486" />
+        <NodeTaskGui position="-1156 470" />
     </ImageConvertor>
     <ImageInsight name="ImageInsight94844553115600">
         <NodeTaskGui position="-884 330" />
     </ImageInsight>
     <ImageInsight name="ImageInsight94844553614768">
-        <NodeTaskGui position="-420 662" />
+        <NodeTaskGui position="-564 662" />
     </ImageInsight>
+    <ImageClickViewer name="ImageClickViewer94714445719312">
+        <NodeTaskGui position="-580 838" />
+    </ImageClickViewer>
+    <ImageClickViewer name="ImageClickViewer94563201595040">
+        <NodeTaskGui position="-588 1014" />
+    </ImageClickViewer>
 </Node>

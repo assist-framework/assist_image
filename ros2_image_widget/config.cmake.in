@@ -4,4 +4,7 @@
 @PACKAGE_INIT@
 
 find_package(ros2_flow REQUIRED)
-
+find_package(ros2_imgui REQUIRED)
+find_package(ros2_node-editor REQUIRED)
+find_package(ros2_image_data REQUIRED)
+find_package(glfw3 3.3 REQUIRED)
