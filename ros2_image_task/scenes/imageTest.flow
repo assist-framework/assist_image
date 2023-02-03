@@ -67,7 +67,7 @@
         <InputLink name="image" linked="DataNode94844541387088" />
         <OutputLink name="clickedPoints" linked="DataNode94424745054784" />
     </ImageClickViewer>
-    <ImageClickViewer name="ImageClickViewer94774734700208" printLog="1" crossSize="10">
+    <ImageClickViewer name="ImageClickViewer94774734700208" printLog="1" crossSize="1">
         <InputLink name="image" linked="DataNode94774730541544" />
         <OutputLink name="clickedPoints" linked="~" />
     </ImageClickViewer>

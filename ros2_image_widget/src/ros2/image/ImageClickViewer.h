@@ -64,7 +64,7 @@ public:
 	ImageClickViewer()
     : d_imageIn(initLink(&d_imageIn,"image", "Image loaded"))
     , d_clickedPoints(initLink(&d_clickedPoints, "clickedPoints","Resolution"))
-    , d_crossSize(initParams(&d_crossSize, (unsigned) 1, "crossSize","Resolution"))
+    , d_crossSize(initParams(&d_crossSize, (unsigned) 5, "crossSize","Resolution"))
 	, m_open(false)
 	, m_init(false)
 	, m_deletePoint(false)
@@ -125,15 +125,17 @@ public:
 
 			if(ImGui::Button("FlushPoints"))
 			{
-				if(!d_clickedPoints.isConnected()) return;
-				std::vector<Vec2u> & clickedPoints = d_clickedPoints->beginEdit();
-				clickedPoints.resize(m_crossPoints.size());
+				if(d_clickedPoints.isConnected())
+				{
+					std::vector<Vec2u> &clickedPoints = d_clickedPoints->beginEdit();
+					clickedPoints.resize(m_crossPoints.size());
 
-				unsigned i=0;
-				for(auto it = m_crossPoints.begin(); it != m_crossPoints.end(); ++it, ++i)
-					clickedPoints[i] = (*it);
+					unsigned i = 0;
+					for (auto it = m_crossPoints.begin(); it != m_crossPoints.end(); ++it, ++i)
+						clickedPoints[i] = (*it);
 
-				d_clickedPoints->endEdit();
+					d_clickedPoints->endEdit();
+				}
 			}
 			ImGui::SameLine();
 

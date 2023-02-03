@@ -1,7 +1,8 @@
 <?xml version="1.0" ?>
 <Node>
     <Context>
-        <GuiLocation viewLocation="-1135.61 1106.65 -79.9994 1761.05" />
+        <GuiLocation viewLocation="-1188.39 1043.87 -27.2188 1823.83" />
+        <ImageClickViewerContainer />
         <ImageClickViewerContainer />
         <ImageClickViewerContainer />
         <ImageClickViewerContainer />
