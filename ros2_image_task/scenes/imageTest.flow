@@ -15,18 +15,20 @@
     <RequiredPlugin plugin="ros2_vtkdicom_data" />
     <RequiredPlugin plugin="ros2_vtkdicom_task" />
     <RequiredPlugin plugin="ros2_vtkdicom_widget" />
+    <DataNode name="DataNode94278905181240" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
+    <DataNode name="DataNode94259643501576" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
+    <DataNode name="DataNode94424745054784" template="std::vector&lt;ros2::flow::Vec&lt;2, unsigned int&gt;, std::allocator&lt;ros2::flow::Vec&lt;2, unsigned int&gt; &gt; &gt; " value="" />
     <DataNode name="DataNode94844541387088" template="ros2::image::OpenCVImageData" value="" />
     <DataNode name="DataNode94329465289472" template="ros2::cimg::CImageData" value="" />
     <DataNode name="DataNode94278904689936" template="unsigned int" value="3" />
-    <DataNode name="DataNode94278905181240" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
     <DataNode name="DataNode94278905467944" template="ros2::image::BufferImageData" value="" />
     <DataNode name="DataNode94259642090992" template="unsigned int" value="3" />
-    <DataNode name="DataNode94259643501576" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
     <DataNode name="DataNode94844542147056" template="unsigned int" value="3" />
     <DataNode name="DataNode94844542246272" template="ros2::cimg::CImageData" value="" />
     <DataNode name="DataNode94844542609976" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
     <DataNode name="DataNode94844543516048" template="unsigned int" value="3" />
     <DataNode name="DataNode94844552447096" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
+    <DataNode name="DataNode94774730541544" template="ros2::image::BufferImageData" value="" />
     <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg">
         <OutputLink name="image" linked="DataNode94329465289472" />
     </ImageLoader>
@@ -61,12 +63,12 @@
         <OutputLink name="channels" linked="DataNode94844543516048" />
         <OutputLink name="resolution" linked="DataNode94844542609976" />
     </ImageInsight>
-    <ImageClickViewer name="ImageClickViewer94714445719312" printLog="1">
+    <ImageClickViewer name="ImageClickViewer94424750395296" printLog="1" crossSize="20">
         <InputLink name="image" linked="DataNode94844541387088" />
-        <OutputLink name="clickedPoints" linked="~" />
+        <OutputLink name="clickedPoints" linked="DataNode94424745054784" />
     </ImageClickViewer>
-    <ImageClickViewer name="ImageClickViewer94563201595040" printLog="1">
-        <InputLink name="image" linked="DataNode94844541387088" />
+    <ImageClickViewer name="ImageClickViewer94774734700208" printLog="1" crossSize="10">
+        <InputLink name="image" linked="DataNode94774730541544" />
         <OutputLink name="clickedPoints" linked="~" />
     </ImageClickViewer>
 </Node>

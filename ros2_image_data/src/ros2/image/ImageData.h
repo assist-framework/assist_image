@@ -44,10 +44,10 @@ public:
 
     BufferImageData() : m_width(0), m_height(0), m_channel(0), m_depth(0)
     {
-        m_width = 5;
-        m_height = 5;
-        m_channel  = 1;
-        m_depth = 3;
+        m_width = 21;
+        m_height = 21;
+        m_channel  = 3;
+        m_depth = 1;
 
         std::srand(time(NULL));
 
@@ -97,8 +97,8 @@ public:
     unsigned depth() const { return m_depth; }
 //    unsigned empty() const { return  BaseImageData::empty(); }
     const unsigned char * data() const { return m_data.data(); }
-    const std::vector<unsigned char> & dataVector() const { return m_data; }
     const unsigned char * data(unsigned i) const { return BaseImageData::data(i); }
+	std::vector<unsigned char> & dataVector() { return m_data; }
 
 
     inline BufferImageData& operator = (const BufferImageData& in)
@@ -111,6 +111,12 @@ public:
         return *this;
 
 
+    }
+
+    inline BufferImageData& operator = (const BaseImageData& in)
+    {
+		copyFrom(in.width(),in.height(),in.channels(),in.depth(),in.data());
+		return *this;
     }
 
 	inline std::istream& operator >> ( std::istream& in)
