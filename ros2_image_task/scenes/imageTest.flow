@@ -29,6 +29,7 @@
     <DataNode name="DataNode94844543516048" template="unsigned int" value="3" />
     <DataNode name="DataNode94844552447096" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
     <DataNode name="DataNode94774730541544" template="ros2::image::BufferImageData" value="" />
+    <DataNode name="DataNode94474151177496" template="ros2::image::BufferImageData" value="" />
     <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg">
         <OutputLink name="image" linked="DataNode94329465289472" />
     </ImageLoader>
@@ -71,4 +72,8 @@
         <InputLink name="image" linked="DataNode94774730541544" />
         <OutputLink name="clickedPoints" linked="~" />
     </ImageClickViewer>
+    <VolumicImageSelector name="VolumicImageSelector94474154550960" printLog="1" id="10">
+        <InputLink name="imageIn" linked="DataNode94774730541544" />
+        <OutputLink name="imageOut" linked="DataNode94474151177496" />
+    </VolumicImageSelector>
 </Node>

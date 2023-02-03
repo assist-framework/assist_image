@@ -2,6 +2,7 @@
 
 #include <ros2/flow/model/Base.h>
 #include <ros2/flow/model/TaskNode.h>
+#include <ros2/flow/type/RangeData.h>
 #include <ros2/image/ImageData.h>
 
 
@@ -14,7 +15,7 @@ namespace ros2::image {
 class VolumicImageSelector : public flow::TaskNode {
 public:
 
-    flow::Params<unsigned> d_id;
+    flow::Params< flow::TRange<1,int> > d_id;
     flow::DataLinkIn<BufferImageData> d_imageIn;
     flow::DataLinkOut<BufferImageData> d_imageOut;
 
@@ -24,7 +25,7 @@ public:
     * \brief default constructor
     */
     VolumicImageSelector()
-    : d_id(initParams(&d_id,(unsigned) 1,"id","Image id"))
+    : d_id(initParams(&d_id,flow::TRange<1,int>(0),"id","Image id"))
     , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
@@ -43,11 +44,13 @@ public:
 
     virtual void execute() override
     {
+		d_id.beginEdit().setMin(1);
 
+		d_id.beginEdit().setMax(d_imageIn->getValue().depth());
         auto imageIn = d_imageIn->getValue();
         std::vector<unsigned char > temp;
 
-        unsigned id = std::max(std::min(d_id.getValue(),d_imageIn->getValue().depth()),(unsigned) 1);
+        unsigned id = std::max(std::min(d_id.getValue().getValue(),(int) d_imageIn->getValue().depth()), 1);
         if(d_imageIn->getValue().depth() == 0)
         {
             d_imageOut->setValue(BufferImageData(0,0,0,0,temp));

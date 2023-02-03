@@ -1,7 +1,8 @@
 <?xml version="1.0" ?>
 <Node>
     <Context>
-        <GuiLocation viewLocation="-1188.39 1043.87 -27.2188 1823.83" />
+        <GuiLocation viewLocation="-1089.82 1063.84 244.224 1959.92" />
+        <ImageClickViewerContainer />
         <ImageClickViewerContainer />
         <ImageClickViewerContainer />
         <ImageClickViewerContainer />
@@ -51,7 +52,10 @@
         <DataNodeGui position="-391 396" size="389 118" />
     </DataNode>
     <DataNode name="DataNode94774730541544">
-        <DataNodeGui position="-1044 1228" size="354 40" />
+        <DataNodeGui position="-1044 1228" size="354 262" />
+    </DataNode>
+    <DataNode name="DataNode94474151177496">
+        <DataNodeGui position="-276 1532" size="354 262" />
     </DataNode>
     <ImageLoader name="ImageLoader94329465715680">
         <NodeTaskGui position="-1835.58 -359.217" />
@@ -83,4 +87,7 @@
     <ImageClickViewer name="ImageClickViewer94774734700208">
         <NodeTaskGui position="-556 1318" />
     </ImageClickViewer>
+    <VolumicImageSelector name="VolumicImageSelector94474154550960">
+        <NodeTaskGui position="-596 1590" />
+    </VolumicImageSelector>
 </Node>
