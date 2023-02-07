@@ -28,7 +28,8 @@ public:
 
     virtual void execute() override
     {
-		m_toImageT->update(&(d_input->getValue()));
+		if(m_toImageT)
+			m_toImageT->update(&(d_input->getValue()));
     }
 
 private:

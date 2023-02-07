@@ -57,7 +57,7 @@ public:
 	};
 
     flow::DataLinkIn<BaseImageData> d_imageIn;
-	flow::DataLinkOut<std::vector<Vec2u> > d_clickedPoints;
+	flow::DataLinkOut<std::vector<Vec2i> > d_clickedPoints;
 	flow::Params<unsigned > d_crossSize;
 
 
@@ -127,7 +127,7 @@ public:
 			{
 				if(d_clickedPoints.isConnected())
 				{
-					std::vector<Vec2u> &clickedPoints = d_clickedPoints->beginEdit();
+					std::vector<Vec2i> &clickedPoints = d_clickedPoints->beginEdit();
 					clickedPoints.resize(m_crossPoints.size());
 
 					unsigned i = 0;

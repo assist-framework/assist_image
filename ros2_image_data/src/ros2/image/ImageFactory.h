@@ -27,6 +27,7 @@ public:
 	CopyImageDataToT(flow::TaskNode * owner, std::string type)
     : m_data(owner->flow::TaskNode::initLink(&m_data,"output","Data out"))
     , m_type(type) {
+
         m_data.setOption(flow::LinkOption::REQUIRED);
     }
 
@@ -36,7 +37,7 @@ public:
     void update(const BaseImageData* in) override
 	{
         if (!m_data.getOwner()->linksSatisfied()) return;
-
+		if (in->empty()) return;
 		m_data->beginEdit().copyFrom(in->width(),in->height(),in->channels(),in->depth(),in->data());
 		m_data->endEdit();
 	}

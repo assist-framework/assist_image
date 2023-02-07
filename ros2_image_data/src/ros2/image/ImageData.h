@@ -91,13 +91,12 @@ public:
 
 
 
-	unsigned width() const { return m_width; }
-    unsigned height() const { return m_height; }
-    unsigned channels() const { return m_channel; }
-    unsigned depth() const { return m_depth; }
-//    unsigned empty() const { return  BaseImageData::empty(); }
-    const unsigned char * data() const { return m_data.data(); }
-    const unsigned char * data(unsigned i) const { return BaseImageData::data(i); }
+	virtual unsigned width() const { return m_width; }
+    virtual unsigned height() const { return m_height; }
+    virtual unsigned channels() const { return m_channel; }
+    virtual unsigned depth() const { return m_depth; }
+    virtual const unsigned char * data() const override { return m_data.data(); }
+    virtual const unsigned char * data(unsigned i) const { return BaseImageData::data(i); }
 	std::vector<unsigned char> & dataVector() { return m_data; }
 
 
