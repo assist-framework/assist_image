@@ -86,27 +86,21 @@ public:
 	}
 
 
-	virtual void init() override
-	{
+    virtual void execute() override
+    {
 		if(m_init) return;
 		m_init = true;
 
 		auto ICVContainer = flow::Context::getRootContext()->internalData().get_or_create<ImageClickViewerContainer>();
 		ICVContainer->add(this);
 
-		ros2::flow::visual::CustomPluginMethods func = [=](flow::Context* ctx ) -> void
+		ros2::flow::visual::CustomContextPluginMethods func = [=](flow::Context* ctx ) -> void
 		{
 			auto ID  = ctx->internalData().get<ImageClickViewerContainer>();
 			ID->open(this);
 		};
 
 		flow::Context::getRootContext()->internalData().get_or_create<ros2::flow::visual::CustomPluginMethodsContainer>()->addCustomMethod(flow::TaskNode::getName(),func);
-
-	}
-
-    virtual void execute() override
-    {
-		init();
 	}
 
 	void open() { m_open = true; }
