@@ -15,21 +15,21 @@
     <RequiredPlugin plugin="ros2_vtkdicom_data" />
     <RequiredPlugin plugin="ros2_vtkdicom_task" />
     <RequiredPlugin plugin="ros2_vtkdicom_widget" />
-    <DataNode name="DataNode94278905181240" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
-    <DataNode name="DataNode94259643501576" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
-    <DataNode name="DataNode94424745054784" template="std::vector&lt;ros2::flow::Vec&lt;2, unsigned int&gt;, std::allocator&lt;ros2::flow::Vec&lt;2, unsigned int&gt; &gt; &gt; " value="" />
-    <DataNode name="DataNode94844541387088" template="ros2::image::OpenCVImageData" value="" />
-    <DataNode name="DataNode94329465289472" template="ros2::cimg::CImageData" value="" />
-    <DataNode name="DataNode94278904689936" template="unsigned int" value="3" />
-    <DataNode name="DataNode94278905467944" template="ros2::image::BufferImageData" value="" />
-    <DataNode name="DataNode94259642090992" template="unsigned int" value="3" />
-    <DataNode name="DataNode94844542147056" template="unsigned int" value="3" />
-    <DataNode name="DataNode94844542246272" template="ros2::cimg::CImageData" value="" />
-    <DataNode name="DataNode94844542609976" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
-    <DataNode name="DataNode94844543516048" template="unsigned int" value="3" />
-    <DataNode name="DataNode94844552447096" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
-    <DataNode name="DataNode94774730541544" template="ros2::image::BufferImageData" value="" />
-    <DataNode name="DataNode94474151177496" template="ros2::image::BufferImageData" value="" />
+    <DataNode name="DataNode94278905181240" saveValue="0" loadValue="0" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
+    <DataNode name="DataNode94259643501576" saveValue="0" loadValue="0" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="4752 2672 1" />
+    <DataNode name="DataNode94424745054784" saveValue="0" loadValue="0" template="std::vector&lt;ros2::flow::Vec&lt;2, unsigned int&gt;, std::allocator&lt;ros2::flow::Vec&lt;2, unsigned int&gt; &gt; &gt; " value="" />
+    <DataNode name="DataNode94844541387088" saveValue="0" loadValue="0" template="ros2::opencvplugin::OpenCVImageData" value="" />
+    <DataNode name="DataNode94329465289472" saveValue="0" loadValue="0" template="ros2::cimg::CImageData" value="" />
+    <DataNode name="DataNode94278904689936" saveValue="0" loadValue="0" template="unsigned int" value="3" />
+    <DataNode name="DataNode94278905467944" saveValue="0" loadValue="0" template="ros2::image::BufferImageData" value="" />
+    <DataNode name="DataNode94259642090992" saveValue="0" loadValue="0" template="unsigned int" value="3" />
+    <DataNode name="DataNode94844542147056" saveValue="0" loadValue="0" template="unsigned int" value="3" />
+    <DataNode name="DataNode94844542246272" saveValue="0" loadValue="0" template="ros2::cimg::CImageData" value="" />
+    <DataNode name="DataNode94844542609976" saveValue="0" loadValue="0" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
+    <DataNode name="DataNode94844543516048" saveValue="0" loadValue="0" template="unsigned int" value="3" />
+    <DataNode name="DataNode94844552447096" saveValue="0" loadValue="0" template="ros2::flow::Vec&lt;3, unsigned int&gt; " value="5184 3456 1" />
+    <DataNode name="DataNode94774730541544" saveValue="0" loadValue="0" template="ros2::image::BufferImageData" value="" />
+    <DataNode name="DataNode94474151177496" saveValue="0" loadValue="0" template="ros2::image::BufferImageData" value="" />
     <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg">
         <OutputLink name="image" linked="DataNode94329465289472" />
     </ImageLoader>
