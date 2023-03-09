@@ -1,15 +1,10 @@
 <?xml version="1.0" ?>
 <Node>
     <Context>
+        <TimerScheduler timeIntegration="1000" />
+        <MainViewDrawingContainer drawnItems="" />
+        <ImageClickViewerContainer />
         <GuiLocation viewLocation="-1089.82 1063.84 244.224 1959.92" />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
-        <ImageClickViewerContainer />
         <ImageClickViewerContainer />
     </Context>
     <DataNode name="DataNode94278905181240">
