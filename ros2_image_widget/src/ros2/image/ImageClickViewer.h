@@ -7,9 +7,9 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_internal.h>
-#include <GLFW/glfw3.h>
 #include <ros2/flow/visual/MenuBar.h>
 #include <ros2/flow/visual/ImGuiWindow.h>
+#include <GLFW/glfw3.h>
 #include <list>
 
 namespace ros2::image {
