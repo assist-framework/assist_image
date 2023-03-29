@@ -1,0 +1,40 @@
+#pragma once
+
+#include <assist/core/model/TaskNode.h>
+#include <assist/core/components/RTScheduler.h>
+#include <assist/image/data/ImageFactory.h>
+#include <assist/core/type/DataListOption.h>
+
+namespace assist::image {
+
+class ImageConvertor : public core::TaskNode {
+public:
+
+	core::Params<core::ListOption<std::string> > d_type;
+	core::DataLinkIn<BaseImageData > d_input;
+
+	ImageConvertor()
+    : d_type(initParams(&d_type,core::ListOption<std::string>(&FactoryImage::getRegisteredKeys()),"type","Type of the output image"))
+	, d_input(initLink(&d_input,"input","Input image data"))
+    , m_toImageT(NULL)
+    {
+		d_input.addOption(core::LinkOption::REQUIRED);
+        d_type.addCallback([=]() {
+			m_toImageT = NULL;//first we delete
+			m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(),this);
+        });
+    }
+
+
+    virtual void execute() override
+    {
+		if(m_toImageT)
+			m_toImageT->update(&(d_input->getValue()));
+    }
+
+private:
+    DataImage::SPtr m_toImageT;
+
+};
+
+}

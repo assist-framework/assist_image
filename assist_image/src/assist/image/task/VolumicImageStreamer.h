@@ -1,0 +1,72 @@
+#pragma once
+
+#include <assist/core/model/Base.h>
+#include <assist/core/model/TaskNode.h>
+#include <assist/core/components/RTScheduler.h>
+#include <assist/image/data/ImageData.h>
+
+
+namespace assist::image {
+
+/*!
+* \class VTKDicomLoader
+* \brief For Dicom files streaming
+*/
+class VolumicImageStreamer : public core::TaskNode {
+public:
+
+    core::DataLinkIn<core::DataRTScheduler> d_scheduler;
+    core::Params<Vec2u> d_id;
+    core::DataLinkIn<BufferImageData> d_imageIn;
+    core::DataLinkOut<BufferImageData> d_imageOut;
+
+    /*!
+    * \fn VTKDicomLoader ()
+    * \brief default constructor
+    */
+    VolumicImageStreamer()
+    : d_scheduler(initLink(&d_scheduler,"scheduler","scheduler"))
+    , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
+    , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
+    , d_id(initParams(&d_id,Vec2u(1,1),"id","Image id"))
+    {
+        m_imageId =1;
+
+        d_imageIn.addOption(core::LinkOption::REQUIRED);
+        d_imageOut.addOption(core::LinkOption::REQUIRED);
+        d_scheduler.addOption(core::LinkOption::REQUIRED);
+    }
+
+    virtual void execute() override
+    {
+
+
+        auto imageIn = d_imageIn->getValue();
+        Vec2u range;
+        range[0] = (d_id.getValue()[0]>imageIn.depth()) ? imageIn.depth() : d_id.getValue()[0];
+        range[1] = (d_id.getValue()[1]>imageIn.depth()) ? imageIn.depth() : d_id.getValue()[1];
+        d_id.setValue(range);
+        if(!imageIn.depth()) return;
+
+        m_imageId++;
+        if(m_imageId >d_id.getValue()[1]) m_imageId = d_id.getValue()[0];
+
+        std::vector<unsigned char > temp;
+
+        if(d_imageIn->getValue().depth() == 0)
+        {
+            d_imageOut->setValue(BufferImageData(0,0,0,0,temp));
+            return;
+        };
+
+        unsigned nbuchar = imageIn.width()*imageIn.height()*imageIn.channels()*1;
+        temp.resize(nbuchar);
+
+        memcpy(temp.data(),imageIn.data(m_imageId-1), nbuchar*sizeof(unsigned char));
+        d_imageOut->setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
+    }
+
+    unsigned m_imageId;
+};
+
+}

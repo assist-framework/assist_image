@@ -1,0 +1,79 @@
+<?xml version="1.0" ?>
+<Node>
+    <RequiredPlugin plugin="ros2_cimg_data" />
+    <RequiredPlugin plugin="ros2_cimg_task" />
+    <RequiredPlugin plugin="ros2_cimg_widget" />
+    <RequiredPlugin plugin="ros2_cv_data" />
+    <RequiredPlugin plugin="ros2_cv_widget" />
+    <RequiredPlugin plugin="ros2_flow" />
+    <RequiredPlugin plugin="ros2_glfw" />
+    <RequiredPlugin plugin="ros2_image_data" />
+    <RequiredPlugin plugin="ros2_image_task" />
+    <RequiredPlugin plugin="ros2_image_widget" />
+    <RequiredPlugin plugin="ros2_imgui" />
+    <RequiredPlugin plugin="ros2_node-editor" />
+    <RequiredPlugin plugin="ros2_vtkdicom_data" />
+    <RequiredPlugin plugin="ros2_vtkdicom_task" />
+    <RequiredPlugin plugin="ros2_vtkdicom_widget" />
+    <DataNode name="DataNode94278905181240" saveValue="0" loadValue="0" template="assist::core::Vec&lt;3, unsigned int&gt; " />
+    <DataNode name="DataNode94259643501576" saveValue="0" loadValue="0" template="assist::core::Vec&lt;3, unsigned int&gt; " />
+    <DataNode name="DataNode94424745054784" saveValue="0" loadValue="0" template="std::vector&lt;assist::core::Vec&lt;2, unsigned int&gt;, std::allocator&lt;assist::core::Vec&lt;2, unsigned int&gt; &gt; &gt; " />
+    <DataNode name="DataNode94844541387088" saveValue="0" loadValue="0" template="ros2::opencvplugin::OpenCVImageData" />
+    <DataNode name="DataNode94329465289472" saveValue="0" loadValue="0" template="ros2::cimg::CImageData" />
+    <DataNode name="DataNode94278904689936" saveValue="0" loadValue="0" template="unsigned int" />
+    <DataNode name="DataNode94278905467944" saveValue="0" loadValue="0" template="assist::image::BufferImageData" />
+    <DataNode name="DataNode94259642090992" saveValue="0" loadValue="0" template="unsigned int" />
+    <DataNode name="DataNode94844542147056" saveValue="0" loadValue="0" template="unsigned int" />
+    <DataNode name="DataNode94844542246272" saveValue="0" loadValue="0" template="ros2::cimg::CImageData" />
+    <DataNode name="DataNode94844542609976" saveValue="0" loadValue="0" template="assist::core::Vec&lt;3, unsigned int&gt; " />
+    <DataNode name="DataNode94844543516048" saveValue="0" loadValue="0" template="unsigned int" />
+    <DataNode name="DataNode94844552447096" saveValue="0" loadValue="0" template="assist::core::Vec&lt;3, unsigned int&gt; " />
+    <DataNode name="DataNode94774730541544" saveValue="0" loadValue="0" template="assist::image::BufferImageData" />
+    <DataNode name="DataNode94474151177496" saveValue="0" loadValue="0" template="assist::image::BufferImageData" />
+    <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg">
+        <OutputLink name="image" linked="DataNode94329465289472" />
+    </ImageLoader>
+    <ImageInsight name="ImageInsight94278905189824" printLog="1">
+        <InputLink name="image" linked="DataNode94278905467944" />
+        <OutputLink name="channels" linked="DataNode94278904689936" />
+        <OutputLink name="resolution" linked="DataNode94278905181240" />
+    </ImageInsight>
+    <ImageConvertor name="ImageConvertor94278905377392" printLog="1" type="BufferImageData">
+        <InputLink name="input" linked="DataNode94329465289472" />
+        <OutputLink name="output" linked="DataNode94278905467944" />
+    </ImageConvertor>
+    <ImageInsight name="ImageInsight94259643618864" printLog="1">
+        <InputLink name="image" linked="DataNode94329465289472" />
+        <OutputLink name="channels" linked="DataNode94259642090992" />
+        <OutputLink name="resolution" linked="DataNode94259643501576" />
+    </ImageInsight>
+    <ImageLoader name="ImageLoader94844546026864" printLog="1" filename="IMG_0677-01.jpeg">
+        <OutputLink name="image" linked="DataNode94844542246272" />
+    </ImageLoader>
+    <ImageConvertor name="ImageConvertor94844549728464" printLog="1" type="OpenCVImageData">
+        <InputLink name="input" linked="DataNode94844542246272" />
+        <OutputLink name="output" linked="DataNode94844541387088" />
+    </ImageConvertor>
+    <ImageInsight name="ImageInsight94844553115600" printLog="1">
+        <InputLink name="image" linked="DataNode94844542246272" />
+        <OutputLink name="channels" linked="DataNode94844542147056" />
+        <OutputLink name="resolution" linked="DataNode94844552447096" />
+    </ImageInsight>
+    <ImageInsight name="ImageInsight94844553614768" printLog="1">
+        <InputLink name="image" linked="DataNode94844541387088" />
+        <OutputLink name="channels" linked="DataNode94844543516048" />
+        <OutputLink name="resolution" linked="DataNode94844542609976" />
+    </ImageInsight>
+    <ImageClickViewer name="ImageClickViewer94424750395296" printLog="1" crossSize="20">
+        <InputLink name="image" linked="DataNode94844541387088" />
+        <OutputLink name="clickedPoints" linked="~" />
+    </ImageClickViewer>
+    <ImageClickViewer name="ImageClickViewer94774734700208" printLog="1" crossSize="1">
+        <InputLink name="image" linked="DataNode94774730541544" />
+        <OutputLink name="clickedPoints" linked="~" />
+    </ImageClickViewer>
+    <VolumicImageSelector name="VolumicImageSelector94474154550960" printLog="1" id="10">
+        <InputLink name="imageIn" linked="DataNode94774730541544" />
+        <OutputLink name="imageOut" linked="DataNode94474151177496" />
+    </VolumicImageSelector>
+</Node>
