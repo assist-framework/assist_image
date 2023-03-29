@@ -86,7 +86,7 @@ public:
     static DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * container) {
         auto it = getFactory()->m_creators.find(ros_type);
         if (it == getFactory()->m_creators.end()) {
-            std::cerr << "Cannot create suscription " << ros_type << " is not registered in the ros2 factory !!! " << std::endl;
+            std::cerr << "Cannot create suscription " << ros_type << " is not registered in the assist factory !!! " << std::endl;
             return NULL;
         }
         return it->second->createDataToT(ros_type,container);

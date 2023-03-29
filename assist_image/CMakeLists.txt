@@ -15,9 +15,15 @@ file(GLOB_RECURSE SOURCE_FILES
         "src/*.cpp"
         )
 
+file(GLOB_RECURSE SCENE_FILES
+        "scenes/*.flow"
+        "scenes/*.flow.view"
+        )
+
+
 find_package(assist_core REQUIRED)
 
-add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
+add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} ${SCENE_FILES})
 target_link_libraries(${PROJECT_NAME} assist_core)
 set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
 

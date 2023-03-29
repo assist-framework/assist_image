@@ -1,4 +1,4 @@
-# ros2_image
+# assist_image
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://icube-forge.unistra.fr/ros2/ros2_image.git
+git remote add origin https://icube-forge.unistra.fr/assist/assist_image.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://icube-forge.unistra.fr/ros2/ros2_image/-/settings/integrations)
+- [ ] [Set up project integrations](https://icube-forge.unistra.fr/assist/assist_image/-/settings/integrations)
 
 ## Collaborate with your team
 
