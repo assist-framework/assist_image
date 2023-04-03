@@ -1,6 +1,6 @@
 #pragma once
 
-#include <assist/core/visual/WidgetData.h>
+#include <assist/core/visual/widget/WidgetData.h>
 #include <assist/image/data/ImageData.h>
 #include <GLFW/glfw3.h>
 
