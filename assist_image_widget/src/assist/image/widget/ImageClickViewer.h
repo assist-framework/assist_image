@@ -7,10 +7,13 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_internal.h>
-#include <assist/core/visual/MenuBar.h>
+#include <assist/core/visual/FlowView.h>
 #include <assist/core/visual/ImGuiWindow.h>
+#include <assist/core/visual/custom_gui/CustomGuiContext.h>
+#include <assist/core/visual/custom_gui/BaseCustomGUI.h>
 #include <GLFW/glfw3.h>
 #include <list>
+#include <assist/core/model/TaskPolicy.h>
 
 namespace assist::image {
 
@@ -19,41 +22,67 @@ namespace assist::image {
 class ImageClickViewer : public core::TaskNode {
 public:
 
-	class ImageClickViewerContainer : public visual::GuiInternalData
+	class ImageClickViewerWidget : public visual::BaseCustomGUI
 	{
-	public:
-		ImageClickViewerContainer()  {}
-		~ImageClickViewerContainer() = default;
-
-		void open(ImageClickViewer* key)
-		{
-			std::set<ImageClickViewer*>::iterator it = m_ICV.find(key);
-			if(it != m_ICV.end())
-				(*it)->open();
-		}
-
-		void add(ImageClickViewer* key)
-		{
-			m_ICV.insert(key);
-		}
-
-		void remove(ImageClickViewer* key)
-		{
-			m_ICV.erase(key);
-		}
-
-		virtual void draw(core::Context *ctx) override
-		{
-			for(auto ICV : m_ICV)
-			{
-				ICV->draw(ctx);
-			}
-		}
+    public:
+        core::Params<std::string > d_taskName;
 
 
+        ImageClickViewerWidget()
+        : d_taskName(initParams(&d_taskName,"taskName","task name"))
+        {
+            d_taskName.addCallback([this](){findTask();});
+        }
 
-	private:
-		std::set<ImageClickViewer*>  m_ICV;
+		~ImageClickViewerWidget() = default;
+
+        void findTask()
+        {
+            m_task = dynamic_cast<ImageClickViewer*>(core::utils::getObjectFromName(d_taskName.getValue(),core::Context::getRootContext()->getTasks()));
+            if(!m_task)
+                std::cout << "ERROR ImageClickViewerWidget : "<<"no ImageClickViewer task called "<<d_taskName.getValue()<<std::endl;
+        }
+
+        void disconnect(std::string name)
+        {
+            if(name == d_taskName.getValue())
+                m_task = NULL;
+        }
+
+        virtual void parametrize() override
+        {
+            std::vector<std::string> ICVNames;
+            auto & tasks = core::Context::getRootContext()->getTasks();
+            ImageClickViewer* test;
+            for (auto it=tasks.cbegin();it!=tasks.cend();it++) {
+                if (test = dynamic_cast<ImageClickViewer*>(*it))
+                    ICVNames.push_back(test->getName());
+            }
+
+            if(ICVNames.empty())
+            {
+                ImGui::TextWrapped("No image click viewer available in the context.");
+                return;
+
+            }
+            ImGui::TextWrapped("Please select a image click viewer.");
+
+            unsigned selected = 0;
+            if(visual::ImGuiMainWindow::WindowFrame::comboSelection(ICVNames,selected," "))
+                d_taskName.setValue(ICVNames[selected]);
+        }
+
+		virtual void draw(visual::FlowView* ctx) override
+        {
+            if(m_task)
+                m_task->draw(ctx);
+            else
+            {
+                parametrize();
+            }
+        }
+    private:
+        ImageClickViewer * m_task;
 	};
 
     core::DataLinkIn<BaseImageData> d_imageIn;
@@ -72,44 +101,24 @@ public:
 	, m_lastCrossSizeModification(0)
 	, m_lastNumberOfPoints(0)
     {
-        d_imageIn.addOption(core::LinkOption::REQUIRED);
-//		d_clickedPoints.addOption(core::LinkOption::REQUIRED);
-		glGenTextures(1, &m_image_texture);
+
 	}
 
 	~ImageClickViewer()
 	{
-		auto ICVContainer = core::Context::getRootContext()->internalData().get_or_create<ImageClickViewerContainer>();
-		core::Context::getRootContext()->internalData().get_or_create<visual::CustomPluginMethodsContainer>()->delCustomMethod(core::TaskNode::getName());
-
-		ICVContainer->remove(this);
+        std::string name = d_name.getValue();
+        auto & GUICtx = visual::CustomGuiContext::getGUIContext()->getGuiItems();
+        ImageClickViewerWidget* test;
+        for(visual::BaseCustomGUI * GUIItem : GUICtx)
+        {
+            if (test = dynamic_cast<ImageClickViewerWidget*>(GUIItem))
+                test->disconnect(d_name.getValue());
+        }
 	}
 
 
-    virtual void execute() override
-    {
-		if(m_init) return;
-		m_init = true;
-
-		auto ICVContainer = core::Context::getRootContext()->internalData().get_or_create<ImageClickViewerContainer>();
-		ICVContainer->add(this);
-
-		visual::CustomContextPluginMethods func = [=](core::Context* ctx ) -> void
-		{
-			auto ID  = ctx->internalData().get<ImageClickViewerContainer>();
-			ID->open(this);
-		};
-
-		core::Context::getRootContext()->internalData().get_or_create<visual::CustomPluginMethodsContainer>()->addCustomMethod(core::TaskNode::getName(),func);
-	}
-
-	void open() { m_open = true; }
-
-	void draw(core::Context *ctx)
+	void draw(visual::FlowView *ctx)
 	{
-		if(m_open)
-		{
-			ImGui::Begin(TaskNode::getName().c_str(), &m_open);
 
 			if(ImGui::Button("ResetPoints"))
 			{
@@ -234,8 +243,7 @@ public:
 			glBindTexture(GL_TEXTURE_2D, 0);
 
 			ImGui::EndChild();
-			ImGui::End();
-		}
+
 	}
 
 	void addCross(image::BufferImageData & in)

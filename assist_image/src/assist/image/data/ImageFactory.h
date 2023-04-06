@@ -26,17 +26,15 @@ public:
 
 	CopyImageDataToT(core::TaskNode * owner, std::string type)
     : m_data(owner->core::TaskNode::initLink(&m_data,"output","Data out"))
-    , m_type(type) {
-
-        m_data.setOption(core::LinkOption::REQUIRED);
-    }
+    , m_type(type)
+    { }
 
 
     std::string getType() const override { return m_type; }
 
     void update(const BaseImageData* in) override
 	{
-        if (!m_data.getOwner()->linksSatisfied()) return;
+        if (!m_data.isConnected()) return;
 		if (in->empty()) return;
 		m_data->beginEdit().copyFrom(in->width(),in->height(),in->channels(),in->depth(),in->data());
 		m_data->endEdit();

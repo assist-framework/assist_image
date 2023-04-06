@@ -4,6 +4,7 @@
 #include <assist/core/components/RTScheduler.h>
 #include <assist/image/data/ImageFactory.h>
 #include <assist/core/type/DataListOption.h>
+#include <assist/core/model/TaskPolicy.h>
 
 namespace assist::image {
 
@@ -18,7 +19,9 @@ public:
 	, d_input(initLink(&d_input,"input","Input image data"))
     , m_toImageT(NULL)
     {
-		d_input.addOption(core::LinkOption::REQUIRED);
+
+        installTask({ &d_input}, std::bind(&ImageConvertor::execute,this));
+
         d_type.addCallback([=]() {
 			m_toImageT = NULL;//first we delete
 			m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(),this);
@@ -26,7 +29,7 @@ public:
     }
 
 
-    virtual void execute() override
+    virtual void execute()
     {
 		if(m_toImageT)
 			m_toImageT->update(&(d_input->getValue()));

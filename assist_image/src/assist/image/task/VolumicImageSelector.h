@@ -4,6 +4,7 @@
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/type/RangeData.h>
 #include <assist/image/data/ImageData.h>
+#include <assist/core/model/TaskPolicy.h>
 
 
 namespace assist::image {
@@ -29,11 +30,11 @@ public:
     , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
-        d_imageIn.addOption(core::LinkOption::REQUIRED);
-        d_imageOut.addOption(core::LinkOption::REQUIRED);
+        installTask({ &d_imageIn}, std::bind(&VolumicImageSelector::execute,this))
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_imageOut});
 
         d_id.addCallback([=](){
-			if((!d_imageIn.isSatisfied()) || (!d_imageOut.isSatisfied()))
+			if((!d_imageIn.isConnected()) || (!d_imageOut.isConnected()))
 			{
 				std::cout<<"Link option not satisfied !!"<<std::endl;
 				return;
@@ -42,7 +43,7 @@ public:
          });
     }
 
-    virtual void execute() override
+    virtual void execute()
     {
 		d_id.beginEdit().setMin(1);
 

@@ -4,6 +4,7 @@
 #include <assist/core/type/Vec.h>
 #include <assist/core/model/TaskNode.h>
 #include <assist/image/data/ImageData.h>
+#include <assist/core/model/TaskPolicy.h>
 
 
 namespace assist::image {
@@ -21,13 +22,12 @@ public:
     , d_resolution(initLink(&d_resolution, "resolution","Resolution"))
     , d_channels(initLink(&d_channels, "channels","Channels"))
     {
-        d_imageIn.addOption(core::LinkOption::REQUIRED);
-        d_resolution.addOption(core::LinkOption::REQUIRED);
-        d_channels.addOption(core::LinkOption::REQUIRED);
+        installTask({ &d_imageIn}, std::bind(&ImageInsight::execute,this))
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_channels,&d_resolution});
 
     }
 
-    virtual void execute() override
+    virtual void execute()
     {
 
         d_resolution->setValue(Vec3u(d_imageIn->getValue().width(),d_imageIn->getValue().height(),d_imageIn->getValue().depth()));

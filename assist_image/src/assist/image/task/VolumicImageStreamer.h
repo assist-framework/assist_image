@@ -4,6 +4,7 @@
 #include <assist/core/model/TaskNode.h>
 #include <assist/core/components/RTScheduler.h>
 #include <assist/image/data/ImageData.h>
+#include <assist/core/model/TaskPolicy.h>
 
 
 namespace assist::image {
@@ -32,12 +33,12 @@ public:
     {
         m_imageId =1;
 
-        d_imageIn.addOption(core::LinkOption::REQUIRED);
-        d_imageOut.addOption(core::LinkOption::REQUIRED);
-        d_scheduler.addOption(core::LinkOption::REQUIRED);
+        installTask({ &d_imageIn, &d_scheduler}, std::bind(&VolumicImageStreamer::execute,this))
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_imageOut});
+
     }
 
-    virtual void execute() override
+    virtual void execute()
     {
 
 
