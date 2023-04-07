@@ -1,6 +1,2 @@
-add_subdirectory(assist_image)
-
-find_package(assist_imgui QUIET)
-if(assist_imgui_FOUND)
-    add_subdirectory(assist_image_widget)
-endif()
+add_cmake_plugin(image/assist_image/assist_image)
+add_cmake_plugin(image/assist_image/assist_image_widget)
