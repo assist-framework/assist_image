@@ -55,7 +55,7 @@ public:
             auto & tasks = core::Context::getRootContext()->getTasks();
             ImageClickViewer* test;
             for (auto it=tasks.cbegin();it!=tasks.cend();it++) {
-                if (test = dynamic_cast<ImageClickViewer*>(*it))
+                if ((test = dynamic_cast<ImageClickViewer*>(*it)))
                     ICVNames.push_back(test->getName());
             }
 
@@ -111,13 +111,13 @@ public:
         ImageClickViewerWidget* test;
         for(visual::BaseCustomGUI * GUIItem : GUICtx)
         {
-            if (test = dynamic_cast<ImageClickViewerWidget*>(GUIItem))
+            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
                 test->disconnect(d_name.getValue());
         }
 	}
 
 
-	void draw(visual::FlowView *ctx)
+    void draw(visual::FlowView */*ctx*/)
 	{
 
 			if(ImGui::Button("ResetPoints"))
@@ -153,7 +153,7 @@ public:
 
 			if(   (m_lastImageModifcation != d_imageIn.getNumberOfModification())
 				||(m_lastCrossSizeModification != d_crossSize.getNumberOfModification())
-				||(m_lastNumberOfPoints != m_crossPoints.size()))
+                ||((unsigned) m_lastNumberOfPoints != m_crossPoints.size()))
 			{
 				m_lastImageModifcation = d_imageIn.getNumberOfModification();
 				m_lastCrossSizeModification = d_crossSize.getNumberOfModification();

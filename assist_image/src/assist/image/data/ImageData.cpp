@@ -1,5 +1,3 @@
-#pragma once
-
 #include <assist/image/data/ImageData.h>
 #include <assist/core/ObjectFactory.h>
 #include <assist/image/data/ImageFactory.h>

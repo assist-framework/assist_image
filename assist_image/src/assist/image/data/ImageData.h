@@ -31,7 +31,7 @@ public:
         return width()*height()*channels() == 0;
     }
 
-	virtual inline void copyFrom(unsigned width,unsigned height,unsigned channel,unsigned depth,const unsigned char *  data ) {};
+    virtual inline void copyFrom(unsigned /*width*/,unsigned /*height*/,unsigned /*channel*/,unsigned /*depth*/,const unsigned char *  /*data*/ ) {}
 
     friend inline std::istream& operator >> ( std::istream& in, BaseImageData & ) { return in; }
 

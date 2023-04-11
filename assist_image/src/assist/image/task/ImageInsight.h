@@ -12,9 +12,9 @@ namespace assist::image {
 class ImageInsight : public core::TaskNode  {
 public:
 
-    core::DataLinkOut<unsigned> d_channels;
-    core::DataLinkOut<Vec3u> d_resolution;
     core::DataLinkIn<BaseImageData> d_imageIn;
+    core::DataLinkOut<Vec3u> d_resolution;
+    core::DataLinkOut<unsigned> d_channels;
 
 
     ImageInsight()

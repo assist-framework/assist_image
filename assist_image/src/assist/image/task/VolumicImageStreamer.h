@@ -17,9 +17,9 @@ class VolumicImageStreamer : public core::TaskNode {
 public:
 
     core::DataLinkIn<core::DataRTScheduler> d_scheduler;
-    core::Params<Vec2u> d_id;
     core::DataLinkIn<BufferImageData> d_imageIn;
     core::DataLinkOut<BufferImageData> d_imageOut;
+    core::Params<Vec2u> d_id;
 
     /*!
     * \fn VTKDicomLoader ()
