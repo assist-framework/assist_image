@@ -34,7 +34,7 @@ public:
         m_imageId =1;
 
         installTask({ &d_imageIn, &d_scheduler}, std::bind(&VolumicImageStreamer::execute,this))
-                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_imageOut,&d_imageIn});
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_imageOut,&d_imageIn});
 
     }
 

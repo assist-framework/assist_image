@@ -31,7 +31,7 @@ public:
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
         installTask({ &d_imageIn}, std::bind(&VolumicImageSelector::execute,this))
-                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseDataLink*>{&d_imageOut});
+                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_imageOut});
 
         d_id.addCallback([=](){
 			if((!d_imageIn.isConnected()) || (!d_imageOut.isConnected()))
