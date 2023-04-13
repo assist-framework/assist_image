@@ -23,7 +23,7 @@ public:
     , d_channels(initLink(&d_channels, "channels","Channels"))
     {
         installTask({ &d_imageIn}, std::bind(&ImageInsight::execute,this))
-                .setPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_channels,&d_resolution});
+        .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_channels,&d_resolution});
 
     }
 
