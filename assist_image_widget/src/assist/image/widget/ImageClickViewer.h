@@ -14,6 +14,7 @@
 #include <GLFW/glfw3.h>
 #include <list>
 #include <assist/core/model/TaskPolicy.h>
+#include <GL/gl.h>
 
 namespace assist::image {
 
