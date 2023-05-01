@@ -4,7 +4,7 @@
 namespace assist::image {
 
 int ImageTransformClass = core::RegisterObject("ImageTransform")
-        .add<core::DataNode<ImageTransform> >();
+.add_data<ImageTransform>();
 
 
 }

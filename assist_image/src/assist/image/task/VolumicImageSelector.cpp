@@ -4,6 +4,6 @@
 namespace assist::image {
 
 int VolumicImageSelectorClass = core::RegisterObject("VolumicImageSelector")
-.add<VolumicImageSelector>();
+.add_task<VolumicImageSelector>();
 
 }

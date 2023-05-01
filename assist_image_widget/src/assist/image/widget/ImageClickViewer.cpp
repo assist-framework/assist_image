@@ -5,7 +5,9 @@
 namespace assist::image {
 
 int ImageClickViewerClass = core::RegisterObject("ImageClickViewer")
-        .add<ImageClickViewer>();
+.add_task<ImageClickViewer>();
+
 int ImageClickViewerWidget =visual::CustomGUIFactory::RegisterClass()
-        .add<ImageClickViewer::ImageClickViewerWidget>("ImageClickViewerWidget");
+.add<ImageClickViewer::ImageClickViewerWidget>("ImageClickViewerWidget");
+
 }

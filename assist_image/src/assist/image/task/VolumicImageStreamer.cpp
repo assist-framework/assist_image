@@ -4,6 +4,6 @@
 namespace assist::image {
 
 int VolumicImageStreamerClass = core::RegisterObject("VolumicImageStreamer")
-        .add<VolumicImageStreamer>();
+.add_task<VolumicImageStreamer>();
 
 }

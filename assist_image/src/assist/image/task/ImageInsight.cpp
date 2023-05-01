@@ -4,6 +4,6 @@
 namespace assist::image {
 
 int ImageInsightClass = core::RegisterObject("ImageInsight")
-        .add<ImageInsight>();
+.add_task<ImageInsight>();
 
 }

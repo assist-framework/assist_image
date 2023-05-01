@@ -5,10 +5,10 @@
 namespace assist::image {
 
 int DataIntClass = core::RegisterObject("BufferImage")
-        .add<core::DataNode<BufferImageData> >();
+.add_data<BufferImageData>();
 
 int BufferImageFactory = image::FactoryImage::RegisterClass()
-		.add<BufferImageData>("BufferImageData");
+.add<BufferImageData>("BufferImageData");
 
 }
 

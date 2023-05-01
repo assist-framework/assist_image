@@ -4,6 +4,6 @@
 namespace assist::image {
 
 int ImageConvertorClass = core::RegisterObject("ImageConvertor")
-.add<ImageConvertor>();
+.add_task<ImageConvertor>();
 
 }
