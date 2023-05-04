@@ -12,13 +12,14 @@ template < class T>
 class ImageDataWidget : public visual::WidgetData {
 public:
 
-    ImageDataWidget(core::BaseDataContainer  * p) : m_lastNumberOfModification(-1)
-	{
+    ImageDataWidget(core::BaseDataContainer  * p)
+    : WidgetData(p)
+    , m_lastNumberOfModification(-1) {
 		m_data = dynamic_cast<core::DataNode<T> *>(p);
 		glGenTextures(1, &m_image_texture);
 	}
 
-    void draw(float width, float height) override
+    void internal_draw(float width, float height) override
 	{
 		if(m_lastNumberOfModification != m_data->getNumberOfModification())
 		{
