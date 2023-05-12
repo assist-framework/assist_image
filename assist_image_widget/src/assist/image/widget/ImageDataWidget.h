@@ -24,25 +24,25 @@ public:
 		if(m_lastNumberOfModification != m_data->getNumberOfModification())
 		{
 			if (height < 0.0)
-			height = width / ((float) m_data->getValue().width()) * m_data->getValue().height();
+            height = width / ((float) m_data->getValue().width()) * m_data->getValue().height();
 
-			if (m_data->getValue().empty()) return;
-			if (m_data->getValue().data() == NULL)
+            if (m_data->getValue().empty()) return;
+            if (m_data->getValue().data() == NULL)
 				return;
 
 			GLenum imageType;
 			GLenum imageType8;
-			if (m_data->getValue().channels() == 1)
+            if (m_data->getValue().channels() == 1)
 			{
 				imageType = GL_LUMINANCE;
 				imageType8 = GL_LUMINANCE8;
 			}
-			else if (m_data->getValue().channels() == 3)
+            else if (m_data->getValue().channels() == 3)
 			{
 				imageType = GL_RGB;
 				imageType8 = GL_RGB8;
 			}
-			else if (m_data->getValue().channels() == 4)
+            else if (m_data->getValue().channels() == 4)
 			{
 				imageType = GL_RGBA;
 				imageType8 = GL_RGBA8;
@@ -67,13 +67,13 @@ public:
 
 			// Upload pixels into texture
 	#if defined(GL_UNPACK_ROW_LENGTH) && !defined(__EMSCRIPTEN__)
-			glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) m_data->getValue().width());
-			glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) m_data->getValue().height());
+            glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) m_data->getValue().width());
+            glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) m_data->getValue().height());
 	#endif
 			glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
 
-					glTexImage2D(GL_TEXTURE_2D, 0, imageType8, m_data->getValue().width(), m_data->getValue().height(), 0,
-								 imageType, GL_UNSIGNED_BYTE, m_data->getValue().data());
+                    glTexImage2D(GL_TEXTURE_2D, 0, imageType8, m_data->getValue().width(), m_data->getValue().height(), 0,
+                                 imageType, GL_UNSIGNED_BYTE, m_data->getValue().data());
 			glBindTexture(GL_TEXTURE_2D, 0);
 
 			m_lastNumberOfModification = m_data->getNumberOfModification();

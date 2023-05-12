@@ -36,8 +36,8 @@ public:
 	{
         if (!m_data.isConnected()) return;
 		if (in->empty()) return;
-		m_data->beginEdit().copyFrom(in->width(),in->height(),in->channels(),in->depth(),in->data());
-		m_data->endEdit();
+        m_data.beginEdit().copyFrom(in->width(),in->height(),in->channels(),in->depth(),in->data());
+        m_data.endEdit();
 	}
 
 private:

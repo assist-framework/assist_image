@@ -42,7 +42,7 @@ public:
     {
 
 
-        auto imageIn = d_imageIn->getValue();
+        auto imageIn = d_imageIn.getValue();
         Vec2u range;
         range[0] = (d_id.getValue()[0]>imageIn.depth()) ? imageIn.depth() : d_id.getValue()[0];
         range[1] = (d_id.getValue()[1]>imageIn.depth()) ? imageIn.depth() : d_id.getValue()[1];
@@ -54,9 +54,9 @@ public:
 
         std::vector<unsigned char > temp;
 
-        if(d_imageIn->getValue().depth() == 0)
+        if(d_imageIn.getValue().depth() == 0)
         {
-            d_imageOut->setValue(BufferImageData(0,0,0,0,temp));
+            d_imageOut.setValue(BufferImageData(0,0,0,0,temp));
             return;
         };
 
@@ -64,7 +64,7 @@ public:
         temp.resize(nbuchar);
 
         memcpy(temp.data(),imageIn.data(m_imageId-1), nbuchar*sizeof(unsigned char));
-        d_imageOut->setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
+        d_imageOut.setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
     }
 
     unsigned m_imageId;

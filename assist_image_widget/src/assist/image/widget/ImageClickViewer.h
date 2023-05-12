@@ -131,14 +131,14 @@ public:
 			{
 				if(d_clickedPoints.isConnected())
 				{
-					std::vector<Vec2i> &clickedPoints = d_clickedPoints->beginEdit();
+                    std::vector<Vec2i> &clickedPoints = d_clickedPoints.beginEdit();
 					clickedPoints.resize(m_crossPoints.size());
 
 					unsigned i = 0;
 					for (auto it = m_crossPoints.begin(); it != m_crossPoints.end(); ++it, ++i)
 						clickedPoints[i] = (*it);
 
-					d_clickedPoints->endEdit();
+                    d_clickedPoints.endEdit();
 				}
 			}
 			ImGui::SameLine();
@@ -149,7 +149,7 @@ public:
 
 
 			if(!d_imageIn.isConnected()) return;
-			if (d_imageIn->getValue().data() == NULL)
+			if (d_imageIn.getValue().data() == NULL)
 				return;
 
 			if(   (m_lastImageModifcation != d_imageIn.getNumberOfModification())
@@ -161,7 +161,7 @@ public:
 				m_lastNumberOfPoints = m_crossPoints.size();
 
 
-				m_currImage = d_imageIn->getValue();
+				m_currImage = d_imageIn.getValue();
 				addCross(m_currImage);
 
 				GLenum imageType;

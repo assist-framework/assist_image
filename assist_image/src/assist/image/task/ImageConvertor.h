@@ -32,7 +32,7 @@ public:
     virtual void execute()
     {
 		if(m_toImageT)
-			m_toImageT->update(&(d_input->getValue()));
+			m_toImageT->update(&(d_input.getValue()));
     }
 
 private:

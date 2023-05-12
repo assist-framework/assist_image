@@ -47,14 +47,14 @@ public:
     {
 		d_id.beginEdit().setMin(1);
 
-		d_id.beginEdit().setMax(d_imageIn->getValue().depth());
-        auto imageIn = d_imageIn->getValue();
+		d_id.beginEdit().setMax(d_imageIn.getValue().depth());
+        auto imageIn = d_imageIn.getValue();
         std::vector<unsigned char > temp;
 
-        unsigned id = std::max(std::min(d_id.getValue().getValue(),(int) d_imageIn->getValue().depth()), 1);
-        if(d_imageIn->getValue().depth() == 0)
+        unsigned id = std::max(std::min(d_id.getValue().getValue(),(int) d_imageIn.getValue().depth()), 1);
+        if(d_imageIn.getValue().depth() == 0)
         {
-            d_imageOut->setValue(BufferImageData(0,0,0,0,temp));
+            d_imageOut.setValue(BufferImageData(0,0,0,0,temp));
             return;
         };
 
@@ -62,7 +62,7 @@ public:
         temp.resize(nbuchar);
 
         memcpy(temp.data(),imageIn.data(id-1), nbuchar*sizeof(unsigned char));
-        d_imageOut->setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
+        d_imageOut.setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
 
     }
 

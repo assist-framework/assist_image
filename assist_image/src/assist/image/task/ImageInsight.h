@@ -30,8 +30,8 @@ public:
     virtual void execute()
     {
 
-        d_resolution->setValue(Vec3u(d_imageIn->getValue().width(),d_imageIn->getValue().height(),d_imageIn->getValue().depth()));
-        d_channels->setValue(d_imageIn->getValue().channels());
+        d_resolution.setValue(Vec3u(d_imageIn.getValue().width(),d_imageIn.getValue().height(),d_imageIn.getValue().depth()));
+        d_channels.setValue(d_imageIn.getValue().channels());
     }
 
 };
