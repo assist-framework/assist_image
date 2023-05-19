@@ -5,7 +5,6 @@
 namespace assist::image {
 
 int imageWidgets = visual::WidgetFactory::RegisterClass()
-.add<core::DataNode<assist::image::BufferImageData>, ImageDataWidget<assist::image::BufferImageData> >()
-        ;
+.add_widget<assist::image::BufferImageData, ImageDataWidget<assist::image::BufferImageData> >();
 
 }
