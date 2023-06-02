@@ -20,7 +20,8 @@ public:
     , m_toImageT(NULL)
     {
 
-        installTask({ &d_input}, std::bind(&ImageConvertor::execute,this));
+        installTask({ &d_input}, std::bind(&ImageConvertor::execute,this))
+        .addPolicy<core::TaskPolicy_OnConnectionAndModification>();
 
         d_type.addCallback([=]() {
 			m_toImageT = NULL;//first we delete
