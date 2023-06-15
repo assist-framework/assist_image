@@ -30,8 +30,11 @@ public:
     , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
-        installTask({ &d_imageIn}, std::bind(&VolumicImageSelector::execute,this))
-        .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_imageOut});
+        installTask(std::bind(&VolumicImageSelector::execute,this))
+		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_imageOut})
+		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
+		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
+		.addInputs<core::TaskInput_OnValidation >();
 
         d_id.addCallback([=](){
 			if((!d_imageIn.isConnected()) || (!d_imageOut.isConnected()))

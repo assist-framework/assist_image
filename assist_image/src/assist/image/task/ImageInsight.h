@@ -22,9 +22,11 @@ public:
     , d_resolution(initLink(&d_resolution, "resolution","Resolution"))
     , d_channels(initLink(&d_channels, "channels","Channels"))
     {
-        installTask({ &d_imageIn}, std::bind(&ImageInsight::execute,this))
-        .addPolicy<core::TaskPolicy_Required>(std::list<core::BaseLink*>{&d_channels,&d_resolution})
-        .addPolicy<core::TaskPolicy_OnConnectionAndModification>();
+        installTask(std::bind(&ImageInsight::execute,this))
+		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_resolution,&d_channels})
+		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
+		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
+		.addInputs<core::TaskInput_OnValidation >();
 
     }
 

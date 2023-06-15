@@ -20,8 +20,11 @@ public:
     , m_toImageT(NULL)
     {
 
-        installTask({ &d_input}, std::bind(&ImageConvertor::execute,this))
-        .addPolicy<core::TaskPolicy_OnConnectionAndModification>();
+        installTask( std::bind(&ImageConvertor::execute,this))
+			.addRequirements<core::TaskRequirement_Connected>({&d_input})
+			.addRequirements<core::TaskRequirement_DataValid>({&d_input})
+			.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_input})
+			.addInputs<core::TaskInput_OnValidation >();
 
         d_type.addCallback([=]() {
 			m_toImageT = NULL;//first we delete
@@ -36,8 +39,11 @@ public:
 			m_toImageT->update(&(d_input.getValue()));
     }
 
+	LocalTask::SPtr getTask() {return m_task;}
+
 private:
     DataImage::SPtr m_toImageT;
+	LocalTask::SPtr m_task;
 
 };
 

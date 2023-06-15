@@ -24,10 +24,8 @@ template<class LIBRARY_T>
 class CopyImageDataToT: public DataImage {
 public:
 
-	CopyImageDataToT(core::TaskNode * owner, std::string type)
-    : m_data(owner->core::TaskNode::initLink(&m_data,"output","Data out"))
-    , m_type(type)
-    { }
+	CopyImageDataToT(core::TaskNode * owner, std::string type);
+	~CopyImageDataToT();
 
 
     std::string getType() const override { return m_type; }
@@ -42,6 +40,7 @@ public:
 
 private:
     core::DataLinkOut<LIBRARY_T> m_data;
+	core::TaskNode * m_owner;
     std::string m_type;
 };
 
