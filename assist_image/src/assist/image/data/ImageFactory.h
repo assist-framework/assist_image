@@ -24,11 +24,24 @@ template<class LIBRARY_T>
 class CopyImageDataToT: public DataImage {
 public:
 
-	CopyImageDataToT(core::TaskNode * owner, std::string type);
-	~CopyImageDataToT();
+
+	CopyImageDataToT(core::TaskNode *owner, std::string type)
+			: m_data(owner->core::TaskNode::initLink(&m_data, "output", "Data out")), m_type(type), m_owner(owner)
+	{
+		(*(m_owner->getTasks().begin()))->getRequirements()[0]->addLink(&m_data);
+		(*(m_owner->getTasks().begin()))->getInputs()[0]->addInput(&m_data);
+	}
 
 
-    std::string getType() const override { return m_type; }
+	~CopyImageDataToT()
+	{
+		(*(m_owner->getTasks().begin()))->getRequirements()[0]->removeLink(&m_data);
+		(*(m_owner->getTasks().begin()))->getInputs()[0]->removeInput(&m_data);
+	}
+
+
+
+	std::string getType() const override { return m_type; }
 
     void update(const BaseImageData* in) override
 	{

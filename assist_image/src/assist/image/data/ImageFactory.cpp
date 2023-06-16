@@ -11,22 +11,5 @@ FactoryImage * FactoryImage::getFactory() {
 }
 
 
-template<class T>
-CopyImageDataToT<T>::CopyImageDataToT(core::TaskNode *owner, std::string type)
-: m_data(owner->core::TaskNode::initLink(&m_data,"output","Data out"))
-, m_type(type)
-, m_owner(owner)
-{
-	reinterpret_cast<ImageConvertor*>(m_owner)->getTask()->getRequirements()[0]->addLink(m_data);
-	reinterpret_cast<ImageConvertor*>(m_owner)->getTask()->getInputs()[0]->addInput(m_data);
-}
-
-
-template<class T>
-CopyImageDataToT<T>::~CopyImageDataToT()
-{
-	reinterpret_cast<ImageConvertor*>(m_owner)->getTask()->getRequirements()[0]->removeLink(m_data);
-	reinterpret_cast<ImageConvertor*>(m_owner)->getTask()->getInputs()[0]->removeInput(m_data);
-}
 
 }

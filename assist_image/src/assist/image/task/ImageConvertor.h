@@ -39,7 +39,6 @@ public:
 			m_toImageT->update(&(d_input.getValue()));
     }
 
-	LocalTask::SPtr getTask() {return m_task;}
 
 private:
     DataImage::SPtr m_toImageT;
