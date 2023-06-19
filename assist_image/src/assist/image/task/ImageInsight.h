@@ -26,7 +26,7 @@ public:
 		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_resolution,&d_channels})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
 		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
-		.addInputs<core::TaskInput_OnValidation >();
+		.addInputs<core::TaskInput_OnTaskValidation >();
 
     }
 

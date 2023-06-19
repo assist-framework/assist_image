@@ -34,7 +34,7 @@ public:
 		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_imageOut})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
 		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
-		.addInputs<core::TaskInput_OnValidation >();
+		.addInputs<core::TaskInput_OnTaskValidation >();
 
         d_id.addCallback([=](){
 			if((!d_imageIn.isConnected()) || (!d_imageOut.isConnected()))

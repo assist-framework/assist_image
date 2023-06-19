@@ -37,7 +37,7 @@ public:
 		.addRequirements<core::TaskRequirement_Connected>({&d_scheduler,&d_imageIn})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
 		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn,&d_scheduler})
-		.addInputs<core::TaskInput_OnValidation >();
+		.addInputs<core::TaskInput_OnTaskValidation >();
     }
 
     virtual void execute()
