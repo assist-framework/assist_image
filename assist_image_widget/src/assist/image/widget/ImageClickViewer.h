@@ -69,7 +69,7 @@ public:
             ImGui::TextWrapped("Please select a image click viewer.");
 
             unsigned selected = 0;
-            if(visual::ImGuiMainWindow::WindowFrame::comboSelection(ICVNames,selected," "))
+            if(visual::WindowFrame::comboSelection(ICVNames,selected," "))
                 d_taskName.setValue(ICVNames[selected]);
         }
 
