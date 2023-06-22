@@ -2,27 +2,27 @@
 <Node>
     <RequiredPlugin plugin="assist_cimg" />
     <RequiredPlugin plugin="assist_cv" />
-    <DataNode classname="unsigned int" name="DataNode94278904689936" saveValue="0" />
-    <DataNode classname="OpenCVImageData" name="DataNode94278905467944" saveValue="0" />
-    <DataNode classname="unsigned int" name="DataNode94259642090992" saveValue="0" />
-    <DataNode classname="Vec" name="DataNode94278905181240" saveValue="0" template="3, unsigned int" />
-    <DataNode classname="Vec" name="DataNode94259643501576" saveValue="0" template="3, unsigned int" />
-    <DataNode classname="CImageData" name="DataNode94329465289472" saveValue="0" />
-    <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg">
-        <OutputLink name="image" linked="DataNode94329465289472" />
+    <DataNode classname="unsigned int" name="DataNode94278904689936" saveValue="0" id="340957856" />
+    <DataNode classname="OpenCVImageData" name="DataNode94278905467944" saveValue="0" id="340961904" />
+    <DataNode classname="unsigned int" name="DataNode94259642090992" saveValue="0" id="340963440" />
+    <DataNode classname="Vec" name="DataNode94278905181240" saveValue="0" template="3, unsigned int" id="340964984" />
+    <DataNode classname="Vec" name="DataNode94259643501576" saveValue="0" template="3, unsigned int" id="340966520" />
+    <DataNode classname="CImageData" name="DataNode94329465289472" saveValue="0" id="341013616" />
+    <ImageLoader name="ImageLoader94329465715680" printLog="1" filename="IMG_5827.jpg" id="341013760">
+        <Connection out="image" data_id="341013616" />
     </ImageLoader>
-    <ImageInsight name="ImageInsight94278905189824" printLog="1">
-        <InputLink name="image" linked="DataNode94278905467944" />
-        <OutputLink name="resolution" linked="DataNode94278905181240" />
-        <OutputLink name="channels" linked="DataNode94278904689936" />
+    <ImageInsight name="ImageInsight94278905189824" printLog="1" id="341017680">
+        <Connection in="image" data_id="340961904" />
+        <Connection out="resolution" data_id="340964984" />
+        <Connection out="channels" data_id="340957856" />
     </ImageInsight>
-    <ImageConvertor name="ImageConvertor94278905377392" printLog="1" type="OpenCVImageData">
-        <InputLink name="input" linked="DataNode94329465289472" />
-        <OutputLink name="output" linked="DataNode94278905467944" />
+    <ImageConvertor name="ImageConvertor94278905377392" printLog="1" type="OpenCVImageData" id="341022672">
+        <Connection in="input" data_id="341013616" />
+        <Connection out="output" data_id="340961904" />
     </ImageConvertor>
-    <ImageInsight name="ImageInsight94259643618864" printLog="1">
-        <InputLink name="image" linked="DataNode94329465289472" />
-        <OutputLink name="resolution" linked="DataNode94259643501576" />
-        <OutputLink name="channels" linked="DataNode94259642090992" />
+    <ImageInsight name="ImageInsight94259643618864" printLog="1" id="341027392">
+        <Connection in="image" data_id="341013616" />
+        <Connection out="resolution" data_id="340966520" />
+        <Connection out="channels" data_id="340963440" />
     </ImageInsight>
 </Node>
