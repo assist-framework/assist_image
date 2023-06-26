@@ -7,7 +7,7 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_internal.h>
-#include <assist/core/visual/FlowView.h>
+#include <assist/core/visual/Utils.h>
 #include <assist/core/visual/ImGuiWindow.h>
 #include <assist/core/visual/custom_gui/CustomGuiContext.h>
 #include <assist/core/visual/custom_gui/BaseCustomGUI.h>
@@ -50,7 +50,7 @@ public:
                 m_task = NULL;
         }
 
-        virtual void parametrize() override
+        virtual void parametrize()
         {
             std::vector<std::string> ICVNames;
             auto & tasks = core::Context::getRootContext()->getTasks();
@@ -69,14 +69,14 @@ public:
             ImGui::TextWrapped("Please select a image click viewer.");
 
             unsigned selected = 0;
-            if(visual::WindowFrame::comboSelection(ICVNames,selected," "))
+            if(visual::comboSelection(ICVNames,selected," "))
                 d_taskName.setValue(ICVNames[selected]);
         }
 
-		virtual void draw(visual::FlowView* ctx) override
+		virtual void draw() override
         {
             if(m_task)
-                m_task->draw(ctx);
+                m_task->draw();
             else
             {
                 parametrize();
@@ -107,18 +107,19 @@ public:
 
 	~ImageClickViewer()
 	{
-        std::string name = d_name.getValue();
-        auto & GUICtx = visual::CustomGuiContext::getGUIContext()->getGuiItems();
-        ImageClickViewerWidget* test;
-        for(visual::BaseCustomGUI * GUIItem : GUICtx)
-        {
-            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
-                test->disconnect(d_name.getValue());
-        }
+		//TODO
+//        std::string name = d_name.getValue();
+//        auto & GUICtx = visual::CustomGuiContext::getGUIContext()->getGuiItems();
+//        ImageClickViewerWidget* test;
+//        for(visual::BaseCustomGUI * GUIItem : GUICtx)
+//        {
+//            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
+//                test->disconnect(d_name.getValue());
+//        }
 	}
 
 
-    void draw(visual::FlowView */*ctx*/)
+    void draw()
 	{
 
 			if(ImGui::Button("ResetPoints"))
