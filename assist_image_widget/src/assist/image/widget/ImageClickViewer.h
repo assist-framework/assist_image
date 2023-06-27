@@ -31,6 +31,7 @@ public:
 
         ImageClickViewerWidget()
         : d_taskName(initParams(&d_taskName,"taskName","task name"))
+		, m_task(NULL)
         {
             d_taskName.addCallback([this](){findTask();});
         }
@@ -39,7 +40,7 @@ public:
 
         void findTask()
         {
-            m_task = dynamic_cast<ImageClickViewer*>(core::utils::getObjectFromName(d_taskName.getValue(),core::Context::getRootContext()->getTasks()));
+            m_task = dynamic_cast<ImageClickViewer*>(core::Context::getRootContext()->getGlobalTask(d_taskName.getValue()));
             if(!m_task)
                 std::cout << "ERROR ImageClickViewerWidget : "<<"no ImageClickViewer task called "<<d_taskName.getValue()<<std::endl;
         }
@@ -108,14 +109,14 @@ public:
 	~ImageClickViewer()
 	{
 		//TODO
-//        std::string name = d_name.getValue();
-//        auto & GUICtx = visual::CustomGuiContext::getGUIContext()->getGuiItems();
-//        ImageClickViewerWidget* test;
-//        for(visual::BaseCustomGUI * GUIItem : GUICtx)
-//        {
-//            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
-//                test->disconnect(d_name.getValue());
-//        }
+        std::string name = d_name.getValue();
+		auto & custom_gui = visual::CustomGuiContext::getGUIContext()->getCustomGui();
+        ImageClickViewerWidget* test;
+        for(visual::BaseCustomGUI * GUIItem : custom_gui)
+        {
+            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
+                test->disconnect(d_name.getValue());
+        }
 	}
 
 
