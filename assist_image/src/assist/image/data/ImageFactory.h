@@ -15,7 +15,7 @@ public:
 
     typedef std::shared_ptr<DataImage> SPtr;
 
-    virtual void update(const BaseImageData* ) {};
+    virtual void update(const BaseImageData* ) {}
 
     virtual std::string getType() const = 0;
 };
