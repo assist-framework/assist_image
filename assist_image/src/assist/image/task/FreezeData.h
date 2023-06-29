@@ -21,10 +21,8 @@ public:
     , d_freezeData(initLink(&d_freezeData, "freezeData", "freezeData"))
     {
         installTask(std::bind(&FreezeData::execute,this))
-        .template addRequirements<core::TaskRequirement_Connected>({&d_scheduler,&d_inputDataToFreeze})
-        .template addRequirements<core::TaskRequirement_DataValid>({&d_scheduler})
-        .template addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_scheduler})
-        .template addInputs<core::TaskInput_OnTaskValidation >();
+        .template addRequirements<core::TaskRequirement_Connected>({&d_inputDataToFreeze,&d_freezeData})
+        .template addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_scheduler});
     }
 
     virtual void execute(){
