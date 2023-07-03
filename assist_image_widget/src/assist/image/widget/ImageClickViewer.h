@@ -31,7 +31,7 @@ public:
 
         ImageClickViewerWidget()
         : d_taskName(initParams(&d_taskName,"taskName","task name"))
-		, m_task(NULL)
+        , m_task(std::weak_ptr<ImageClickViewer>())
         {
             d_taskName.addCallback([this](){findTask();});
         }
@@ -40,24 +40,24 @@ public:
 
         void findTask()
         {
-            m_task = dynamic_cast<ImageClickViewer*>(core::Context::getRootContext()->getGlobalTask(d_taskName.getValue()));
-            if(!m_task)
+            m_task = core::Context::getRootContext()->getGlobalTask(d_taskName.getValue());
+            if(!std::dynamic_pointer_cast<ImageClickViewer>(m_task.lock()))
                 std::cout << "ERROR ImageClickViewerWidget : "<<"no ImageClickViewer task called "<<d_taskName.getValue()<<std::endl;
         }
 
         void disconnect(std::string name)
         {
             if(name == d_taskName.getValue())
-                m_task = NULL;
+                m_task = std::weak_ptr<ImageClickViewer>();
         }
 
         virtual void parametrize()
         {
             std::vector<std::string> ICVNames;
             auto & tasks = core::Context::getRootContext()->getTasks();
-            ImageClickViewer* test;
+            ImageClickViewer::SPtr test;
             for (auto it=tasks.cbegin();it!=tasks.cend();it++) {
-                if ((test = dynamic_cast<ImageClickViewer*>(*it)))
+                if ((test = std::dynamic_pointer_cast<ImageClickViewer>(*it)))
                     ICVNames.push_back(test->getName());
             }
 
@@ -76,15 +76,15 @@ public:
 
 		virtual void draw() override
         {
-            if(m_task)
-                m_task->draw();
-            else
-            {
+            auto t = m_task.lock();
+            if(t) {
+                std::dynamic_pointer_cast<ImageClickViewer>(t)->draw();
+            } else {
                 parametrize();
             }
         }
     private:
-        ImageClickViewer * m_task;
+        core::TaskNode::WPtr m_task;
 	};
 
     core::DataLinkIn<BaseImageData> d_imageIn;
