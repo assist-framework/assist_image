@@ -9,40 +9,41 @@
 namespace assist::image {
 
 template < class T>
-class ImageDataWidget : public visual::WidgetData {
+class ImageDataWidget : public visual::TWidgetData<T> {
 public:
 
-    ImageDataWidget(core::BaseDataContainer  * p)
-    : WidgetData(p)
+    typedef visual::TWidgetData<T> Inherit;
+    typedef typename Inherit::DATA DATA;
+
+    ImageDataWidget(typename DATA::WPtr p)
+    : Inherit(p)
     , m_lastNumberOfModification(-1) {
-		m_data = dynamic_cast<core::DataNode<T> *>(p);
 		glGenTextures(1, &m_image_texture);
 	}
 
-    void internal_draw(float width, float height) override
-	{
-		if(m_lastNumberOfModification != m_data->getNumberOfModification())
+    void internal_draw(DATA * data, float width, float height) override {
+        if(m_lastNumberOfModification != data->getNumberOfModification())
 		{
 			if (height < 0.0)
-            height = width / ((float) m_data->getValue().width()) * m_data->getValue().height();
+            height = width / ((float) data->getValue().width()) * data->getValue().height();
 
-            if (m_data->getValue().empty()) return;
-            if (m_data->getValue().data() == NULL)
+            if (data->getValue().empty()) return;
+            if (data->getValue().data() == NULL)
 				return;
 
 			GLenum imageType;
 			GLenum imageType8;
-            if (m_data->getValue().channels() == 1)
+            if (data->getValue().channels() == 1)
 			{
 				imageType = GL_LUMINANCE;
 				imageType8 = GL_LUMINANCE8;
 			}
-            else if (m_data->getValue().channels() == 3)
+            else if (data->getValue().channels() == 3)
 			{
 				imageType = GL_RGB;
 				imageType8 = GL_RGB8;
 			}
-            else if (m_data->getValue().channels() == 4)
+            else if (data->getValue().channels() == 4)
 			{
 				imageType = GL_RGBA;
 				imageType8 = GL_RGBA8;
@@ -67,16 +68,16 @@ public:
 
 			// Upload pixels into texture
 	#if defined(GL_UNPACK_ROW_LENGTH) && !defined(__EMSCRIPTEN__)
-            glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) m_data->getValue().width());
-            glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) m_data->getValue().height());
+            glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) data->getValue().width());
+            glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) data->getValue().height());
 	#endif
 			glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
 
-                    glTexImage2D(GL_TEXTURE_2D, 0, imageType8, m_data->getValue().width(), m_data->getValue().height(), 0,
-                                 imageType, GL_UNSIGNED_BYTE, m_data->getValue().data());
+                    glTexImage2D(GL_TEXTURE_2D, 0, imageType8, data->getValue().width(), data->getValue().height(), 0,
+                                 imageType, GL_UNSIGNED_BYTE, data->getValue().data());
 			glBindTexture(GL_TEXTURE_2D, 0);
 
-			m_lastNumberOfModification = m_data->getNumberOfModification();
+            m_lastNumberOfModification = data->getNumberOfModification();
 		}
 
 		ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
@@ -85,8 +86,7 @@ public:
 	}
 
 private:
-    core::DataNode<T> * m_data;
-	long m_lastNumberOfModification;
+    long m_lastNumberOfModification;
 	GLuint m_image_texture;
 };
 
