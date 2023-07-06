@@ -103,7 +103,7 @@ public:
 	, m_lastCrossSizeModification(0)
 	, m_lastNumberOfPoints(0)
     {
-
+		glGenTextures(1,&m_image_texture);
 	}
 
 	~ImageClickViewer()
