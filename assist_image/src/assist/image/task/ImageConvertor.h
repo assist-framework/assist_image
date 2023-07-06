@@ -42,7 +42,7 @@ public:
 
 private:
     DataImage::SPtr m_toImageT;
-	LocalTask::SPtr m_task;
+    core::LocalTask::SPtr m_task;
 
 };
 
