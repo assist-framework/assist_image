@@ -28,17 +28,11 @@ public:
 	, d_3Dpoints(initLink(&d_3Dpoints,"3Dpoints","3Dpoints"))
 	, p_iterations(initParams(&p_iterations,(unsigned) 1 ,"iterations","iterations"))
 	{
-
-        m_task = installTask("execute",std::bind(&Stereo3DEstimation::doDetection,this,std::placeholders::_1))
-		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification>>({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection})
+        installTask("execute",std::bind(&Stereo3DEstimation::doDetection,this,std::placeholders::_1))
+        .addInputs<core::TaskInput_OnModification>({&p_iterations, &d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection})
 		.addInputs<core::TaskInput_OnTaskValidation>()
 		.addRequirements<core::TaskRequirement_Connected>({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection,&d_3Dpoints})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
-
-        p_iterations.addCallback([this](){
-            m_task->execute(core::TaskEvent::create<core::TaskEvent>());
-        });
-
 	}
 
 
@@ -102,8 +96,6 @@ public:
 
 
 	}
-
-	core::LocalTask::SPtr m_task;
 };
 
 }
