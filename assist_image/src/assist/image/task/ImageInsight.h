@@ -22,7 +22,7 @@ public:
     , d_resolution(initLink(&d_resolution, "resolution","Resolution"))
     , d_channels(initLink(&d_channels, "channels","Channels"))
     {
-        installTask(std::bind(&ImageInsight::execute,this))
+        installTask("execute", std::bind(&ImageInsight::execute,this,std::placeholders::_1))
 		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_resolution,&d_channels})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
 		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
@@ -30,9 +30,8 @@ public:
 
     }
 
-    virtual void execute()
-    {
-
+    virtual void execute(core::TaskEvent *)
+    {        
         d_resolution.setValue(Vec3u(d_imageIn.getValue().width(),d_imageIn.getValue().height(),d_imageIn.getValue().depth()));
         d_channels.setValue(d_imageIn.getValue().channels());
     }

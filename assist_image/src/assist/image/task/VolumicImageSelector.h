@@ -30,7 +30,7 @@ public:
     , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
-        installTask(std::bind(&VolumicImageSelector::execute,this))
+        installTask("execute", std::bind(&VolumicImageSelector::execute,this,std::placeholders::_1))
 		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_imageOut})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
 		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
@@ -42,11 +42,12 @@ public:
 				std::cout<<"Link option not satisfied !!"<<std::endl;
 				return;
 			}
-		 	this->execute();
+            core::TaskEvent::SPtr ev = core::TaskEvent::create<core::TaskEvent>();
+            this->execute(ev.get());
          });
     }
 
-    virtual void execute()
+    virtual void execute(core::TaskEvent *)
     {
 		d_id.beginEdit().setMin(1);
 

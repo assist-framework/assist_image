@@ -20,7 +20,7 @@ public:
     , m_toImageT(NULL)
     {
 
-        installTask( std::bind(&ImageConvertor::execute,this))
+        installTask("execute", std::bind(&ImageConvertor::execute,this,std::placeholders::_1))
 			.addRequirements<core::TaskRequirement_Connected>({&d_input})
 			.addRequirements<core::TaskRequirement_DataValid>({&d_input})
 			.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_input})
@@ -33,7 +33,7 @@ public:
     }
 
 
-    virtual void execute()
+    virtual void execute(core::TaskEvent*)
     {
 		if(m_toImageT)
 			m_toImageT->update(&(d_input.getValue()));
