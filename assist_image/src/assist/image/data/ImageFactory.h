@@ -30,15 +30,17 @@ public:
     , m_type(type)
     , m_owner(owner)
 	{
-		(*(m_owner->getTasks().begin()))->getRequirements()[0]->addLink(&m_data);
-		(*(m_owner->getTasks().begin()))->getInputs()[0]->addInput(&m_data);
+        std::cerr << "assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory::CopyImageDataToT is called but the code has been desactivated in the no_execmap branch" << std::endl;
+//        (*(m_owner->getTasks().begin()))->getRequirements()[0]->addLink(&m_data);
+//        (*(m_owner->getTasks().begin()))->getInputs()[0]->addInput(&m_data);
 	}
 
 
 	~CopyImageDataToT()
 	{
-		(*(m_owner->getTasks().begin()))->getRequirements()[0]->removeLink(&m_data);
-		(*(m_owner->getTasks().begin()))->getInputs()[0]->removeInput(&m_data);
+        std::cerr << "assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory::CopyImageDataToT is called but the code has been desactivated in the no_execmap branch" << std::endl;
+//        (*(m_owner->getTasks().begin()))->getRequirements()[0]->removeLink(&m_data);
+//        (*(m_owner->getTasks().begin()))->getInputs()[0]->removeInput(&m_data);
 	}
 
 

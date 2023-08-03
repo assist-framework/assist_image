@@ -33,17 +33,15 @@ public:
     {
         m_imageId =1;
 
-        installTask(std::bind(&VolumicImageStreamer::execute,this))
+        installTask("execute", std::bind(&VolumicImageStreamer::execute,this,std::placeholders::_1))
 		.addRequirements<core::TaskRequirement_Connected>({&d_scheduler,&d_imageIn})
 		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
 		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn,&d_scheduler})
 		.addInputs<core::TaskInput_OnTaskValidation >();
     }
 
-    virtual void execute()
+    virtual void execute(core::TaskEvent *)
     {
-
-
         auto imageIn = d_imageIn.getValue();
         Vec2u range;
         range[0] = (d_id.getValue()[0]>imageIn.depth()) ? imageIn.depth() : d_id.getValue()[0];
