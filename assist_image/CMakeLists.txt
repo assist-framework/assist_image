@@ -25,9 +25,10 @@ file(GLOB_RECURSE SCENE_FILES
 
 
 find_package(assist_core REQUIRED)
+find_package(assist_utils REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES} ${SCENE_FILES})
-target_link_libraries(${PROJECT_NAME} assist_core)
+target_link_libraries(${PROJECT_NAME} assist_core assist_utils)
 set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
 
 create_package()
