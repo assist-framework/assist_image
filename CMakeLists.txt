@@ -1,2 +1,2 @@
-add_cmake_plugin(image/assist_image/assist_image)
-add_cmake_plugin(image/assist_image/assist_image_widget)
+add_assist_plugin(image/assist_image/assist_image)
+add_assist_plugin(image/assist_image/assist_image_widget)
