@@ -31,20 +31,11 @@ public:
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     {
         installTask("execute", std::bind(&VolumicImageSelector::execute,this,std::placeholders::_1))
-		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_imageOut})
-		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
-		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
-		.addInputs<core::TaskInput_OnTaskValidation >();
-
-        d_id.addCallback([=](){
-			if((!d_imageIn.isConnected()) || (!d_imageOut.isConnected()))
-			{
-				std::cout<<"Link option not satisfied !!"<<std::endl;
-				return;
-			}
-            core::TaskEvent::SPtr ev = core::TaskEvent::create<core::TaskEvent>();
-            this->execute(ev.get());
-         });
+        .addRequirements(core::TaskRequirement_Connected::create({&d_imageIn,&d_imageOut}))
+        .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
+        .addInputs(core::TaskInput_OnModification::create({&d_imageIn,&d_id}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        ;
     }
 
     virtual void execute(core::TaskEvent *)

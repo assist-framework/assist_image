@@ -21,10 +21,11 @@ public:
     {
 
         installTask("execute", std::bind(&ImageConvertor::execute,this,std::placeholders::_1))
-			.addRequirements<core::TaskRequirement_Connected>({&d_input})
-			.addRequirements<core::TaskRequirement_DataValid>({&d_input})
-			.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_input})
-			.addInputs<core::TaskInput_OnTaskValidation >();
+        .addRequirements(core::TaskRequirement_Connected::create({&d_input}))
+        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
+        .addInputs(core::TaskInput_OnModification::create({&d_input}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        ;
 
         d_type.addCallback([=]() {
 			m_toImageT = NULL;//first we delete

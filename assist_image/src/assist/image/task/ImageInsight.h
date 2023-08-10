@@ -23,10 +23,10 @@ public:
     , d_channels(initLink(&d_channels, "channels","Channels"))
     {
         installTask("execute", std::bind(&ImageInsight::execute,this,std::placeholders::_1))
-		.addRequirements<core::TaskRequirement_Connected>({&d_imageIn,&d_resolution,&d_channels})
-		.addRequirements<core::TaskRequirement_DataValid>({&d_imageIn})
-		.addInputs<core::TaskInput_OnEvent<core::TaskEvent_Modification> >({&d_imageIn})
-		.addInputs<core::TaskInput_OnTaskValidation >();
+        .addRequirements(core::TaskRequirement_Connected::create({&d_imageIn,&d_resolution,&d_channels}))
+        .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
+        .addInputs(core::TaskInput_OnModification::create({&d_imageIn}))
+        .addInputs(core::TaskInput_OnTaskValidation::create());
 
     }
 
