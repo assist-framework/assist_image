@@ -40,7 +40,7 @@ public:
 
         void findTask()
         {
-            m_task = core::Context::getRootContext()->getGlobalTask(d_taskName.getValue());
+            m_task = core::Context::getRootContext()->getTask(d_taskName.getValue());
             if(!std::dynamic_pointer_cast<ImageClickViewer>(m_task.lock()))
                 std::cout << "ERROR ImageClickViewerWidget : "<<"no ImageClickViewer task called "<<d_taskName.getValue()<<std::endl;
         }
