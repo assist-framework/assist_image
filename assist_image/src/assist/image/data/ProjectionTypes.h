@@ -234,7 +234,7 @@ public:
 
     const Mat3x4d &getMatrix() const { return m_projectionMatrix; }
 
-    void decompose(Mat4x4d &MP, Mat4x4d &MM, Vec2u resolution, double zNear = 1.0, double zFar = 1000.0) const
+    void decompose(double * MP, double * MM, Vec2u resolution, double zNear = 1.0, double zFar = 1000.0) const
     {
         decompose(MP, MM, resolution[0], resolution[1], zNear, zFar);
     }
@@ -335,7 +335,7 @@ public:
         }
     }
 
-    static void build_opengl_projection_matrix(const Mat3x3d & cvK,Mat4x4d &MP, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) {
+    static void build_opengl_projection_matrix(const Mat3x3d & cvK,double * MP, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) {
         //Intrinsic
         // see https://strawlab.org/2011/11/05/augmented-reality-with-OpenGL
 
@@ -351,43 +351,43 @@ public:
         double n = zNear;
         double f = zFar;
 
-        MP[0][0] = fx;
-        MP[1][0] = s;
-        MP[2][0] = x0;
-        MP[3][0] = 0;
+        MP[0*4+0] = fx;
+        MP[1*4+0] = s;
+        MP[2*4+0] = x0;
+        MP[3*4+0] = 0;
 
-        MP[0][1] = 0;
-        MP[1][1] = fy;
-        MP[2][1] = y0;
-        MP[3][1] = 0;
+        MP[0*4+1] = 0;
+        MP[1*4+1] = fy;
+        MP[2*4+1] = y0;
+        MP[3*4+1] = 0;
 
-        MP[0][2] = 0;
-        MP[1][2] = 0;
-        MP[2][2] = -(f + n) / (f - n);
-        MP[3][2] = (-2.0 * n * f) / (f - n);
+        MP[0*4+2] = 0;
+        MP[1*4+2] = 0;
+        MP[2*4+2] = -(f + n) / (f - n);
+        MP[3*4+2] = (-2.0 * n * f) / (f - n);
 
-        MP[0][3] = 0;
-        MP[1][3] = 0;
-        MP[2][3] = -1;
-        MP[3][3] = 0;
+        MP[0*4+3] = 0;
+        MP[1*4+3] = 0;
+        MP[2*4+3] = -1;
+        MP[3*4+3] = 0;
     }
 
-    static void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,Mat4x4d &MM) {
+    static void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM) {
 
         for (unsigned int j = 0; j < 3; j++)
         {
             for (unsigned int i = 0; i < 3; i++)
             {
-                MM[j][i] = Rcam[j][i];
+                MM[j*4+i] = Rcam[j][i];
             }
 
-            MM[3][j] = Pcam[j];
-            MM[j][3] = 0;
+            MM[3*4+j] = Pcam[j];
+            MM[j*4+3] = 0;
         }
-        MM[3][3] = 1.0;
+        MM[3*4+3] = 1.0;
     }
 
-    void decompose(Mat4x4d &MP, Mat4x4d &MM, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) const {
+    void decompose(double * MP, double * MM, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) const {
         const Mat3x4d &M = m_projectionMatrix;
 
         if (width == 0) return;
