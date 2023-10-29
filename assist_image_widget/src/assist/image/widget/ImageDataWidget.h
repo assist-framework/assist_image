@@ -1,7 +1,7 @@
 #pragma once
 
-#include <assist/core/visual/imgui.h>
-#include <assist/core/visual/widget/WidgetData.h>
+#include <assist/visual/imgui.h>
+#include <assist/visual/widget/WidgetData.h>
 #include <assist/image/data/ImageData.h>
 #include <GLFW/glfw3.h>
 #include <GL/gl.h>

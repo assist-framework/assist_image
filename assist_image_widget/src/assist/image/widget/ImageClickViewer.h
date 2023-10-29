@@ -7,10 +7,10 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_internal.h>
-#include <assist/core/visual/Utils.h>
-#include <assist/core/visual/ImGuiWindow.h>
-#include <assist/core/visual/custom_gui/CustomGuiContext.h>
-#include <assist/core/visual/custom_gui/BaseCustomGUI.h>
+#include <assist/visual/utils/Utils.h>
+#include <assist/visual/ImguiWindow.h>
+#include <assist/visual/custom_gui/CustomGUI/CustomGuiContext.h>
+#include <assist/visual/custom_gui/BaseCustomGUI.h>
 #include <GLFW/glfw3.h>
 #include <list>
 #include <assist/core/model/TaskPolicy.h>
@@ -110,7 +110,10 @@ public:
 	{
 		//TODO
         std::string name = d_name.getValue();
-		auto & custom_gui = visual::CustomGuiContext::getGUIContext()->getCustomGui();
+        auto gui_ctx = core::Context::getRootContext()->internalData().get<visual::CustomGuiContext>();
+        if (gui_ctx==NULL) return;
+
+        auto & custom_gui = gui_ctx->getCustomGui();
         ImageClickViewerWidget* test;
         for(visual::BaseCustomGUI * GUIItem : custom_gui)
         {

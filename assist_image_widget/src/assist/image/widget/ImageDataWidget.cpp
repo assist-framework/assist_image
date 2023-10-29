@@ -1,5 +1,5 @@
 #include <assist/image/widget/ImageDataWidget.h>
-#include <assist/core/visual/widget/WidgetFactory.h>
+#include <assist/visual/widget/WidgetFactory.h>
 #include <assist/image/data/ImageData.h>
 
 namespace assist::image {
