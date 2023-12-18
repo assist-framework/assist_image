@@ -110,7 +110,7 @@ public:
 	{
 		//TODO
         std::string name = d_name.getValue();
-        auto gui_ctx = core::Context::getRootContext()->internalData().get<visual::CustomGuiContext>();
+        auto gui_ctx = core::Context::getRootContext()->internalData().get<visual::CustomGuiContext>().lock();
         if (gui_ctx==NULL) return;
 
         auto & custom_gui = gui_ctx->getCustomGui();
