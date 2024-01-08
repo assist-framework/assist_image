@@ -36,7 +36,8 @@ public:
         installTask("execute", std::bind(&VolumicImageStreamer::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_imageIn}))
         .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
-        .addInputs(core::TaskInput_OnModification::create({&d_imageIn,&d_scheduler}))
+        .addInputs(core::TaskInput_OnModification::create({&d_imageIn}))
+        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 
