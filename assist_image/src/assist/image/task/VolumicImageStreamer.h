@@ -16,7 +16,7 @@ namespace assist::image {
 class VolumicImageStreamer : public core::TaskNode {
 public:
 
-    core::DataLinkIn<core::DataRTScheduler> d_scheduler;
+    SignalIn d_scheduler;
     core::DataLinkIn<BufferImageData> d_imageIn;
     core::DataLinkOut<BufferImageData> d_imageOut;
     core::Params<Vec2u> d_id;
@@ -34,7 +34,7 @@ public:
         m_imageId =1;
 
         installTask("execute", std::bind(&VolumicImageStreamer::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_scheduler,&d_imageIn}))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_imageIn}))
         .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
         .addInputs(core::TaskInput_OnModification::create({&d_imageIn,&d_scheduler}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
