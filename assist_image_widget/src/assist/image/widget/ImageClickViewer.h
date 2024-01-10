@@ -9,7 +9,6 @@
 #include <imgui_internal.h>
 #include <assist/visual/utils/Utils.h>
 #include <assist/visual/ImguiWindow.h>
-#include <assist/visual/custom_gui/CustomGUI/CustomGuiContext.h>
 #include <assist/visual/custom_gui/BaseCustomGUI.h>
 #include <GLFW/glfw3.h>
 #include <list>
@@ -17,8 +16,6 @@
 #include <GL/gl.h>
 
 namespace assist::image {
-
-
 
 class ImageClickViewer : public core::TaskNode {
 public:
@@ -109,17 +106,17 @@ public:
 	~ImageClickViewer()
 	{
 		//TODO
-        std::string name = d_name.getValue();
-        auto gui_ctx = core::Context::getRootContext()->internalData().get<visual::CustomGuiContext>().lock();
-        if (gui_ctx==NULL) return;
+//        std::string name = d_name.getValue();
+//        auto gui_ctx = core::Context::getRootContext()->internalData().get<visual::CustomGuiContext>().lock();
+//        if (gui_ctx==NULL) return;
 
-        auto & custom_gui = gui_ctx->getCustomGui();
-        ImageClickViewerWidget* test;
-        for(visual::BaseCustomGUI * GUIItem : custom_gui)
-        {
-            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
-                test->disconnect(d_name.getValue());
-        }
+//        auto & custom_gui = gui_ctx->getCustomGui();
+//        ImageClickViewerWidget* test;
+//        for(visual::BaseCustomGUI * GUIItem : custom_gui)
+//        {
+//            if ((test = dynamic_cast<ImageClickViewerWidget*>(GUIItem)))
+//                test->disconnect(d_name.getValue());
+//        }
 	}
 
 
