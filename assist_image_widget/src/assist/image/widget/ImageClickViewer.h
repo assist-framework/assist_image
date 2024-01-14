@@ -7,10 +7,9 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_internal.h>
-#include <assist/visual/utils/Utils.h>
-#include <assist/visual/ImguiWindow.h>
+#include <assist/visual/Utils.h>
+#include <assist/visual/window/ImguiWindow.h>
 #include <assist/visual/custom_gui/BaseCustomGUI.h>
-#include <GLFW/glfw3.h>
 #include <list>
 #include <assist/core/model/TaskPolicy.h>
 #include <GL/gl.h>
