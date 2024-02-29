@@ -12,6 +12,7 @@
 #include <assist/visual/custom_gui/BaseCustomGUI.h>
 #include <list>
 #include <assist/core/model/TaskPolicy.h>
+#include <assist/visual/window/MainWindow.h>
 #include <GL/gl.h>
 
 namespace assist::image {
@@ -70,7 +71,7 @@ public:
                 d_taskName.setValue(ICVNames[selected]);
         }
 
-		virtual void draw() override
+        virtual void draw(assist::visual::MainWindow * mw) override
         {
             auto t = m_task.lock();
             if(t) {
