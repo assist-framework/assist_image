@@ -71,7 +71,7 @@ public:
                 d_taskName.setValue(ICVNames[selected]);
         }
 
-        virtual void draw(assist::visual::MainWindow * mw) override
+        virtual void draw(assist::visual::MainWindow * /*mw*/) override
         {
             auto t = m_task.lock();
             if(t) {
