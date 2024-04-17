@@ -16,7 +16,7 @@ namespace assist::image {
 class VolumicImageStreamer : public core::TaskNode {
 public:
 
-    SignalIn d_scheduler;
+    SignalIn<core::RTEvent> d_scheduler;
     core::DataLinkIn<BufferImageData> d_imageIn;
     core::DataLinkOut<BufferImageData> d_imageOut;
     core::Params<Vec2u> d_id;
