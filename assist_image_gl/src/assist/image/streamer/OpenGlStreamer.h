@@ -9,6 +9,9 @@
 #include <GL/gl.h>
 #include <GL/glu.h>
 #include <assist/core/helper/Scheduler.h>
+#include <assist/gl/visual/VisualFactory.h>
+#include <assist/core/Context.h>
+#include <assist/image/utils/ProjectionMatrixCamera.h>
 
 namespace assist::image::streamer {
 
@@ -38,7 +41,6 @@ public:
     , d_height(initParams(&d_height,(unsigned) 600, "height", "Height of the image"))
     , d_image(initData(&d_image,"image", "OutputImage"))
     {
-        m_dirty = true;
         m_initialized = false;
 
         m_framebuffer = 0;
@@ -88,6 +90,8 @@ public:
         }
 
         m_initialized = true;
+
+        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
     }
 
     void draw() {
@@ -98,17 +102,10 @@ public:
         glViewport(0, 0, d_width.getValue(), d_height.getValue());
 
         // Clear the framebuffer with a specific color
-        glClearColor(0.0f, 1.0f, 0.0f, 1.0f); // Green background
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Green background
         glClear(GL_COLOR_BUFFER_BIT);
 
-        // Draw a red rectangle
-        glBegin(GL_QUADS);
-        glColor3f(1.0f, 0.0f, 0.0f); // Red color
-        glVertex2f(-0.5f, -0.5f);
-        glVertex2f( 0.5f, -0.5f);
-        glVertex2f( 0.5f,  0.5f);
-        glVertex2f(-0.5f,  0.5f);
-        glEnd();
+//        doRendering();
 
         // Bind the default framebuffer
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
@@ -122,6 +119,66 @@ public:
         d_image.endEdit();
     }
 
+
+    void doRendering() {
+//        if (! m_camera) return;
+
+//        m_camera->drawScene(getViewPort(), m_simulation_bbox);
+
+//        drawDebug();
+
+//        drawLights();
+
+        const Vec2i viewPort(d_width.getValue(),d_height.getValue());
+
+        assist::gl::BoundingBox bbox;
+
+        m_camera->drawScene(viewPort, bbox);
+
+        m_models.clear();
+
+        for(auto it_task = core::Context::getRootContext()->getTasks().begin(); it_task!=core::Context::getRootContext()->getTasks().end(); ++it_task) {
+            //Shouldn't we try to draw tasks as well ?
+            gl::BaseVisualModel::SPtr visuModelCont = (*it_task)->internalData().get<gl::BaseVisualModel>();
+            if (! visuModelCont) {
+                if (std::shared_ptr<gl::BaseVisualModel> visuModel = assist::gl::VisualFactory::getFactory()->create((*it_task))) {
+                    (*it_task)->internalData().set<gl::BaseVisualModel>(visuModel);
+                    m_models.push_back(visuModel);
+                }
+            } else m_models.push_back(visuModelCont);
+
+//            for (auto it=(*it_task)->getOutputData().cbegin();it!=(*it_task)->getOutputData().cend();it++) {
+//                BaseVisualModel* visuModelCont = (*it)->internalData().get<BaseVisualModel>();
+//                if(! visuModelCont) {
+//                    if (BaseVisualModel* visuModel = assist::gl::VisualFactory::getFactory()->create(*it) ) {
+//                        (*it)->internalData().set<BaseVisualModel>(visuModel);
+//                        m_models.insert(visuModel);
+//                    }
+//                } else m_models.insert(visuModelCont);
+//            }
+        }
+
+
+        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
+            if ((*it)->d_show.getValue())
+                (*it)->preDraw(m_camera.get());
+        }
+
+        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
+            if ((*it)->d_show.getValue())
+                (*it)->draw(m_camera.get());
+        }
+
+        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
+            if ((*it)->d_show.getValue())
+                (*it)->drawTransparent(m_camera.get());
+        }
+
+        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
+            if ((*it)->d_show.getValue())
+                (*it)->posDraw(m_camera.get());
+        }
+    }
 //    /*!
 //    * \fn void decodeImage(cv::Mat & img)
 //    * \brief Copy image to img cv::Mat
@@ -250,7 +307,9 @@ public:
 //    }
 
 private :
-    bool m_dirty;
+//    bool m_dirty;
+    gl::BaseCamera::SPtr m_camera;
+    std::vector<gl::BaseVisualModel::SPtr> m_models;
 
     GLuint m_framebuffer;
     GLuint m_texture;
