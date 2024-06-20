@@ -25,67 +25,61 @@ public:
         const T * data = getValue<T>();
         if (!data) return;
 
-        if(m_lastNumberOfModification != d->getNumberOfModification())
-		{
-			if (height < 0.0)
+        if (data->empty()) return;
+        if (data->data() == NULL) return;
+        if(m_lastNumberOfModification == d->getNumberOfModification()) return;
+
+
+        if (height < 0.0)
             height = width / ((float) data->width()) * data->height();
 
-            if (data->empty()) return;
-            if (data->data() == NULL)
-				return;
 
-			GLenum imageType;
-			GLenum imageType8;
-            if (data->channels() == 1)
-			{
-				imageType = GL_LUMINANCE;
-				imageType8 = GL_LUMINANCE8;
-			}
-            else if (data->channels() == 3)
-			{
-				imageType = GL_RGB;
-				imageType8 = GL_RGB8;
-			}
-            else if (data->channels() == 4)
-			{
-				imageType = GL_RGBA;
-				imageType8 = GL_RGBA8;
-			}
-			else
-			{
-				std::cout << "\033[1;31m Number of channels not supported !\033[0m\n" << std::endl;
-				return;
-			}
+        GLenum imageType;
+        GLenum imageType8;
+        if (data->channels() == 1)
+        {
+            imageType = GL_LUMINANCE;
+            imageType8 = GL_LUMINANCE8;
+        }
+        else if (data->channels() == 3)
+        {
+            imageType = GL_RGB;
+            imageType8 = GL_RGB8;
+        }
+        else if (data->channels() == 4)
+        {
+            imageType = GL_RGBA;
+            imageType8 = GL_RGBA8;
+        }
+        else
+        {
+            std::cout << "\033[1;31m Number of channels not supported !\033[0m\n" << std::endl;
+            return;
+        }
 
-			// Create a OpenGL texture identifier
-			glBindTexture(GL_TEXTURE_2D, m_image_texture);
+        // Create a OpenGL texture identifier
+        glBindTexture(GL_TEXTURE_2D, m_image_texture);
 
-			// Setup filtering parameters for display
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
-			glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
-	//        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); // This is required on WebGL for non power-of-two textures
-	//        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); // Same
+        // Setup filtering parameters for display
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+//        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); // This is required on WebGL for non power-of-two textures
+//        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); // Same
 
+        // Upload pixels into texture
+#if defined(GL_UNPACK_ROW_LENGTH) && !defined(__EMSCRIPTEN__)
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) data->width());
+        glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) data->height());
+#endif
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
 
+                glTexImage2D(GL_TEXTURE_2D, 0, imageType8, data->width(), data->height(), 0,
+                             imageType, GL_UNSIGNED_BYTE, data->data());
+        glBindTexture(GL_TEXTURE_2D, 0);
 
+        m_lastNumberOfModification = d->getNumberOfModification();
 
-			// Upload pixels into texture
-	#if defined(GL_UNPACK_ROW_LENGTH) && !defined(__EMSCRIPTEN__)
-            glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint) data->width());
-            glPixelStorei(GL_UNPACK_IMAGE_HEIGHT, (GLint) data->height());
-	#endif
-			glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
-
-                    glTexImage2D(GL_TEXTURE_2D, 0, imageType8, data->width(), data->height(), 0,
-                                 imageType, GL_UNSIGNED_BYTE, data->data());
-			glBindTexture(GL_TEXTURE_2D, 0);
-
-            m_lastNumberOfModification = d->getNumberOfModification();
-		}
-
-		ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
-
-
+        ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
 	}
 
 private:

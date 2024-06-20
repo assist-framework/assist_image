@@ -56,7 +56,7 @@ public:
         unsigned nbuchar = imageIn.width()*imageIn.height()*imageIn.channels()*1;
         temp.resize(nbuchar);
 
-        memcpy(temp.data(),imageIn.data(id-1), nbuchar*sizeof(unsigned char));
+        memcpy(temp.data(),imageIn[id-1], nbuchar*sizeof(unsigned char));
         d_imageOut.setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
 
     }

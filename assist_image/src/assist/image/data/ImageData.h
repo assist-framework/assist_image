@@ -12,26 +12,33 @@ namespace assist::image {
 
 class BaseImageData {
 public:
-    virtual unsigned width() const {return 0;} ;
+    virtual unsigned width() const = 0;
 
-    virtual unsigned height() const {return 0;} ;
+    virtual unsigned height() const = 0;
 
-    virtual unsigned channels() const {return 0;} ;
+    virtual unsigned channels() const = 0;
 
-    virtual unsigned depth() const {return 0;} ;
+    virtual unsigned depth() const = 0;
 
-    virtual const unsigned char * data() const { return NULL; };
+    virtual unsigned char * data() = 0;
 
-    virtual const unsigned char * data(unsigned i) const
-    {
-        return data() + i*width()*height()*channels();
-    }
+    virtual const unsigned char * data() const = 0;
 
-    inline bool empty() const {
+//    virtual unsigned char * operator[](unsigned i) {
+//        return data() + i*width()*height()*channels();
+//    }
+
+//    virtual const unsigned char * data() const {
+//        return (const unsigned char *) this->data();
+//    }
+
+//    virtual const unsigned char * operator[](unsigned i) const {
+//        return data() + i*width()*height()*channels();
+//    }
+
+    virtual bool empty() const {
         return width()*height()*channels() == 0;
     }
-
-    virtual inline void copyFrom(unsigned /*width*/,unsigned /*height*/,unsigned /*channel*/,unsigned /*depth*/,const unsigned char *  /*data*/ ) {}
 
     friend inline std::istream& operator >> ( std::istream& in, BaseImageData & ) { return in; }
 
@@ -41,64 +48,66 @@ public:
 class BufferImageData : public BaseImageData  {
 public:
 
-
-    BufferImageData() : m_width(0), m_height(0), m_channel(0), m_depth(0)
+    BufferImageData()
+    : m_width(0), m_height(0), m_channel(3), m_depth(1)
     {
-        m_width = 21;
-        m_height = 21;
-        m_channel  = 3;
-        m_depth = 10;
+//        resize(800,600,3,1);
 
-        std::srand(time(NULL));
+//        std::srand(time(NULL));
+//        for(unsigned i=0; i<m_data.size(); i++) {
+//            m_data[i] = std::rand();
+//        }
+    }
+
+    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data) {
+        copyFrom(width,height,channel,depth,data.data());
+    }
+
+    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,unsigned char * data)
+    {
+        copyFrom(width,height,channel,depth,data);
+    }
+
+    BufferImageData(const BufferImageData & in) {
+        copyFrom(in.width(),in.height(),in.channels(),in.depth(),in.data());
+    }
+
+    void copyFrom(unsigned width,unsigned height,unsigned channel,unsigned depth,const unsigned char *  data ) {
+        resize(width,height,channel,depth);
+        std::cout << "COPY FROM = " << m_data.size() << std::endl;
+        if (m_data.size())
+            memcpy(m_data.data(), data, m_data.size()*sizeof(unsigned char));
+	}
+
+    inline void resize(unsigned w,unsigned h,unsigned c = 3,unsigned d = 1) {
+        m_width = w;
+        m_height = h;
+        m_channel = c;
+        m_depth = d;
 
         unsigned nbuchar = m_width*m_height*m_channel*m_depth;
         m_data.resize(nbuchar);
-        for(unsigned i=0; i<nbuchar; i++)
-        {
-            m_data[i] = std::rand();
-        }
+    }
 
-    };
+    const unsigned char * data() const override {
+        return (const unsigned char *) m_data.data();
+    }
 
-    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,std::vector<unsigned char> & data)
-    {
-		copyFrom(width,height,channel,depth,data.data());
+    const unsigned char * operator[](unsigned i) const {
+        return data() + i*width()*height()*channels();
+    }
 
-	};
+    unsigned width() const override { return m_width; }
 
-    BufferImageData(unsigned width,unsigned height,unsigned channel,unsigned depth,unsigned char * data)
-	{
-		copyFrom(width,height,channel,depth,data);
-	}
+    unsigned height() const override { return m_height; }
 
-    BufferImageData(const BufferImageData & in)
-    {
-		copyFrom(in.width(),in.height(),in.channels(),in.depth(),in.data());
-    };
+    unsigned channels() const override { return m_channel; }
 
+    unsigned depth() const override { return m_depth; }
 
-	virtual inline void copyFrom(unsigned width,unsigned height,unsigned channel,unsigned depth,const unsigned char *  data ) override
-	{
-		m_width = width;
-		m_height = height;
-		m_channel = channel;
-		m_depth = depth;
-		unsigned nbuchar = width*height*channel*depth;
-		m_data.resize(nbuchar);
+    unsigned char * data() override { return m_data.data(); }
 
-		memcpy(m_data.data(), data, nbuchar*sizeof(unsigned char));
-	}
-
-
-
-	virtual unsigned width() const { return m_width; }
-    virtual unsigned height() const { return m_height; }
-    virtual unsigned channels() const { return m_channel; }
-    virtual unsigned depth() const { return m_depth; }
-    virtual const unsigned char * data() const override { return m_data.data(); }
-    virtual const unsigned char * data(unsigned i) const { return BaseImageData::data(i); }
-	std::vector<unsigned char> & dataVector() { return m_data; }
-
+    inline std::vector<unsigned char> & dataVector() { return m_data; }
 
     inline BufferImageData& operator = (const BufferImageData& in)
     {
@@ -108,8 +117,6 @@ public:
         m_depth=in.m_depth;
 		m_data=in.m_data;
         return *this;
-
-
     }
 
     inline BufferImageData& operator = (const BaseImageData& in)

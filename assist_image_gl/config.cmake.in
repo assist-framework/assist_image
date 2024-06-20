@@ -3,5 +3,4 @@
 @PACKAGE_GUARD@
 @PACKAGE_INIT@
 
-find_package(assist_cv REQUIRED)
 find_package(assist_gl REQUIRED)
