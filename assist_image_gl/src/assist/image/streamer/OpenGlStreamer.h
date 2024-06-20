@@ -41,6 +41,8 @@ public:
         m_dirty = true;
         m_initialized = false;
 
+        m_framebuffer = 0;
+        m_texture = 0;
 //        initOpenglContext();
     }
 
@@ -63,6 +65,9 @@ public:
     void initOpenglContext() {
         // Create and bind the framebuffer
 
+        if (m_framebuffer) glDeleteFramebuffers(1, &m_framebuffer);
+        if (m_texture) glDeleteFramebuffers(1, &m_texture);
+
         glGenFramebuffers(1, &m_framebuffer);
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
 
@@ -70,7 +75,7 @@ public:
 
         glGenTextures(1, &m_texture);
         glBindTexture(GL_TEXTURE_2D, m_texture);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 800, 600, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, d_width.getValue(), d_height.getValue(), 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 

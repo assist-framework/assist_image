@@ -24,25 +24,12 @@ public:
 
     virtual const unsigned char * data() const = 0;
 
-//    virtual unsigned char * operator[](unsigned i) {
-//        return data() + i*width()*height()*channels();
-//    }
-
-//    virtual const unsigned char * data() const {
-//        return (const unsigned char *) this->data();
-//    }
-
-//    virtual const unsigned char * operator[](unsigned i) const {
-//        return data() + i*width()*height()*channels();
-//    }
-
-    virtual bool empty() const {
-        return width()*height()*channels() == 0;
-    }
+    bool empty() const { return width()*height()*channels() == 0; }
 
     friend inline std::istream& operator >> ( std::istream& in, BaseImageData & ) { return in; }
 
     friend inline std::ostream& operator << (std::ostream& out, const BaseImageData &) { return out; }
+
 };
 
 class BufferImageData : public BaseImageData  {
@@ -74,7 +61,6 @@ public:
 
     void copyFrom(unsigned width,unsigned height,unsigned channel,unsigned depth,const unsigned char *  data ) {
         resize(width,height,channel,depth);
-        std::cout << "COPY FROM = " << m_data.size() << std::endl;
         if (m_data.size())
             memcpy(m_data.data(), data, m_data.size()*sizeof(unsigned char));
 	}
