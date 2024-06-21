@@ -1,5 +1,6 @@
 #pragma once
 
+
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/core/model/TaskNode.h>
@@ -153,15 +154,27 @@ public:
 
 		d_keepRatio.addCallback([this](){m_camera->d_keepRatio.setValue(d_keepRatio.getValue());});
 
-        installTask("changetResolution", [this](core::TaskEvent *){
-            m_camera->d_resolution.setValue(d_resolution.getValue());
-        })
+        installTask("changeResolution", std::bind(&ProjectionMatrixCamera::changeResolution,this,std::placeholders::_1))
         .addInputs(core::TaskInput_OnModification::create({&d_resolution}))
-        .addInputs(core::TaskInput_OnConnection::create({&d_resolution}));
+        .addInputs(core::TaskInput_OnConnection::create({&d_resolution}))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_resolution}))
+        ;
 
         installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
         .addInputs(core::TaskInput_OnModification::create({&d_projection}))
-        .addInputs(core::TaskInput_OnConnection::create({&d_projection}));
+        .addInputs(core::TaskInput_OnConnection::create({&d_projection}))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
+        ;
+
+//        installTask("changetResolution", [this](core::TaskEvent *){
+//            m_camera->d_resolution.setValue(d_resolution.getValue());
+//        })
+//        .addInputs(core::TaskInput_OnModification::create({&d_resolution}))
+//        .addInputs(core::TaskInput_OnConnection::create({&d_resolution}));
+
+//        installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
+//        .addInputs(core::TaskInput_OnModification::create({&d_projection}))
+//        .addInputs(core::TaskInput_OnConnection::create({&d_projection}));
     }
 
     assist::gl::BaseCamera::SPtr getCamera() { return m_camera; }
@@ -169,6 +182,11 @@ public:
     assist::gl::BaseCamera::SPtr createCamera()
     {
         return 0;
+    }
+
+    void changeResolution(core::TaskEvent *)
+    {
+        m_camera->d_resolution.setValue(d_resolution.getValue());
     }
 
     void updateOpenGLMatrices(core::TaskEvent *) {
