@@ -27,6 +27,7 @@ public:
     Params<double> d_zNear, d_zFar;
     Params<unsigned> d_width, d_height;
     DataOut<BufferImageData> d_image;
+    Params<unsigned> d_tid;
 
     /*!
     * \fn OpenCVOpenGlStreamer()
@@ -40,17 +41,18 @@ public:
     , d_width(initParams(&d_width,(unsigned) 800, "width", "Width of the image"))
     , d_height(initParams(&d_height,(unsigned) 600, "height", "Height of the image"))
     , d_image(initData(&d_image,"image", "OutputImage"))
+    , d_tid(initParams(&d_tid,(unsigned) 1, "tid","OutputImage"))
     {
         m_initialized = false;
 
         m_framebuffer = 0;
         m_texture = 0;
 //        initOpenglContext();
-    }
-
-    void init() override {
         assist::core::helper::Scheduler::addScheduler(this,"OpenglStreamer",std::bind(&OpenGlStreamer::update,this));
     }
+
+//    void init() override {
+//    }
 
     void update() {
         if (!m_initialized) initOpenglContext();
@@ -58,9 +60,10 @@ public:
     }
 
     virtual ~OpenGlStreamer() {
+        assist::core::helper::Scheduler::removeScheduler(this);
         // Clean up
-        glDeleteTextures(1, &m_texture);
-        glDeleteFramebuffers(1, &m_framebuffer);
+        if (m_texture) glDeleteTextures(1, &m_texture);
+        if (m_framebuffer) glDeleteFramebuffers(1, &m_framebuffer);
     }
 
 
@@ -113,7 +116,7 @@ public:
         auto & image = d_image.beginEdit();
         // Read the pixels from the texture into a buffer
         image.resize(d_width.getValue(),d_height.getValue());
-        glBindTexture(GL_TEXTURE_2D, m_texture);
+        glBindTexture(GL_TEXTURE_2D, d_tid.getValue());
         glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, image.data());
 
         d_image.endEdit();
