@@ -96,6 +96,7 @@ public:
         }
 
         void rebuild_modelview_opengl() {
+            std::cerr << "Pcam " << Pcam << std::endl;
             image::ProjectionMatrixData::build_opengl_modelview_matrix(Pcam,Rcam,
                                                                 getModelViewMatrix());
         }

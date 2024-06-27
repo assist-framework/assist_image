@@ -2,6 +2,8 @@
 
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/image/data/ImageData.h>
+#include <assist/gl/visual/VisualModel.h>
+#include <assist/gl/visual/DrawTool.h>
 
 #include <assist/core/type/RangeData.h>
 #include <assist/core/ObjectFactory.h>
@@ -29,10 +31,16 @@ public:
     , d_resolution(initLink(&d_resolution,"resolution","Resolution of the image"))
     , d_corners(initParams(&d_corners,"corners", "Image position corners"))
     , d_drawCamera(initParams(&d_drawCamera,false, "drawCamera", "Draw camera"))
+    , m_projection_center(0,0,0)
 	{
         installTask("execute", std::bind(&ProjectionMatrixToCorners::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix,&d_resolution}))
         .addInputs(core::TaskInput_OnModification::create({&d_depth, &d_projectionMatrix,&d_resolution}))
+        .addInputs(core::TaskInput_OnTaskValidation::create())
+        ;
+        installTask("updateCenter", std::bind(&ProjectionMatrixToCorners::updateProjectionCenter,this,std::placeholders::_1))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix}))
+        .addInputs(core::TaskInput_OnModification::create({&d_projectionMatrix}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
     }
@@ -44,11 +52,88 @@ public:
         unsigned width = d_resolution.getValue()[0];
         unsigned height = d_resolution.getValue()[1];
 
-        Vector3 C = M.get3DFrom2DPosition(0,0,d_depth.getValue());
-        Vector3 X = M.get3DFrom2DPosition(width,0,d_depth.getValue()) - C;
-        Vector3 Y = M.get3DFrom2DPosition(0,height,d_depth.getValue()) - C;
+        Vector3 C = M.get3DFrom2DPosition(-(double)width/2,-(double)height/2,d_depth.getValue());
+        Vector3 X = M.get3DFrom2DPosition((double)width/2,-(double)height/2,d_depth.getValue()) - C;
+        Vector3 Y = M.get3DFrom2DPosition(-(double)width/2,(double)height/2,d_depth.getValue()) - C;
 
         d_corners.setValue(image::CornersData(C,X,Y));
+
+        Mat3x3d cvK;
+        Mat3x3d Rcam;
+
+        M.decompose(m_projection_center,Rcam,cvK);
+
+
+    }
+
+    void updateProjectionCenter(core::TaskEvent *)
+    {
+        const image::ProjectionMatrixData & M = d_projectionMatrix.getValue();
+
+        Mat3x3d cvK;
+        Mat3x3d Rcam;
+
+        M.decompose(m_projection_center,Rcam,cvK);
+        std::cerr << "ProjectionCenter :" << m_projection_center << std::endl;
+
+
+    }
+
+    Vector3 getProjectionCenter()
+    {
+        return m_projection_center;
+    }
+private:
+    Vector3 m_projection_center;
+
+};
+
+class ProjectionMatrixToCornersViewer : public assist::gl::VisualModel<ProjectionMatrixToCorners> {
+public:
+    Params<bool> d_activated;
+    Params<Vector4> d_drawcolor;
+
+    ProjectionMatrixToCornersViewer()
+    :  d_activated(initParams(&d_activated, true, "activated", "If true, draw image on screen"))
+    , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
+
+    {
+
+    }
+
+    virtual ~ProjectionMatrixToCornersViewer() {
+
+    }
+
+    void computeBBox(assist::gl::BoundingBox & bbox) override {
+        if (!d_activated.getValue()) return;
+
+        const Vector3 & C = getThis()->d_corners.getValue().getOrigin();
+        const Vector3 & X = getThis()->d_corners.getValue().getX();
+        const Vector3 & Y = getThis()->d_corners.getValue().getY();
+        const Vector3 & Pcam = getThis()->getProjectionCenter();
+
+        bbox.include(C);
+        bbox.include(C+X);
+        bbox.include(C+X+Y);
+        bbox.include(C+Y);
+        bbox.include(Pcam);
+
+    }
+
+    void draw(assist::gl::BaseCamera * ) override {
+        Vec3d Pcam = getThis()->getProjectionCenter();
+
+        Vec3d origin = getThis()->d_corners.getValue().getOrigin();
+        const Vector3 X = getThis()->d_corners.getValue().getX();
+        const Vector3 Y = getThis()->d_corners.getValue().getY();
+
+        Vec4f color(1,1,1,1);
+        assist::gl::DrawTool draw_tool;
+        draw_tool.drawLine(Pcam,origin,color);
+        draw_tool.drawLine(Pcam,origin+X,color);
+        draw_tool.drawLine(Pcam,origin+Y,color);
+        draw_tool.drawLine(Pcam,origin+X+Y,color);
     }
 
 };
