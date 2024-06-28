@@ -52,9 +52,9 @@ public:
         unsigned width = d_resolution.getValue()[0];
         unsigned height = d_resolution.getValue()[1];
 
-        Vector3 C = M.get3DFrom2DPosition(-(double)width/2,-(double)height/2,d_depth.getValue());
-        Vector3 X = M.get3DFrom2DPosition((double)width/2,-(double)height/2,d_depth.getValue()) - C;
-        Vector3 Y = M.get3DFrom2DPosition(-(double)width/2,(double)height/2,d_depth.getValue()) - C;
+        Vector3 C = M.get3DFrom2DPosition(0,0,d_depth.getValue());
+        Vector3 X = M.get3DFrom2DPosition(width,0,d_depth.getValue()) - C;
+        Vector3 Y = M.get3DFrom2DPosition(0,height,d_depth.getValue()) - C;
 
         d_corners.setValue(image::CornersData(C,X,Y));
 
@@ -74,7 +74,6 @@ public:
         Mat3x3d Rcam;
 
         M.decompose(m_projection_center,Rcam,cvK);
-        std::cerr << "ProjectionCenter :" << m_projection_center << std::endl;
 
 
     }

@@ -181,7 +181,6 @@ public:
         Orig.toMatrix(Rq);
 
         Mat3x3d C = K * Rq.transposed();
-        std::cerr << "camera_pos :" << camera_pos << std::endl;
         Vector3 T = -C * camera_pos;
 
         Mat3x4d M;
@@ -242,7 +241,7 @@ public:
 
     //These matrices only depends on the projection matrix.
     //It can be stored to keep width/height later
-    void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const {
+    void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K, bool isOpenGL = false) const {
         const Mat3x4d &M = m_projectionMatrix;
         if (M[0].norm() + M[1].norm() + M[2].norm() == 0.0) return;
 
@@ -323,7 +322,7 @@ public:
         Quatd camera_ori;
         camera_ori.fromMatrix(R);
         //next line needed for openGL convention? causing issues in projectiontocorners so commented for now
-        //camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+        if(isOpenGL) camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
 
         camera_ori.toMatrix(Rcam);
         Mat3x3d iRcam = Rcam.transposed();

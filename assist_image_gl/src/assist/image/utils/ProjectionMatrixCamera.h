@@ -96,13 +96,12 @@ public:
         }
 
         void rebuild_modelview_opengl() {
-            std::cerr << "Pcam " << Pcam << std::endl;
             image::ProjectionMatrixData::build_opengl_modelview_matrix(Pcam,Rcam,
                                                                 getModelViewMatrix());
         }
 
         void decompose(const image::ProjectionMatrixData & m) {
-            m.decompose(Pcam,Rcam,cvK);
+            m.decompose(Pcam,Rcam,cvK,true);
     //        rebuild_projection_opengl();
             rebuild_modelview_opengl();
         }
