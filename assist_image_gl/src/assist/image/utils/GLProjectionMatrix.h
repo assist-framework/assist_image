@@ -21,7 +21,7 @@ public:
 
         void computeBBox(assist::gl::BoundingBox & /*bbox*/) override {}
 
-        void draw(assist::gl::BaseCamera * ) override {
+        void draw(assist::gl::DisplayFlag * ) override {
             GLProjectionMatrix * obj = getThis();
 
             GLint viewport[4];

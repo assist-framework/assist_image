@@ -94,7 +94,7 @@ public:
 
         m_initialized = true;
 
-        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
+//        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
     }
 
     void draw() {
@@ -134,53 +134,37 @@ public:
 
         const Vec2i viewPort(d_width.getValue(),d_height.getValue());
 
-        assist::gl::BoundingBox bbox;
+//        assist::gl::BoundingBox bbox;
 
-        m_camera->drawScene(viewPort, bbox);
+//        m_camera->drawScene(viewPort, bbox);
 
-        m_models.clear();
+//        m_models.clear();
 
-        for(auto it_task = core::Context::getRootContext()->getTasks().begin(); it_task!=core::Context::getRootContext()->getTasks().end(); ++it_task) {
-            //Shouldn't we try to draw tasks as well ?
-            gl::BaseVisualModel::SPtr visuModelCont = (*it_task)->internalData().get<gl::BaseVisualModel>();
-            if (! visuModelCont) {
-                if (std::shared_ptr<gl::BaseVisualModel> visuModel = assist::gl::VisualFactory::getFactory()->create((*it_task))) {
-                    (*it_task)->internalData().set<gl::BaseVisualModel>(visuModel);
-                    m_models.push_back(visuModel);
-                }
-            } else m_models.push_back(visuModelCont);
+//        for(auto it_task = core::Context::getRootContext()->getTasks().begin(); it_task!=core::Context::getRootContext()->getTasks().end(); ++it_task) {
+//            //Shouldn't we try to draw tasks as well ?
+//            gl::BaseVisualModel::SPtr visuModelCont = (*it_task)->internalData().get<gl::BaseVisualModel>();
+//            if (! visuModelCont) {
+//                if (std::shared_ptr<gl::BaseVisualModel> visuModel = assist::gl::VisualFactory::getFactory()->create((*it_task))) {
+//                    (*it_task)->internalData().set<gl::BaseVisualModel>(visuModel);
+//                    m_models.push_back(visuModel);
+//                }
+//            } else m_models.push_back(visuModelCont);
 
-//            for (auto it=(*it_task)->getOutputData().cbegin();it!=(*it_task)->getOutputData().cend();it++) {
-//                BaseVisualModel* visuModelCont = (*it)->internalData().get<BaseVisualModel>();
-//                if(! visuModelCont) {
-//                    if (BaseVisualModel* visuModel = assist::gl::VisualFactory::getFactory()->create(*it) ) {
-//                        (*it)->internalData().set<BaseVisualModel>(visuModel);
-//                        m_models.insert(visuModel);
-//                    }
-//                } else m_models.insert(visuModelCont);
-//            }
-        }
+////            for (auto it=(*it_task)->getOutputData().cbegin();it!=(*it_task)->getOutputData().cend();it++) {
+////                BaseVisualModel* visuModelCont = (*it)->internalData().get<BaseVisualModel>();
+////                if(! visuModelCont) {
+////                    if (BaseVisualModel* visuModel = assist::gl::VisualFactory::getFactory()->create(*it) ) {
+////                        (*it)->internalData().set<BaseVisualModel>(visuModel);
+////                        m_models.insert(visuModel);
+////                    }
+////                } else m_models.insert(visuModelCont);
+////            }
+//        }
 
+        //We should move the flags to a param
+        gl::DisplayFlag flag;
 
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->preDraw(m_camera.get());
-        }
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->draw(m_camera.get());
-        }
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->drawTransparent(m_camera.get());
-        }
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->posDraw(m_camera.get());
-        }
+        gl::GLContext::getGlContext()->draw(&flag);
     }
 //    /*!
 //    * \fn void decodeImage(cv::Mat & img)
@@ -311,8 +295,8 @@ public:
 
 private :
 //    bool m_dirty;
-    gl::BaseCamera::SPtr m_camera;
-    std::vector<gl::BaseVisualModel::SPtr> m_models;
+//    gl::BaseCamera::SPtr m_camera;
+//    std::vector<gl::BaseVisualModel::SPtr> m_models;
 
     GLuint m_framebuffer;
     GLuint m_texture;
