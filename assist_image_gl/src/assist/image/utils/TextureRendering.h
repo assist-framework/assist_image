@@ -81,7 +81,7 @@ public:
         bbox.include(C+Y);
     }
 
-    void draw(assist::gl::DisplayFlag * ) override {
+    void draw(BaseVisualModel::DisplayFlag * ) override {
         if (!d_activated.getValue()) return;
         if (!getThis()->d_inputImage.isConnected()) return;
         if (!getThis()->d_corners.isConnected()) return;

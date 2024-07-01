@@ -35,7 +35,7 @@ public:
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 
-    const std::string getClassName() { return "ProjectionCamera"; }
+    std::string getClassName() const override { return "ProjectionCamera"; }
 
     void updateOpenGLMatrices(core::TaskEvent *) {
 //        m_camera->d_resolution.setValue(d_resolution.getValue());
