@@ -58,11 +58,6 @@ public:
 
         d_corners.setValue(image::CornersData(C,X,Y));
 
-        Mat3x3d cvK;
-        Mat3x3d Rcam;
-
-        M.decompose(m_projection_center,Rcam,cvK);
-
 
     }
 

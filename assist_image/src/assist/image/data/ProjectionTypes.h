@@ -241,7 +241,7 @@ public:
 
     //These matrices only depends on the projection matrix.
     //It can be stored to keep width/height later
-    void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K, bool isOpenGL = false) const {
+    void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const {
         const Mat3x4d &M = m_projectionMatrix;
         if (M[0].norm() + M[1].norm() + M[2].norm() == 0.0) return;
 
@@ -322,7 +322,7 @@ public:
         Quatd camera_ori;
         camera_ori.fromMatrix(R);
         //next line needed for openGL convention? causing issues in projectiontocorners so commented for now
-        if(isOpenGL) camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+        //camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
 
         camera_ori.toMatrix(Rcam);
         Mat3x3d iRcam = Rcam.transposed();
@@ -374,12 +374,18 @@ public:
     }
 
     static void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM) {
-
+        Quatd quat;
+        Quatd quatGL = Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+        Mat3x3d Rot;
+        Vector3 Pos = quatGL.rotate(Pcam);
+        quat.fromMatrix(Rcam);
+        quat *= quatGL;
+        quat.toMatrix(Rot);
         for (unsigned int j = 0; j < 3; j++)
         {
             for (unsigned int i = 0; i < 3; i++)
             {
-                MM[j*4+i] = Rcam[j][i];
+                MM[j*4+i] = Rot[j][i];
             }
 
             MM[3*4+j] = Pcam[j];

@@ -35,8 +35,20 @@ public:
     //        glGetDoublev(GL_MODELVIEW_MATRIX,mvm.ptr());
             glGetDoublev(GL_PROJECTION_MATRIX,mvm.ptr());
 
-    //        ProjectionMatrixData P(mvm);
-            obj->d_projectionMatrix.setValue(mvm);
+
+            ProjectionMatrixData P(mvm);
+            Mat3x3d cvK;
+            Mat3x3d Rcam;
+            Vector3 Pcam;
+            P.decompose(Pcam,Rcam,cvK);
+            IntrinsicMatrixData IM(cvK);
+            Quat quat;
+            quat.fromMatrix(Rcam);
+            quat *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+            ExtrinsicMatrixData EM(Pcam,quat);
+            ProjectionMatrixData new_P(IM, EM);
+
+            obj->d_projectionMatrix.setValue(new_P);
         }
 
     };

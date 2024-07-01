@@ -26,7 +26,7 @@ public:
         : d_zNear(initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
         , d_zFar(initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
         , d_resolution(initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
-        , d_keepRatio(initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
+        , d_keepRatio(initParams(&d_keepRatio,"keepRatio", "Resolution of the image"))
         , m_node(core::BaseNode::WPtr())
         {
             initName();
@@ -101,8 +101,8 @@ public:
         }
 
         void decompose(const image::ProjectionMatrixData & m) {
-            m.decompose(Pcam,Rcam,cvK,true);
-    //        rebuild_projection_opengl();
+            m.decompose(Pcam,Rcam,cvK);
+      //      rebuild_projection_opengl();
             rebuild_modelview_opengl();
         }
 
@@ -142,7 +142,7 @@ public:
     ProjectionMatrixCamera()
     : d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
     , d_resolution(initLink(&d_resolution,"resolution","Link to projection matrix"))
-    , d_keepRatio(initParams(&d_keepRatio,"keepRatio","Link to projection matrix"))
+    , d_keepRatio(initParams(&d_keepRatio,false, "keepRatio","Link to projection matrix"))
     {
 
         m_camera = std::shared_ptr<InternalProjectionMatrixCamera>(new InternalProjectionMatrixCamera());
