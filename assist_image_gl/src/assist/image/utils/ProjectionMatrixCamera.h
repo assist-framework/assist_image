@@ -26,7 +26,7 @@ public:
     , d_zFar(initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
     , d_resolution(initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_keepRatio(initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
-    , m_node(core::BaseNode::WPtr())
+//    , m_node(core::BaseNode::WPtr())
     , d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
     {
         installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
@@ -46,43 +46,9 @@ public:
 //        m_camera->setNode(node);
 //    }
 
-    void update_gl_matrices(const Vec2i & viewPort, const gl::BoundingBox &/*simu_boox*/) override {
-        double height = viewPort[1];
-        double width = viewPort[0];
-        if(d_keepRatio.getValue())
-        {
-            double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
-            double text_ratio = width / height;
+//    void update_gl_matrices(const Vec2i & viewPort, const gl::BoundingBox &/*simu_boox*/) override {
 
-            if (text_ratio > camera_ratio)
-            {
-                width = height * camera_ratio;
-            }
-            else
-            {
-                height = width / camera_ratio;
-            }
-        }
-
-        rebuild_projection_opengl(d_resolution.getValue()[0],d_resolution.getValue()[1]);
-
-        glViewport(0, 0, width,height);
-
-//        ///////////////////////// K3
-//        glMatrixMode(GL_PROJECTION);
-//        glPushMatrix();
-//        glLoadIdentity();
-//        glMultMatrixd(m_projectionMatrixOpenGL.ptr());
-
-//        glMatrixMode(GL_MODELVIEW);
-//        glPushMatrix();
-//        glLoadIdentity();
-////        if(d_depth.getValue()<0){
-////                glRotated(180,0,0,1);
-////                glRotated(180,0,1,0);
-
-//        glMultMatrixd(m_modelViewMatrixOpenGL.ptr());
-    }
+//    }
 
     void postDrawScene() {
         glMatrixMode(GL_PROJECTION);
@@ -120,18 +86,62 @@ public:
         return Pcam;
     }
 
-    virtual void setOrientation(const Quat & ) override {}
+//    virtual void setOrientation(const Quat & ) override {}
 
-    virtual void setPosition(const Vector3 &) override {}
+//    virtual void setPosition(const Vector3 &) override {}
 
     virtual void resetCamera() {}
 
+    virtual void setCamera(unsigned width,unsigned height) override {
+//        double height = viewPort[1];
+//        double width = viewPort[0];
+
+        if(d_keepRatio.getValue())
+        {
+            double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
+            double text_ratio = width / height;
+
+            if (text_ratio > camera_ratio)
+            {
+                width = height * camera_ratio;
+            }
+            else
+            {
+                height = width / camera_ratio;
+            }
+        }
+
+        rebuild_projection_opengl(d_resolution.getValue()[0],d_resolution.getValue()[1]);
+
+        glViewport(0, 0, width,height);
+
+//        ///////////////////////// K3
+//        glMatrixMode(GL_PROJECTION);
+//        glPushMatrix();
+//        glLoadIdentity();
+//        glMultMatrixd(m_projectionMatrixOpenGL.ptr());
+
+//        glMatrixMode(GL_MODELVIEW);
+//        glPushMatrix();
+//        glLoadIdentity();
+////        if(d_depth.getValue()<0){
+////                glRotated(180,0,0,1);
+////                glRotated(180,0,1,0);
+
+//        glMultMatrixd(m_modelViewMatrixOpenGL.ptr());
+    }
+
+    double * getModelViewMatrix() { return m_viewmatrix; }
+
+    double * getProjectionMatrix() { return m_projmatrix; }
 
 private:
     Mat3x3d cvK;
     Vector3 Pcam;
     Mat3x3d Rcam;
-    core::BaseNode::WPtr m_node;
+
+    double m_viewmatrix[16];
+    double m_projmatrix[16];
 };
 
 }
