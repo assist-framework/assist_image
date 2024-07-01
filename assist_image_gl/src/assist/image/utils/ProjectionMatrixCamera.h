@@ -22,10 +22,10 @@ public:
     DataLinkIn<image::ProjectionMatrixData> d_projection;
 
     ProjectionMatrixCamera()
-    : d_zNear(initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
-    , d_zFar(initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-    , d_resolution(initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
-    , d_keepRatio(initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
+    : d_zNear(assist::core::TaskNode::initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
+    , d_zFar(assist::core::TaskNode::initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
+    , d_resolution(assist::core::TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
+    , d_keepRatio(assist::core::TaskNode::initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
 //    , m_node(core::BaseNode::WPtr())
     , d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
     {
@@ -38,17 +38,8 @@ public:
     std::string getClassName() const override { return "ProjectionCamera"; }
 
     void updateOpenGLMatrices(core::TaskEvent *) {
-//        m_camera->d_resolution.setValue(d_resolution.getValue());
         decompose(d_projection.getValue());
     }
-
-//    void setCameraNode(core::BaseNode::WPtr node) override {
-//        m_camera->setNode(node);
-//    }
-
-//    void update_gl_matrices(const Vec2i & viewPort, const gl::BoundingBox &/*simu_boox*/) override {
-
-//    }
 
     void postDrawScene() {
         glMatrixMode(GL_PROJECTION);
@@ -92,10 +83,7 @@ public:
 
     virtual void resetCamera() {}
 
-    virtual void setCamera(unsigned width,unsigned height) override {
-//        double height = viewPort[1];
-//        double width = viewPort[0];
-
+    void setCamera(unsigned width,unsigned height) override {
         if(d_keepRatio.getValue())
         {
             double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
@@ -129,6 +117,14 @@ public:
 ////                glRotated(180,0,1,0);
 
 //        glMultMatrixd(m_modelViewMatrixOpenGL.ptr());
+
+        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
+        glLoadIdentity();                // Reset The Projection Matrix
+        glMultMatrixd(m_projmatrix);
+
+        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
+        glLoadIdentity();               // Reset The Model View Matrix
+        glMultMatrixd(m_viewmatrix);
     }
 
     double * getModelViewMatrix() { return m_viewmatrix; }
