@@ -83,7 +83,7 @@ public:
 
     virtual void resetCamera() {}
 
-    void setCamera(unsigned width,unsigned height) override {
+    void renderCamera(unsigned width,unsigned height) override {
         if(d_keepRatio.getValue())
         {
             double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
