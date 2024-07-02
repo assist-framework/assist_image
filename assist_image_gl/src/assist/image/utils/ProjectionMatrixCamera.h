@@ -15,38 +15,39 @@ namespace assist::image::utils {
 class ProjectionMatrixCamera : public assist::core::TaskNode, public assist::gl::BaseCamera  {
 public:
 
-
     Params<double> d_zNear, d_zFar;
     Params<Vec2u> d_resolution;
     Params<bool> d_keepRatio;
     DataLinkIn<image::ProjectionMatrixData> d_projection;
 
     ProjectionMatrixCamera()
-    : d_zNear(assist::core::TaskNode::initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
-    , d_zFar(assist::core::TaskNode::initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-    , d_resolution(assist::core::TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
-    , d_keepRatio(assist::core::TaskNode::initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
+    : d_zNear(TaskNode::initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
+    , d_zFar(TaskNode::initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
+    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
+    , d_keepRatio(TaskNode::initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
 //    , m_node(core::BaseNode::WPtr())
     , d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
     {
         installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
-        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection}))
+        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection,&d_zNear,&d_zFar}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 
     std::string getClassName() const override { return "ProjectionCamera"; }
 
+    const std::vector<std::shared_ptr<core::BaseParameter> > & getCameraParams() const override { return getParams(); }
+
     void updateOpenGLMatrices(core::TaskEvent *) {
         decompose(d_projection.getValue());
     }
 
-    void postDrawScene() {
-        glMatrixMode(GL_PROJECTION);
-        glPopMatrix();
-        glMatrixMode(GL_MODELVIEW);
-        glPopMatrix();
-    }
+//    void postDrawScene() {
+//        glMatrixMode(GL_PROJECTION);
+//        glPopMatrix();
+//        glMatrixMode(GL_MODELVIEW);
+//        glPopMatrix();
+//    }
 
     void rebuild_projection_opengl(unsigned w,unsigned h) {
         image::ProjectionMatrixData::build_opengl_projection_matrix(cvK,
@@ -101,7 +102,7 @@ public:
 
         rebuild_projection_opengl(d_resolution.getValue()[0],d_resolution.getValue()[1]);
 
-        glViewport(0, 0, width,height);
+//        glViewport(0, 0, width,height);
 
 //        ///////////////////////// K3
 //        glMatrixMode(GL_PROJECTION);
