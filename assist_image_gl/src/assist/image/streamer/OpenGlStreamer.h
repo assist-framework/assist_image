@@ -103,7 +103,7 @@ public:
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 
         // Attach the texture to the framebuffer
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texture, 0);
+        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_texture, 0);
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
             std::cerr << "Error: Framebuffer is not complete" << std::endl;
@@ -129,24 +129,27 @@ public:
     }
 
     void draw() {
-        std::cout << "DRAW OpenGlStreamer" << std::endl;
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
-//        glBindTexture(GL_TEXTURE_2D, m_texture);
+        glBindTexture(GL_TEXTURE_2D, m_texture);
+
+        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
+
+        // Set the viewport to match the texture size
+        glViewport(0, 0, d_resolution.getValue()[0], d_resolution.getValue()[1]);
 
         // Clear the framebuffer with a specific color
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Green background
         glClear(GL_COLOR_BUFFER_BIT);
 
-        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
-        glLoadIdentity();                // Reset The Projection Matrix
-        glMultMatrixd(m_projmatrix);
+//        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
+//        glLoadIdentity();                // Reset The Projection Matrix
+//        glMultMatrixd(m_projmatrix);
 
-        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
-        glLoadIdentity();               // Reset The Model View Matrix
-        glMultMatrixd(m_viewmatrix);
+//        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
+//        glLoadIdentity();               // Reset The Model View Matrix
+//        glMultMatrixd(m_viewmatrix);
 
-        // Set the viewport to match the texture size
-        glViewport(0, 0, d_resolution.getValue()[0], d_resolution.getValue()[1]);
+
 
 
         //We should move the flags to a param
@@ -160,16 +163,15 @@ public:
 
 
 
-//        glBindTexture(GL_TEXTURE_2D, d_tid.getValue());
 //        glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, image.data());
 
 
 
-        //use fast 4-byte alignment (default anyway) if possible
-        glPixelStorei(GL_PACK_ALIGNMENT, 4);
+//        //use fast 4-byte alignment (default anyway) if possible
+//        glPixelStorei(GL_PACK_ALIGNMENT, 4);
 
-        //set length of one complete row in destination data (doesn't need to equal img.cols)
-        glPixelStorei(GL_PACK_ROW_LENGTH, d_resolution.getValue()[0]);
+//        //set length of one complete row in destination data (doesn't need to equal img.cols)
+//        glPixelStorei(GL_PACK_ROW_LENGTH, d_resolution.getValue()[0]);
 
         // Read Image from buffer
         glReadPixels(0,0, d_resolution.getValue()[0], d_resolution.getValue()[1], GL_RGB, GL_UNSIGNED_BYTE,image.data());

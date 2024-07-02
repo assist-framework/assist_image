@@ -57,6 +57,7 @@ public:
             return;
         }
 
+        std::cout << "WIDGET TEXTURE=" << m_image_texture << std::endl;
         // Create a OpenGL texture identifier
         glBindTexture(GL_TEXTURE_2D, m_image_texture);
 
@@ -75,11 +76,12 @@ public:
 
                 glTexImage2D(GL_TEXTURE_2D, 0, imageType8, data->width(), data->height(), 0,
                              imageType, GL_UNSIGNED_BYTE, data->data());
-        glBindTexture(GL_TEXTURE_2D, 0);
 
         m_lastNumberOfModification = d->getNumberOfModification();
 
         ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
+
+        glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
 private:
