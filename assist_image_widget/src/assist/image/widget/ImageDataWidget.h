@@ -57,7 +57,7 @@ public:
             return;
         }
 
-        std::cout << "WIDGET TEXTURE=" << m_image_texture << std::endl;
+//        std::cout << "WIDGET TEXTURE=" << m_image_texture << std::endl;
         // Create a OpenGL texture identifier
         glBindTexture(GL_TEXTURE_2D, m_image_texture);
 
