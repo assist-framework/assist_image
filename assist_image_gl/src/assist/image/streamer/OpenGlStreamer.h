@@ -38,9 +38,9 @@ public:
     : d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
     , d_projection(initLink(&d_projection, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
 //    , d_positionCamera(initParams(&d_positionCamera, "positionCamera", "Activate the positioning of the camera"))
+    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_zNear(initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
     , d_zFar(initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_image(initData(&d_image,"image", "OutputImage"))
     {
         m_initialized = false;
