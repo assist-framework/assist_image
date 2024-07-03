@@ -98,12 +98,16 @@ public:
 
         glGenTextures(1, &m_texture);
         glBindTexture(GL_TEXTURE_2D, m_texture);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, d_resolution.getValue()[0], d_resolution.getValue()[1], 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
         // Attach the texture to the framebuffer
-        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_texture, 0);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA ,  d_resolution.getValue()[0], d_resolution.getValue()[1], 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
+        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texture, 0);
+
+//        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_texture, 0);
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
             std::cerr << "Error: Framebuffer is not complete" << std::endl;
@@ -132,7 +136,7 @@ public:
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
         glBindTexture(GL_TEXTURE_2D, m_texture);
 
-        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
+//        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
 
         // Set the viewport to match the texture size
         glViewport(0, 0, d_resolution.getValue()[0], d_resolution.getValue()[1]);

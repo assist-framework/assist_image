@@ -18,22 +18,7 @@ public:
 		glGenTextures(1, &m_image_texture);
 	}
 
-    void draw(float width, float height) override {
-        auto d = m_data.lock();
-        if (!d) return;
-
-        const T * data = getValue<T>();
-        if (!data) return;
-
-        if (data->empty()) return;
-        if (data->data() == NULL) return;
-        if(m_lastNumberOfModification == d->getNumberOfModification()) return;
-
-
-        if (height < 0.0)
-            height = width / ((float) data->width()) * data->height();
-
-
+    void update_texture(const T * data) {
         GLenum imageType;
         GLenum imageType8;
         if (data->channels() == 1)
@@ -57,10 +42,6 @@ public:
             return;
         }
 
-//        std::cout << "WIDGET TEXTURE=" << m_image_texture << std::endl;
-        // Create a OpenGL texture identifier
-        glBindTexture(GL_TEXTURE_2D, m_image_texture);
-
         // Setup filtering parameters for display
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
@@ -74,13 +55,34 @@ public:
 #endif
         glPixelStorei(GL_UNPACK_ALIGNMENT, 1),
 
-                glTexImage2D(GL_TEXTURE_2D, 0, imageType8, data->width(), data->height(), 0,
-                             imageType, GL_UNSIGNED_BYTE, data->data());
+        glTexImage2D(GL_TEXTURE_2D, 0, imageType8, data->width(), data->height(), 0,
+                     imageType, GL_UNSIGNED_BYTE, data->data());
 
-        m_lastNumberOfModification = d->getNumberOfModification();
+
+    }
+
+    void draw(float width, float height) override {
+        auto d = m_data.lock();
+        if (!d) return;
+
+        const T * data = getValue<T>();
+        if (!data) return;
+
+        if (data->empty()) return;
+        if (data->data() == NULL) return;
+
+        if (height < 0.0)
+            height = width / ((float) data->width()) * data->height();
+
+        // Create a OpenGL texture identifier
+        glBindTexture(GL_TEXTURE_2D, m_image_texture);
+
+        if(m_lastNumberOfModification != d->getNumberOfModification()) {
+            update_texture(data);
+            m_lastNumberOfModification = d->getNumberOfModification();
+        }
 
         ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
-
         glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
