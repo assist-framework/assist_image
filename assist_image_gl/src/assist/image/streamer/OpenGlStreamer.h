@@ -22,33 +22,42 @@ namespace assist::image::streamer {
 class OpenGlStreamer : public core::TaskNode {
 public:
 
-    Params<bool> d_positionCamera;
-    DataLinkIn<ProjectionMatrixData> d_projectionMatrix;
+    SignalIn<core::TaskEvent_Any> d_scheduler;
+
+    DataLinkIn<ProjectionMatrixData> d_projection;
+    Params<Vec2u> d_resolution;
+
     Params<double> d_zNear, d_zFar;
-    Params<unsigned> d_width, d_height;
     DataOut<BufferImageData> d_image;
-    Params<unsigned> d_tid;
 
     /*!
     * \fn OpenCVOpenGlStreamer()
     * \brief Class default constructor
     */
     OpenGlStreamer()
-    : d_positionCamera(initParams(&d_positionCamera, "positionCamera", "Activate the positioning of the camera"))
-    , d_projectionMatrix(initLink(&d_projectionMatrix, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
+    : d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
+    , d_projection(initLink(&d_projection, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
+//    , d_positionCamera(initParams(&d_positionCamera, "positionCamera", "Activate the positioning of the camera"))
+    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_zNear(initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
     , d_zFar(initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-    , d_width(initParams(&d_width,(unsigned) 800, "width", "Width of the image"))
-    , d_height(initParams(&d_height,(unsigned) 600, "height", "Height of the image"))
     , d_image(initData(&d_image,"image", "OutputImage"))
-    , d_tid(initParams(&d_tid,(unsigned) 1, "tid","OutputImage"))
     {
         m_initialized = false;
 
         m_framebuffer = 0;
         m_texture = 0;
+
+        installTask("updateOpenGLMatrices", std::bind(&OpenGlStreamer::updateOpenGLMatrices,this,std::placeholders::_1))
+        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
+        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection,&d_zNear,&d_zFar}))
+        .addInputs(core::TaskInput_OnTaskValidation::create());
+
+        installTask("OpenglStreamer",[this](core::TaskEvent *){ update(); })
+        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
+        .addInputs((core::TaskInput_OnAnyEvent::create({&d_scheduler})));
 //        initOpenglContext();
-        assist::core::helper::Scheduler::addScheduler(this,"OpenglStreamer",std::bind(&OpenGlStreamer::update,this));
+//        assist::core::helper::Scheduler::addScheduler(this,"OpenglStreamer",std::bind(&OpenGlStreamer::update,this));
     }
 
 //    void init() override {
@@ -66,6 +75,15 @@ public:
         if (m_framebuffer) glDeleteFramebuffers(1, &m_framebuffer);
     }
 
+    void updateOpenGLMatrices(core::TaskEvent *) {
+        decompose(d_projection.getValue());
+    }
+
+    void decompose(const image::ProjectionMatrixData & m) {
+        m.decompose(Pcam,Rcam,cvK);
+//        rebuild_projection_opengl();
+        rebuild_modelview_opengl();
+    }
 
     void initOpenglContext() {
         // Create and bind the framebuffer
@@ -80,12 +98,16 @@ public:
 
         glGenTextures(1, &m_texture);
         glBindTexture(GL_TEXTURE_2D, m_texture);
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, d_width.getValue(), d_height.getValue(), 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
         // Attach the texture to the framebuffer
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA ,  d_resolution.getValue()[0], d_resolution.getValue()[1], 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
         glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texture, 0);
+
+//        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_texture, 0);
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
             std::cerr << "Error: Framebuffer is not complete" << std::endl;
@@ -94,94 +116,81 @@ public:
 
         m_initialized = true;
 
-        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
+//        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
+    }
+
+    void rebuild_projection_opengl(unsigned w,unsigned h) {
+        image::ProjectionMatrixData::build_opengl_projection_matrix(cvK,
+                                                             getProjectionMatrix(),
+                                                             w,h,
+                                                             d_zNear.getValue(),
+                                                             d_zFar.getValue());
+    }
+
+    void rebuild_modelview_opengl() {
+        image::ProjectionMatrixData::build_opengl_modelview_matrix(Pcam,Rcam,
+                                                            getModelViewMatrix());
     }
 
     void draw() {
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
         glBindTexture(GL_TEXTURE_2D, m_texture);
 
+//        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
+
         // Set the viewport to match the texture size
-        glViewport(0, 0, d_width.getValue(), d_height.getValue());
+        glViewport(0, 0, d_resolution.getValue()[0], d_resolution.getValue()[1]);
 
         // Clear the framebuffer with a specific color
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Green background
         glClear(GL_COLOR_BUFFER_BIT);
 
-//        doRendering();
+//        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
+//        glLoadIdentity();                // Reset The Projection Matrix
+//        glMultMatrixd(m_projmatrix);
 
-        // Bind the default framebuffer
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+//        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
+//        glLoadIdentity();               // Reset The Model View Matrix
+//        glMultMatrixd(m_viewmatrix);
+
+
+
+
+        //We should move the flags to a param
+        gl::BaseVisualModel::DisplayFlag flag;
+        gl::GLContext::getGlContext()->draw(&flag);
+
 
         auto & image = d_image.beginEdit();
         // Read the pixels from the texture into a buffer
-        image.resize(d_width.getValue(),d_height.getValue());
-        glBindTexture(GL_TEXTURE_2D, d_tid.getValue());
-        glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, image.data());
+        image.resize(d_resolution.getValue()[0], d_resolution.getValue()[1]);
+
+
+
+//        glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, image.data());
+
+
+
+//        //use fast 4-byte alignment (default anyway) if possible
+//        glPixelStorei(GL_PACK_ALIGNMENT, 4);
+
+//        //set length of one complete row in destination data (doesn't need to equal img.cols)
+//        glPixelStorei(GL_PACK_ROW_LENGTH, d_resolution.getValue()[0]);
+
+        // Read Image from buffer
+        glReadPixels(0,0, d_resolution.getValue()[0], d_resolution.getValue()[1], GL_RGB, GL_UNSIGNED_BYTE,image.data());
+
 
         d_image.endEdit();
+
+        // Bind the default framebuffer
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
     }
 
+    double * getModelViewMatrix() { return m_viewmatrix; }
 
-    void doRendering() {
-//        if (! m_camera) return;
+    double * getProjectionMatrix() { return m_projmatrix; }
 
-//        m_camera->drawScene(getViewPort(), m_simulation_bbox);
-
-//        drawDebug();
-
-//        drawLights();
-
-        const Vec2i viewPort(d_width.getValue(),d_height.getValue());
-
-        assist::gl::BoundingBox bbox;
-
-        m_camera->drawScene(viewPort, bbox);
-
-        m_models.clear();
-
-        for(auto it_task = core::Context::getRootContext()->getTasks().begin(); it_task!=core::Context::getRootContext()->getTasks().end(); ++it_task) {
-            //Shouldn't we try to draw tasks as well ?
-            gl::BaseVisualModel::SPtr visuModelCont = (*it_task)->internalData().get<gl::BaseVisualModel>();
-            if (! visuModelCont) {
-                if (std::shared_ptr<gl::BaseVisualModel> visuModel = assist::gl::VisualFactory::getFactory()->create((*it_task))) {
-                    (*it_task)->internalData().set<gl::BaseVisualModel>(visuModel);
-                    m_models.push_back(visuModel);
-                }
-            } else m_models.push_back(visuModelCont);
-
-//            for (auto it=(*it_task)->getOutputData().cbegin();it!=(*it_task)->getOutputData().cend();it++) {
-//                BaseVisualModel* visuModelCont = (*it)->internalData().get<BaseVisualModel>();
-//                if(! visuModelCont) {
-//                    if (BaseVisualModel* visuModel = assist::gl::VisualFactory::getFactory()->create(*it) ) {
-//                        (*it)->internalData().set<BaseVisualModel>(visuModel);
-//                        m_models.insert(visuModel);
-//                    }
-//                } else m_models.insert(visuModelCont);
-//            }
-        }
-
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->preDraw(m_camera.get());
-        }
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->draw(m_camera.get());
-        }
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->drawTransparent(m_camera.get());
-        }
-
-        for(auto it = m_models.cbegin(); it!=m_models.cend(); ++it) {
-            if ((*it)->d_show.getValue())
-                (*it)->posDraw(m_camera.get());
-        }
-    }
 //    /*!
 //    * \fn void decodeImage(cv::Mat & img)
 //    * \brief Copy image to img cv::Mat
@@ -310,13 +319,16 @@ public:
 //    }
 
 private :
-//    bool m_dirty;
-    gl::BaseCamera::SPtr m_camera;
-    std::vector<gl::BaseVisualModel::SPtr> m_models;
+    Mat3x3d cvK;
+    Vector3 Pcam;
+    Mat3x3d Rcam;
 
     GLuint m_framebuffer;
     GLuint m_texture;
     bool m_initialized;
+
+    double m_viewmatrix[16];
+    double m_projmatrix[16];
 };
 
 }

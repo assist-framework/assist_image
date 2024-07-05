@@ -88,7 +88,7 @@ public:
 
 
     virtual void execute(core::TaskEvent *){
-        if(d_list_image.isConnected()){
+        if(d_list_image.hasInput()){
             if(d_number_image_line.getValue() !=0){
 
                 auto start = std::chrono::high_resolution_clock::now();
