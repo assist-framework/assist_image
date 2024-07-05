@@ -43,7 +43,12 @@ public:
 
     }
 
-    assist::image::BufferImageData fillIntoLargerVector(assist::image::BufferImageData largeImage, assist::image::BufferImageData smallImage, int offsetX, int offsetY) {
+    assist::image::BufferImageData fillIntoLargerVector(
+            assist::image::BufferImageData largeImage,
+            assist::image::BufferImageData smallImage,
+            int offsetX,
+            int offsetY) {
+
         std::vector<unsigned char> smallVec = smallImage.dataVector();
         std::vector<unsigned char> largeVec = largeImage.dataVector();
         int smallWidth = smallImage.width();
@@ -60,25 +65,18 @@ public:
 
         // Iterate over the small vector and copy its content to the appropriate position in the large vector
         for (int y = 0; y < smallHeight; ++y) {
-            int smallRowStart = y * smallWidth * smallChannels;
-            int largeRowStart = (y + offsetY) * largeWidth * largeChannels + offsetX * largeChannels;
+            for (int x = 0; x < smallWidth; ++x) {
+                int smallIndex = (y * smallWidth + x) * smallChannels;
+                int largeIndex = ((y + offsetY) * largeWidth + (x + offsetX)) * largeChannels;
 
-            if (smallChannels == 1) {
-                // If small image has one channel, replicate it to all channels of the large image
-                for (int x = 0; x < smallWidth; ++x) {
-                    unsigned char pixelValue = smallVec[smallRowStart + x];
+                if (smallChannels == 1) {
+                    // If small image has one channel, replicate it to all channels of the large image
                     for (int c = 0; c < largeChannels; ++c) {
-                        largeVec[largeRowStart + x * largeChannels + c] = pixelValue;
+                        largeVec[largeIndex + c] = smallVec[smallIndex];
                     }
                 }
-            } else {
-                // Copy corresponding channel data
-                for (int x = 0; x < smallWidth; ++x) {
-                    int smallIndex = smallRowStart + x * smallChannels;
-                    int largeIndex = largeRowStart + x * largeChannels;
-                    for (int c = 0; c < smallChannels; ++c) {
-                        largeVec[largeIndex + c] = smallVec[smallIndex + c];
-                    }
+                else {
+                    memcpy(&largeVec[largeIndex], &smallVec[smallIndex], smallChannels * sizeof(unsigned char));
                 }
             }
         }
@@ -86,6 +84,7 @@ public:
         assist::image::BufferImageData output(largeWidth, largeHeight, largeChannels, largeImage.depth(), largeVec);
         return output;
     }
+
 
 
     virtual void execute(core::TaskEvent *){
