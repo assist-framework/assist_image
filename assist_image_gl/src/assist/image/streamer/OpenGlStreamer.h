@@ -47,6 +47,7 @@ public:
 
         m_framebuffer = 0;
         m_texture = 0;
+        m_depthrenderbuffer = 0;
 
         installTask("updateOpenGLMatrices", std::bind(&OpenGlStreamer::updateOpenGLMatrices,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
@@ -89,7 +90,8 @@ public:
         // Create and bind the framebuffer
 
         if (m_framebuffer) glDeleteFramebuffers(1, &m_framebuffer);
-        if (m_texture) glDeleteFramebuffers(1, &m_texture);
+        if (m_texture) glDeleteTextures(1, &m_texture);
+        if (m_depthrenderbuffer) glDeleteTextures(1, &m_texture);
 
         glGenFramebuffers(1, &m_framebuffer);
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
@@ -98,16 +100,32 @@ public:
 
         glGenTextures(1, &m_texture);
         glBindTexture(GL_TEXTURE_2D, m_texture);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
-        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+//        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+//        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+//        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+//        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
         // Attach the texture to the framebuffer
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA ,  d_resolution.getValue()[0], d_resolution.getValue()[1], 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
-        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texture, 0);
+        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB ,  d_resolution.getValue()[0], d_resolution.getValue()[1], 0, GL_RGB, GL_UNSIGNED_BYTE, NULL);
+        // Poor filtering. Needed !
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+
+
+        // The depth buffer
+        glGenRenderbuffers(1, &m_depthrenderbuffer);
+        glBindRenderbuffer(GL_RENDERBUFFER, m_depthrenderbuffer);
+        glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT, d_resolution.getValue()[0], d_resolution.getValue()[1]);
+        glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_depthrenderbuffer);
+
+        // Set "renderedTexture" as our colour attachement #0
+        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_texture, 0);
+//        glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, m_texture, 0);
 
 //        glFramebufferTexture(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, m_texture, 0);
+        // Set the list of draw buffers.
+        GLenum DrawBuffers[1] = {GL_COLOR_ATTACHMENT0};
+        glDrawBuffers(1, DrawBuffers); // "1" is the size of DrawBuffers
 
         if (glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
             std::cerr << "Error: Framebuffer is not complete" << std::endl;
@@ -145,13 +163,13 @@ public:
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Green background
         glClear(GL_COLOR_BUFFER_BIT);
 
-//        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
-//        glLoadIdentity();                // Reset The Projection Matrix
-//        glMultMatrixd(m_projmatrix);
+        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
+        glLoadIdentity();                // Reset The Projection Matrix
+        glMultMatrixd(m_projmatrix);
 
-//        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
-//        glLoadIdentity();               // Reset The Model View Matrix
-//        glMultMatrixd(m_viewmatrix);
+        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
+        glLoadIdentity();               // Reset The Model View Matrix
+        glMultMatrixd(m_viewmatrix);
 
 
 
@@ -325,6 +343,8 @@ private :
 
     GLuint m_framebuffer;
     GLuint m_texture;
+    GLuint m_depthrenderbuffer;
+
     bool m_initialized;
 
     double m_viewmatrix[16];
