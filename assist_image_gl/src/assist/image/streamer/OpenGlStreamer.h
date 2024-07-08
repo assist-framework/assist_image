@@ -136,7 +136,7 @@ public:
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
         glBindTexture(GL_TEXTURE_2D, m_texture);
 
-//        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
+        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
 
         // Set the viewport to match the texture size
         glViewport(0, 0, d_resolution.getValue()[0], d_resolution.getValue()[1]);

@@ -8,12 +8,12 @@
 
 namespace assist::image {
 
-template < class T>
-class ImageDataWidget : public visual::WidgetData {
+template <class T>
+class ImageDataWidget : public visual::WidgetData<T> {
 public:
 
     ImageDataWidget(core::BaseDataContainer::WPtr d)
-    : visual::WidgetData(d)
+    : visual::WidgetData<T>(d)
     , m_lastNumberOfModification(-1) {
 		glGenTextures(1, &m_image_texture);
 	}
@@ -62,10 +62,10 @@ public:
     }
 
     void draw(float width, float height) override {
-        auto d = m_data.lock();
+        auto d = this->m_data.lock();
         if (!d) return;
 
-        const T * data = getValue<T>();
+        const T * data = this->getValue();
         if (!data) return;
 
         if (data->empty()) return;
