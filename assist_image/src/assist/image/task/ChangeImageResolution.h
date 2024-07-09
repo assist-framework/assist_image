@@ -25,7 +25,7 @@ public:
         , d_image_output(initLink(&d_image_output, "image_out","Image in output"))
     {
         installTask("execute", std::bind(&ChangeImageResolution::execute,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_image_output}))
+                .addRequirements(core::TaskRequirement_Connected::create({&d_image_output,&d_image_in,&d_resolution}))
                 .addInputs(core::TaskInput_OnModification::create({&d_image_in,&d_resolution}))
                 .addInputs(core::TaskInput_OnTaskValidation::create());
 
@@ -60,13 +60,12 @@ public:
                     unsigned char b = getPixelValue(inputImg, m1, n1, c1, x + 1, y, c);
                     unsigned char c_val = getPixelValue(inputImg, m1, n1, c1, x, y + 1, c);
                     unsigned char d = getPixelValue(inputImg, m1, n1, c1, x + 1, y + 1, c);
-
                     unsigned char pixelValue = static_cast<unsigned char>(
-                        a * (1 - x_diff) * (1 - y_diff) +
-                        b * x_diff * (1 - y_diff) +
-                        c_val * (1 - x_diff) * y_diff +
-                        d * x_diff * y_diff
-                    );
+                                a * (1 - x_diff) * (1 - y_diff) +
+                                b * x_diff * (1 - y_diff) +
+                                c_val * (1 - x_diff) * y_diff +
+                                d * x_diff * y_diff
+                                );
 
                     outputImg[(i * m2 + j) * c2 + c] = pixelValue;
                 }
@@ -81,12 +80,17 @@ public:
         std::vector<unsigned char> image_in_vec = image_in.dataVector();
         Vec2u resolution = d_resolution.getValue();
 
-        std::vector<unsigned char> image_out_vec = resizeImage(image_in_vec,image_in.width(),image_in.height(),image_in.channels(),resolution[0],resolution[1],image_in.channels());
-        assist::image::BufferImageData image_out(resolution[0],resolution[1],image_in.channels(),image_in.depth(),image_out_vec);
 
-        d_image_output.beginEdit();
-        d_image_output.setValue(image_out);
-        d_image_output.endEdit();
+        if(resolution[0]!=0 and resolution[1]!=0){
+            if(not image_in_vec.empty()){
+                std::vector<unsigned char> image_out_vec = resizeImage(image_in_vec,image_in.width(),image_in.height(),image_in.channels(),resolution[0],resolution[1],image_in.channels());
+                assist::image::BufferImageData image_out(resolution[0],resolution[1],image_in.channels(),image_in.depth(),image_out_vec);
+
+                d_image_output.beginEdit();
+                d_image_output.setValue(image_out);
+                d_image_output.endEdit();
+            }
+        }
     }
 
 };
