@@ -321,7 +321,7 @@ public:
         }
         Quatd camera_ori;
         camera_ori.fromMatrix(R);
-//        camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+        camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
 
         camera_ori.toMatrix(Rcam);
         Mat3x3d iRcam = Rcam.transposed();

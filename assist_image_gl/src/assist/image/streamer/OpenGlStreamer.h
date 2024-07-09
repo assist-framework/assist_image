@@ -24,7 +24,7 @@ public:
 
     SignalIn<core::TaskEvent_Any> d_scheduler;
 
-    DataLinkIn<ProjectionMatrixData> d_projection;
+//    DataLinkIn<ProjectionMatrixData> d_projection;
     Params<Vec2u> d_resolution;
 
     Params<unsigned> d_cameraId;
@@ -39,7 +39,7 @@ public:
     */
     OpenGlStreamer()
     : d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
-    , d_projection(initLink(&d_projection, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
+//    , d_projection(initLink(&d_projection, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
 //    , d_positionCamera(initParams(&d_positionCamera, "positionCamera", "Activate the positioning of the camera"))
     , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_cameraId(initParams(&d_cameraId, (unsigned) 0, "cameraId", "cameraId"))
@@ -53,13 +53,13 @@ public:
         m_texture = 0;
         m_depthrenderbuffer = 0;
 
-        installTask("updateOpenGLMatrices", std::bind(&OpenGlStreamer::updateOpenGLMatrices,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
-        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection,&d_zNear,&d_zFar}))
-        .addInputs(core::TaskInput_OnTaskValidation::create());
+//        installTask("updateOpenGLMatrices", std::bind(&OpenGlStreamer::updateOpenGLMatrices,this,std::placeholders::_1))
+//        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
+//        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection,&d_zNear,&d_zFar}))
+//        .addInputs(core::TaskInput_OnTaskValidation::create());
 
         installTask("OpenglStreamer",[this](core::TaskEvent *){ update(); })
-        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
+//        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
         .addInputs((core::TaskInput_OnAnyEvent::create({&d_scheduler})));
 //        initOpenglContext();
 //        assist::core::helper::Scheduler::addScheduler(this,"OpenglStreamer",std::bind(&OpenGlStreamer::update,this));
@@ -80,15 +80,15 @@ public:
         if (m_framebuffer) glDeleteFramebuffers(1, &m_framebuffer);
     }
 
-    void updateOpenGLMatrices(core::TaskEvent *) {
-        decompose(d_projection.getValue());
-    }
+//    void updateOpenGLMatrices(core::TaskEvent *) {
+//        decompose(d_projection.getValue());
+//    }
 
-    void decompose(const image::ProjectionMatrixData & m) {
-        m.decompose(Pcam,Rcam,cvK);
-        rebuild_projection_opengl(800,600);
-        rebuild_modelview_opengl();
-    }
+//    void decompose(const image::ProjectionMatrixData & m) {
+//        m.decompose(Pcam,Rcam,cvK);
+//        rebuild_projection_opengl(800,600);
+//        rebuild_modelview_opengl();
+//    }
 
     void initOpenglContext() {
         // Create and bind the framebuffer
@@ -142,18 +142,18 @@ public:
 //        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
     }
 
-    void rebuild_projection_opengl(unsigned w,unsigned h) {
-        image::ProjectionMatrixData::build_opengl_projection_matrix(cvK,
-                                                             getProjectionMatrix(),
-                                                             w,h,
-                                                             d_zNear.getValue(),
-                                                             d_zFar.getValue());
-    }
+//    void rebuild_projection_opengl(unsigned w,unsigned h) {
+//        image::ProjectionMatrixData::build_opengl_projection_matrix(cvK,
+//                                                             getProjectionMatrix(),
+//                                                             w,h,
+//                                                             d_zNear.getValue(),
+//                                                             d_zFar.getValue());
+//    }
 
-    void rebuild_modelview_opengl() {
-        image::ProjectionMatrixData::build_opengl_modelview_matrix(Pcam,Rcam,
-                                                            getModelViewMatrix());
-    }
+//    void rebuild_modelview_opengl() {
+//        image::ProjectionMatrixData::build_opengl_modelview_matrix(Pcam,Rcam,
+//                                                            getModelViewMatrix());
+//    }
 
     void draw() {
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
@@ -212,9 +212,9 @@ public:
 
     }
 
-    double * getModelViewMatrix() { return m_viewmatrix.ptr(); }
+//    double * getModelViewMatrix() { return m_viewmatrix.ptr(); }
 
-    double * getProjectionMatrix() { return m_projmatrix.ptr(); }
+//    double * getProjectionMatrix() { return m_projmatrix.ptr(); }
 
 //    /*!
 //    * \fn void decodeImage(cv::Mat & img)
@@ -354,8 +354,8 @@ private :
 
     bool m_initialized;
 
-    Mat4x4 m_viewmatrix;
-    Mat4x4 m_projmatrix;
+//    Mat4x4 m_viewmatrix;
+//    Mat4x4 m_projmatrix;
 };
 
 }
