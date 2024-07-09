@@ -82,7 +82,7 @@ public:
 
     void decompose(const image::ProjectionMatrixData & m) {
         m.decompose(Pcam,Rcam,cvK);
-//        rebuild_projection_opengl();
+        rebuild_projection_opengl(800,600);
         rebuild_modelview_opengl();
     }
 
@@ -134,6 +134,7 @@ public:
 
         m_initialized = true;
 
+        glBindFramebuffer(GL_FRAMEBUFFER,0);
 //        m_camera = std::shared_ptr<gl::BaseCamera>(new utils::ProjectionMatrixCamera::InternalProjectionMatrixCamera());
     }
 
@@ -161,17 +162,26 @@ public:
 
         // Clear the framebuffer with a specific color
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Green background
-        glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
 
-        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
-        glLoadIdentity();                // Reset The Projection Matrix
-        glMultMatrixd(m_projmatrix);
+/*        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
+        glLoadIdentity();  */              // Reset The Projection Matrix
+//        glMultMatrixd(m_projmatrix.ptr());
 
-        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
-        glLoadIdentity();               // Reset The Model View Matrix
-        glMultMatrixd(m_viewmatrix);
+/*        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
+        glLoadIdentity();   */            // Reset The Model View Matrix
+//        glMultMatrixd(m_viewmatrix.ptr());
 
+        auto ctx = gl::GLContext::getGlContext();
+        for (auto it = ctx->getAvailCamera().cbegin();it!=ctx->getAvailCamera().cend(); it++) {
 
+            std::cout << "SET CAMERA " << (*it)->getName() << std::endl;
+            (*it)->renderCamera(d_resolution.getValue()[0], d_resolution.getValue()[1]);
+        }
+
+//        Mat4x4d mvm;
+//        glGetDoublev(GL_MODELVIEW_MATRIX, mvm.ptr());
+//        std::cout << mvm << std::endl;
 
 
         //We should move the flags to a param
@@ -179,35 +189,27 @@ public:
         gl::GLContext::getGlContext()->draw(&flag);
 
 
+        // Bind the default framebuffer
+        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+
+
+
+
+
+
+
         auto & image = d_image.beginEdit();
         // Read the pixels from the texture into a buffer
         image.resize(d_resolution.getValue()[0], d_resolution.getValue()[1]);
-
-
-
-//        glGetTexImage(GL_TEXTURE_2D, 0, GL_RGB, GL_UNSIGNED_BYTE, image.data());
-
-
-
-//        //use fast 4-byte alignment (default anyway) if possible
-//        glPixelStorei(GL_PACK_ALIGNMENT, 4);
-
-//        //set length of one complete row in destination data (doesn't need to equal img.cols)
-//        glPixelStorei(GL_PACK_ROW_LENGTH, d_resolution.getValue()[0]);
-
-        // Read Image from buffer
-        glReadPixels(0,0, d_resolution.getValue()[0], d_resolution.getValue()[1], GL_RGB, GL_UNSIGNED_BYTE,image.data());
-
-
+        glGetTextureImage(m_texture, 0, GL_RGB, GL_UNSIGNED_BYTE, image.buffersize(), image.data());
         d_image.endEdit();
 
-        // Bind the default framebuffer
-        glBindFramebuffer(GL_FRAMEBUFFER, 0);
+        std::cout << "NUMBER OF MODIFS=" << d_image.getNumberOfModification() << std::endl;
     }
 
-    double * getModelViewMatrix() { return m_viewmatrix; }
+    double * getModelViewMatrix() { return m_viewmatrix.ptr(); }
 
-    double * getProjectionMatrix() { return m_projmatrix; }
+    double * getProjectionMatrix() { return m_projmatrix.ptr(); }
 
 //    /*!
 //    * \fn void decodeImage(cv::Mat & img)
@@ -347,8 +349,8 @@ private :
 
     bool m_initialized;
 
-    double m_viewmatrix[16];
-    double m_projmatrix[16];
+    Mat4x4 m_viewmatrix;
+    Mat4x4 m_projmatrix;
 };
 
 }

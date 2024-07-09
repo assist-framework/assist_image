@@ -30,10 +30,10 @@ public:
             obj->d_resolution.setValue(Vec2u( viewport[2], viewport[3]));
 
             Mat4x4d mvm;
-    //        double m_projmatrix[16];
+//            double m_projmatrix[16];
 
-    //        glGetDoublev(GL_MODELVIEW_MATRIX,mvm.ptr());
-            glGetDoublev(GL_PROJECTION_MATRIX,mvm.ptr());
+            glGetDoublev(GL_MODELVIEW_MATRIX,mvm.ptr());
+//            glGetDoublev(GL_PROJECTION_MATRIX,mvm.ptr());
 
             obj->d_projectionMatrix.setValue(mvm);
         }

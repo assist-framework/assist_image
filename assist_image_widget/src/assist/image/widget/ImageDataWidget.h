@@ -18,6 +18,10 @@ public:
 		glGenTextures(1, &m_image_texture);
 	}
 
+    virtual ~ImageDataWidget() {
+        glDeleteTextures(1,&m_image_texture);
+    }
+
     void update_texture(const T * data) {
         GLenum imageType;
         GLenum imageType8;
@@ -74,16 +78,15 @@ public:
         if (height < 0.0)
             height = width / ((float) data->width()) * data->height();
 
-        // Create a OpenGL texture identifier
-        glBindTexture(GL_TEXTURE_2D, m_image_texture);
-
         if(m_lastNumberOfModification != d->getNumberOfModification()) {
+            // Create a OpenGL texture identifier
+            glBindTexture(GL_TEXTURE_2D, m_image_texture);
             update_texture(data);
             m_lastNumberOfModification = d->getNumberOfModification();
+            glBindTexture(GL_TEXTURE_2D, 0);
         }
 
         ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
-        glBindTexture(GL_TEXTURE_2D, 0);
 	}
 
 private:

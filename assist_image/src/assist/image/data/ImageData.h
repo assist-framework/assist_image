@@ -24,6 +24,8 @@ public:
 
     virtual const unsigned char * data() const = 0;
 
+    unsigned buffersize() { return width() * height() * channels() * depth(); }
+
     bool empty() const { return width()*height()*channels() == 0; }
 
     friend inline std::istream& operator >> ( std::istream& in, BaseImageData & ) { return in; }

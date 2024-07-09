@@ -16,21 +16,21 @@ class ProjectionMatrixCamera : public assist::core::TaskNode, public assist::gl:
 public:
 
     Params<double> d_zNear, d_zFar;
-    Params<Vec2u> d_resolution;
+//    Params<Vec2u> d_resolution;
     Params<bool> d_keepRatio;
     DataLinkIn<image::ProjectionMatrixData> d_projection;
 
     ProjectionMatrixCamera()
     : d_zNear(TaskNode::initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
     , d_zFar(TaskNode::initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
+//    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_keepRatio(TaskNode::initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
 //    , m_node(core::BaseNode::WPtr())
     , d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
     {
         installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
-        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection,&d_zNear,&d_zFar}))
+        .addInputs(core::TaskInput_OnModification::create({/*&d_resolution,*/&d_projection,&d_zNear,&d_zFar}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 
@@ -85,22 +85,22 @@ public:
     virtual void resetCamera() {}
 
     void renderCamera(unsigned width,unsigned height) override {
-        if(d_keepRatio.getValue())
-        {
-            double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
-            double text_ratio = width / height;
+//        if(d_keepRatio.getValue())
+//        {
+//            double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
+//            double text_ratio = width / height;
 
-            if (text_ratio > camera_ratio)
-            {
-                width = height * camera_ratio;
-            }
-            else
-            {
-                height = width / camera_ratio;
-            }
-        }
+//            if (text_ratio > camera_ratio)
+//            {
+//                width = height * camera_ratio;
+//            }
+//            else
+//            {
+//                height = width / camera_ratio;
+//            }
+//        }
 
-        rebuild_projection_opengl(d_resolution.getValue()[0],d_resolution.getValue()[1]);
+        rebuild_projection_opengl(width,height);
 
 //        glViewport(0, 0, width,height);
 
