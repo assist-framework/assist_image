@@ -8,12 +8,6 @@
 #include <assist/core/type/DataListOption.h>
 #include <assist/core/components/RTScheduler.h>
 
-#include <iostream>
-#include <chrono>
-#include <ctime>
-#include <iomanip>
-#include <sstream>
-
 
 namespace assist::image {
 
@@ -24,10 +18,6 @@ public:
     core::DataListInput<assist::image::BufferImageData> d_list_image;
     core::Params<int> d_number_image_line;
     core::DataLinkOut<assist::image::BufferImageData> d_image_output;
-
-    int max_depth = 0;
-    int i = 0;
-
 
     ImageComposite()
         : d_list_image(initLink(&d_list_image,"image", "Image loaded"))
@@ -185,35 +175,19 @@ assist::image::BufferImageData fillIntoLargerVector(
                     height.push_back(max_height_temp);
                     max_height += max_height_temp;
                 }
-                auto end = std::chrono::high_resolution_clock::now();
-                std::chrono::duration<double> duration = end - start;
-                std::cout << "Task 1, time : " << duration.count() << " seconds" << std::endl;
-
-                start = std::chrono::high_resolution_clock::now();
 
                 std::vector<unsigned char> image_vec(max_width * max_height * max_channels);
                 assist::image::BufferImageData image(max_width,max_height,max_channels,1,image_vec);
-
-                end = std::chrono::high_resolution_clock::now();
-                duration = end - start;
-                std::cout << "Task 2.1, time : " << duration.count() << " seconds" << std::endl;
-
-                start = std::chrono::high_resolution_clock::now();
 
                 int hauteur = 0;
                 for(int i=0;i<number_of_line;i++){
                     int lenght = 0;
                     for(int j=0; j<number_of_image_by_line;j++){
                         if(i * number_of_image_by_line + j < taille){
+
                             assist::image::BufferImageData img = d_list_image.getValue(i * number_of_image_by_line + j);
 
-                            auto start1 = std::chrono::high_resolution_clock::now();
-
                             image = fillIntoLargerVector(image,img,lenght,hauteur);
-
-                            auto end1 = std::chrono::high_resolution_clock::now();
-                            duration = end1 - start1;
-                            std::cout << "Task fill, time : " << duration.count() << " seconds" << std::endl;
 
                             lenght += img.width();
                         }
@@ -222,22 +196,9 @@ assist::image::BufferImageData fillIntoLargerVector(
                     hauteur += height[i];
                 }
 
-//                image = fillLineImage(image,height,list_lenght, number_of_line,number_of_image_by_line);
-
-                end = std::chrono::high_resolution_clock::now();
-                duration = end - start;
-                std::cout << "Task 2.2, time : " << duration.count() << " seconds" << std::endl;
-
-                start = std::chrono::high_resolution_clock::now();
-
                 d_image_output.beginEdit();
                 d_image_output.setValue(image);
                 d_image_output.endEdit();
-                end = std::chrono::high_resolution_clock::now();
-                duration = end - start;
-                std::cout << "Task 2.3, time : " << duration.count() << " seconds" << std::endl;
-                duration = end - start_total;
-                std::cout << "Total time : " << duration.count() << " seconds" << std::endl;
             }
             else{
                 assist::image::BufferImageData image;
