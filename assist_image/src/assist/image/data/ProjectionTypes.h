@@ -176,7 +176,7 @@ public:
         Quatd camera_ori = extrinsicMatrix.getOrientation();
         Vector3 camera_pos = extrinsicMatrix.getCenter();
 
-        Quatd Orig = camera_ori;  // * Quat(Vector3(0,0,1),M_PI) *  Quat(Vector3(0,1,0),M_PI);
+        Quatd Orig = camera_ori * Quat(Vector3(0,0,1),M_PI);// *  Quat(Vector3(1,0,0),M_PI);
         Mat3x3d Rq;
         Orig.toMatrix(Rq);
 
