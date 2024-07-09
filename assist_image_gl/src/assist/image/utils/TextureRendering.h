@@ -24,27 +24,7 @@ public:
     : d_inputImage(initLink(&d_inputImage, "inputImage", "inputImage"))
     , d_corners(initLink(&d_corners,"corners", "Image position corners"))
     , d_bgr(initParams(&d_bgr, false, "bgr", "Use bgr for channel 3 and 4"))
-    {
-        installTask("execute", std::bind(&TextureRendering::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_inputImage}))
-        .addInputs(core::TaskInput_OnModification::create({&d_inputImage}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        ;
-
-        m_dirty = true;
-
-    }
-
-    void execute(core::TaskEvent *) {
-        m_dirty = true;
-    }
-
-    bool isDirty() { return m_dirty; }
-
-    void setDirty(bool b) { m_dirty = b; }
-
-protected:
-    bool m_dirty;
+    {}
 };
 
 
@@ -59,12 +39,16 @@ public:
     , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
 
     {
-        m_textureImage = TEXTURE_UNASSIGNED;
+        m_textureImage = 0;
+        m_width = 0;
+        m_height = 0;
+        m_channel = 0;
+        m_nmodifs = 0;
     }
 
     virtual ~TextureRenderingGL() {
-        if (m_textureImage != TEXTURE_UNASSIGNED) glDeleteTextures(1, &m_textureImage);
-        m_textureImage = TEXTURE_UNASSIGNED;
+        if (m_textureImage) glDeleteTextures(1, &m_textureImage);
+        m_textureImage = 0;
     }
 
     void computeBBox(assist::gl::BoundingBox & bbox) override {
@@ -79,6 +63,15 @@ public:
         bbox.include(C+X);
         bbox.include(C+X+Y);
         bbox.include(C+Y);
+    }
+
+    bool isDirty() {
+        const auto & image = getThis()->d_inputImage.getValue();
+        return m_textureImage == 0 ||
+               getThis()->d_inputImage.getNumberOfModification() != m_nmodifs ||
+               image.width() != m_width ||
+               image.height() != m_height ||
+               image.channels() != m_channel;
     }
 
     void draw(BaseVisualModel::DisplayFlag * ) override {
@@ -97,15 +90,11 @@ public:
 
         glDisable(GL_LIGHTING);
 
-        glColor4f(1, 1, 1, 1);
+//        glColor4f(1, 1, 1, 1);
 
-        if (getThis()->isDirty())
-        {
-            updateTexture(&getThis()->d_inputImage.getValue());
-            getThis()->setDirty(false);
-        }
+        if (isDirty()) updateTexture();
 
-        if (m_textureImage != TEXTURE_UNASSIGNED)
+        if (m_textureImage)
         {
             glEnable(GL_BLEND);
             glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
@@ -127,15 +116,34 @@ public:
         glVertex3dv(p4.data());
         glEnd();
 
-        glDisable(GL_TEXTURE_2D);
+//        glDisable(GL_TEXTURE_2D);
         glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+
+        glBindTexture(GL_TEXTURE_2D, 0);
     }
 
 
-    void updateTexture(const BaseImageData * img) {
-        if (img->width() == 0 || img->height() == 0) return;
+    void updateTexture() {
+        const auto & image = getThis()->d_inputImage.getValue();
+        m_nmodifs = getThis()->d_inputImage.getNumberOfModification();
 
-        if (m_textureImage == TEXTURE_UNASSIGNED) glGenTextures(1, &m_textureImage);
+        if (m_width != image.width() ||
+            m_height != image.height() ||
+            m_channel != image.channels()) {
+
+            if (m_textureImage) {
+                glDeleteTextures(1, &m_textureImage);
+                m_textureImage = 0;
+            }
+        }
+
+        m_width = image.width();
+        m_height = image.height();
+        m_channel = image.channels();
+        if (m_width == 0 || m_height == 0 || m_channel == 0) return;
+
+
+        if (m_textureImage == 0) glGenTextures(1, &m_textureImage);
 
         glBindTexture(GL_TEXTURE_2D, m_textureImage);
 
@@ -147,80 +155,84 @@ public:
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
 
         // use fast 4-byte alignment (default anyway) if possible
-//        glPixelStorei(GL_UNPACK_ALIGNMENT, (img.step & 3) ? 1 : 4);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
         // set length of one complete row in data (doesn't need to equal image.cols)
 //        glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint)(img.step / img.elemSize()));
 
-        if (img->channels() == 1)
+        if (image.channels() == 1)
         {
             glTexImage2D(GL_TEXTURE_2D,       // Type of texture
                          0,                   // Pyramid level (for mip-mapping) - 0 is the top level
                          GL_LUMINANCE,        // Internal colour format to convert to
-                         img->width(),            // Image width  i.e. 640 for Kinect in standard mode
-                         img->height(),            // Image height i.e. 480 for Kinect in standard mode
+                         image.width(),            // Image width  i.e. 640 for Kinect in standard mode
+                         image.height(),            // Image height i.e. 480 for Kinect in standard mode
                          0,                   // Border width in pixels (can either be 1 or 0)
                          GL_LUMINANCE,        // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
                          GL_UNSIGNED_BYTE,    // Image data type
-                         img->data());  // The actual image data itself
+                         image.data());  // The actual image data itself
         }
-        else if (img->channels() == 3)
+        else if (image.channels() == 3)
         {
             if (getThis()->d_bgr.getValue()) {
                 glTexImage2D(GL_TEXTURE_2D,     // Type of texture
                              0,                 // Pyramid level (for mip-mapping) - 0 is the top level
                              GL_RGB,            // Internal colour format to convert to
-                             img->width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             img->height(),          // Image height i.e. 480 for Kinect in standard mode
+                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
+                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
                              0,                 // Border width in pixels (can either be 1 or 0)
                              GL_BGR,            // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
                              GL_UNSIGNED_BYTE,  // Image data type
-                             img->data());        // The actual image data itself
+                             image.data());        // The actual image data itself
             } else {
                 glTexImage2D(GL_TEXTURE_2D,     // Type of texture
                              0,                 // Pyramid level (for mip-mapping) - 0 is the top level
                              GL_RGB,            // Internal colour format to convert to
-                             img->width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             img->height(),          // Image height i.e. 480 for Kinect in standard mode
+                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
+                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
                              0,                 // Border width in pixels (can either be 1 or 0)
                              GL_RGB,            // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
                              GL_UNSIGNED_BYTE,  // Image data type
-                             img->data());        // The actual image data itself
+                             image.data());        // The actual image data itself
             }
         }
-        else if (img->channels() == 4)
+        else if (image.channels() == 4)
         {
             if (getThis()->d_bgr.getValue()) {
                 glTexImage2D(GL_TEXTURE_2D,     // Type of texture
                              0,                 // Pyramid level (for mip-mapping) - 0 is the top level
                              GL_RGBA,           // Internal colour format to convert to
-                             img->width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             img->height(),          // Image height i.e. 480 for Kinect in standard mode
+                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
+                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
                              0,                 // Border width in pixels (can either be 1 or 0)
                              GL_BGRA,           // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
                              GL_UNSIGNED_BYTE,  // Image data type
-                             img->data());        // The actual image data itself
+                             image.data());        // The actual image data itself
             } else {
                 glTexImage2D(GL_TEXTURE_2D,     // Type of texture
                              0,                 // Pyramid level (for mip-mapping) - 0 is the top level
                              GL_RGBA,           // Internal colour format to convert to
-                             img->width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             img->height(),          // Image height i.e. 480 for Kinect in standard mode
+                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
+                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
                              0,                 // Border width in pixels (can either be 1 or 0)
                              GL_RGBA,           // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
                              GL_UNSIGNED_BYTE,  // Image data type
-                             img->data());        // The actual image data itself
+                             image.data());        // The actual image data itself
             }
         }
 
         glGenerateMipmap(GL_TEXTURE_2D);
 
-        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+//        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
         glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
     }
 
 private:
     unsigned m_textureImage;
+    unsigned m_width;
+    unsigned m_height;
+    unsigned m_channel;
+    unsigned m_nmodifs;
 };
 
 }

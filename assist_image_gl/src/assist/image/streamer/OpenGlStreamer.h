@@ -27,8 +27,11 @@ public:
     DataLinkIn<ProjectionMatrixData> d_projection;
     Params<Vec2u> d_resolution;
 
+    Params<unsigned> d_cameraId;
     Params<double> d_zNear, d_zFar;
+
     DataOut<BufferImageData> d_image;
+
 
     /*!
     * \fn OpenCVOpenGlStreamer()
@@ -39,8 +42,9 @@ public:
     , d_projection(initLink(&d_projection, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
 //    , d_positionCamera(initParams(&d_positionCamera, "positionCamera", "Activate the positioning of the camera"))
     , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
-    , d_zNear(initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
-    , d_zFar(initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
+    , d_cameraId(initParams(&d_cameraId, (unsigned) 0, "cameraId", "cameraId"))
+    , d_zNear(initParams(&d_zNear,1.00, "zNear", "zNear in opengl rendering"))
+    , d_zFar(initParams(&d_zFar,1000.00, "zFar", "zFar in opengl rendering"))
     , d_image(initData(&d_image,"image", "OutputImage"))
     {
         m_initialized = false;
@@ -155,27 +159,32 @@ public:
         glBindFramebuffer(GL_FRAMEBUFFER, m_framebuffer);
         glBindTexture(GL_TEXTURE_2D, m_texture);
 
-//        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
-
         // Set the viewport to match the texture size
         glViewport(0, 0, d_resolution.getValue()[0], d_resolution.getValue()[1]);
+
+        // Poor filtering. Needed !
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+
+//        std::cout << "GL BIND FB = " << m_framebuffer << " TEX=" << m_texture << std::endl;
 
         // Clear the framebuffer with a specific color
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Green background
         glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
 
-/*        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
-        glLoadIdentity();  */              // Reset The Projection Matrix
+        glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
+        glLoadIdentity();                // Reset The Projection Matrix
 //        glMultMatrixd(m_projmatrix.ptr());
 
-/*        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
-        glLoadIdentity();   */            // Reset The Model View Matrix
+        glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
+        glLoadIdentity();               // Reset The Model View Matrix
 //        glMultMatrixd(m_viewmatrix.ptr());
 
         auto ctx = gl::GLContext::getGlContext();
-        for (auto it = ctx->getAvailCamera().cbegin();it!=ctx->getAvailCamera().cend(); it++) {
-
-            std::cout << "SET CAMERA " << (*it)->getName() << std::endl;
+        if (d_cameraId.getValue()<ctx->getAvailCamera().size()) {
+            auto it = ctx->getAvailCamera().cbegin();
+            for (unsigned i=0;i<d_cameraId.getValue();i++) it++;
             (*it)->renderCamera(d_resolution.getValue()[0], d_resolution.getValue()[1]);
         }
 
@@ -189,13 +198,10 @@ public:
         gl::GLContext::getGlContext()->draw(&flag);
 
 
+        glFlush();
+
         // Bind the default framebuffer
         glBindFramebuffer(GL_FRAMEBUFFER, 0);
-
-
-
-
-
 
 
         auto & image = d_image.beginEdit();
@@ -204,7 +210,6 @@ public:
         glGetTextureImage(m_texture, 0, GL_RGB, GL_UNSIGNED_BYTE, image.buffersize(), image.data());
         d_image.endEdit();
 
-        std::cout << "NUMBER OF MODIFS=" << d_image.getNumberOfModification() << std::endl;
     }
 
     double * getModelViewMatrix() { return m_viewmatrix.ptr(); }

@@ -321,8 +321,7 @@ public:
         }
         Quatd camera_ori;
         camera_ori.fromMatrix(R);
-        //next line needed for openGL convention? causing issues in projectiontocorners so commented for now
-        //camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+//        camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
 
         camera_ori.toMatrix(Rcam);
         Mat3x3d iRcam = Rcam.transposed();

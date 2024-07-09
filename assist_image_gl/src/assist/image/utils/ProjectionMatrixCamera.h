@@ -16,14 +16,14 @@ class ProjectionMatrixCamera : public assist::core::TaskNode, public assist::gl:
 public:
 
     Params<double> d_zNear, d_zFar;
-//    Params<Vec2u> d_resolution;
+    Params<Vec2u> d_resolution;
     Params<bool> d_keepRatio;
     DataLinkIn<image::ProjectionMatrixData> d_projection;
 
     ProjectionMatrixCamera()
     : d_zNear(TaskNode::initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
     , d_zFar(TaskNode::initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-//    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
+    , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
     , d_keepRatio(TaskNode::initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
 //    , m_node(core::BaseNode::WPtr())
     , d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
@@ -85,6 +85,12 @@ public:
     virtual void resetCamera() {}
 
     void renderCamera(unsigned width,unsigned height) override {
+        std::cout << "RENDER PROJECTION : P = " << Pcam << " R = " << Rcam << std::endl;
+        std::cout << "K : " << cvK << std::endl;
+        std::cout << "PROJ : " << m_projmatrix << std::endl;
+        std::cout << "VIEW : " << m_viewmatrix << std::endl;
+
+
 //        if(d_keepRatio.getValue())
 //        {
 //            double camera_ratio = ((double) d_resolution.getValue()[0]) / d_resolution.getValue()[1];
@@ -100,9 +106,9 @@ public:
 //            }
 //        }
 
-        rebuild_projection_opengl(width,height);
-
 //        glViewport(0, 0, width,height);
+        rebuild_projection_opengl(d_resolution.getValue()[0],d_resolution.getValue()[1]);
+
 
 //        ///////////////////////// K3
 //        glMatrixMode(GL_PROJECTION);
@@ -121,24 +127,25 @@ public:
 
         glMatrixMode(GL_PROJECTION);  // Select The Projection Matrix
         glLoadIdentity();                // Reset The Projection Matrix
-        glMultMatrixd(m_projmatrix);
+//        glMultMatrixd(m_projmatrix.ptr());
+//        gluPerspective(45.0, width / height, 0.1, 1000.0);
 
         glMatrixMode(GL_MODELVIEW);  // Select The Model View Matrix
         glLoadIdentity();               // Reset The Model View Matrix
-        glMultMatrixd(m_viewmatrix);
+        glMultMatrixd(m_viewmatrix.ptr());
     }
 
-    double * getModelViewMatrix() { return m_viewmatrix; }
+    double * getModelViewMatrix() { return m_viewmatrix.ptr(); }
 
-    double * getProjectionMatrix() { return m_projmatrix; }
+    double * getProjectionMatrix() { return m_projmatrix.ptr(); }
 
 private:
     Mat3x3d cvK;
     Vector3 Pcam;
     Mat3x3d Rcam;
 
-    double m_viewmatrix[16];
-    double m_projmatrix[16];
+    Mat4x4 m_viewmatrix;
+    Mat4x4 m_projmatrix;
 };
 
 }
