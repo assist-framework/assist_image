@@ -74,7 +74,7 @@ public:
                image.channels() != m_channel;
     }
 
-    void draw(BaseVisualModel::DisplayFlag * ) override {
+    void draw(gl::DisplayFlag * ) override {
         if (!d_activated.getValue()) return;
         if (!getThis()->d_inputImage.isConnected()) return;
         if (!getThis()->d_corners.isConnected()) return;

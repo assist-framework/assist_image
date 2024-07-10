@@ -115,7 +115,7 @@ public:
 
     }
 
-    void draw(BaseVisualModel::DisplayFlag * ) override {
+    void draw(gl::DisplayFlag * ) override {
         Vec3d Pcam = getThis()->getProjectionCenter();
 
         Vec3d origin = getThis()->d_corners.getValue().getOrigin();

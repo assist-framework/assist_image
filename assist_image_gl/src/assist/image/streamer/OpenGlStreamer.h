@@ -194,7 +194,7 @@ public:
 
 
         //We should move the flags to a param
-        gl::BaseVisualModel::DisplayFlag flag;
+        gl::DisplayFlag flag;
         gl::GLContext::getGlContext()->draw(&flag);
 
 
