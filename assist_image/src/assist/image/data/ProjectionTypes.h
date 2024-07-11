@@ -18,7 +18,7 @@ namespace image
 class IntrinsicMatrixData
 {
 public:
-    IntrinsicMatrixData() : m_fx(0), m_s(0), m_x0(0), m_fy(0), m_y0(0) {}
+    IntrinsicMatrixData() : m_fx(1), m_s(0), m_x0(0), m_fy(1), m_y0(0) {}
 
     IntrinsicMatrixData(double fx, double s, double x0, double fy, double y0) : m_fx(fx), m_s(s), m_x0(x0), m_fy(fy),
                                                                                 m_y0(y0) {}
@@ -176,7 +176,7 @@ public:
         Quatd camera_ori = extrinsicMatrix.getOrientation();
         Vector3 camera_pos = extrinsicMatrix.getCenter();
 
-        Quatd Orig = camera_ori * Quat(Vector3(0,0,1),M_PI);// *  Quat(Vector3(1,0,0),M_PI);
+        Quatd Orig = camera_ori;// * Quat(Vector3(0,0,1),M_PI);// *  Quat(Vector3(1,0,0),M_PI);
         Mat3x3d Rq;
         Orig.toMatrix(Rq);
 
@@ -321,7 +321,7 @@ public:
         }
         Quatd camera_ori;
         camera_ori.fromMatrix(R);
-        camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
+//        camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
 
         camera_ori.toMatrix(Rcam);
         Mat3x3d iRcam = Rcam.transposed();
@@ -335,36 +335,24 @@ public:
         }
     }
 
-    static void build_opengl_projection_matrix(const Mat3x3d & cvK,double * MP, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) {
+    static void build_opengl_projection_matrix(const Mat3x3d & cvK,double * MP, unsigned width, unsigned height, double znear = 1.0, double zfar = 1000.0,double x0 = 0.0,double y0 = 0.0) {
         //Intrinsic
         // see https://strawlab.org/2011/11/05/augmented-reality-with-OpenGL
 
-
-
-        double fx = 2.0 * cvK[0][0] / width;
-        double s = -2.0 * cvK[0][1] / width;
-        double x0 = (width - 2.0 * cvK[0][2] /*+ 2.0*d_oglCenter.getValue()[0]*/) / width;
-
-        double fy = 2.0 * cvK[1][1] / height;
-        double y0 = (-1.0 * height + 2.0 * cvK[1][2] /*+ 2.0*d_oglCenter.getValue()[1]*/) / height;
-
-        double n = zNear;
-        double f = zFar;
-
-        MP[0*4+0] = fx;
-        MP[1*4+0] = s;
-        MP[2*4+0] = x0;
+        MP[0*4+0] = 2.0 * cvK[0][0] / width;
+        MP[1*4+0] = -2.0 * cvK[0][1] / width;
+        MP[2*4+0] = (width - 2.0 * cvK[0][2] + 2.0*x0) / width;;
         MP[3*4+0] = 0;
 
         MP[0*4+1] = 0;
-        MP[1*4+1] = fy;
-        MP[2*4+1] = y0;
+        MP[1*4+1] = 2.0 * cvK[1][1] / height;
+        MP[2*4+1] = (-1.0 * height + 2.0 * cvK[1][2] + 2.0*y0) / height;
         MP[3*4+1] = 0;
 
         MP[0*4+2] = 0;
         MP[1*4+2] = 0;
-        MP[2*4+2] = -(f + n) / (f - n);
-        MP[3*4+2] = (-2.0 * n * f) / (f - n);
+        MP[2*4+2] = -(zfar + znear) / (zfar - znear);
+        MP[3*4+2] = (-2.0 * znear * zfar) / (zfar - znear);
 
         MP[0*4+3] = 0;
         MP[1*4+3] = 0;
@@ -373,14 +361,36 @@ public:
     }
 
     static void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM) {
+        Quat camera_ori;
+        camera_ori.fromMatrix(Rcam);
+
+        Vec3d x = camera_ori.rotate(Vec3d(1,0,0));
+        Vec3d y = camera_ori.rotate(Vec3d(0,1,0));
+        Vec3d z = camera_ori.rotate(Vec3d(0,0,1));
+
+        //Flip y and y for opengl convention
+        y *= -1;
+        z *= -1;
+
+        Mat3x3d M;
+        M[0][0] = x[0];M[0][1] = x[1];M[0][2] = x[2];
+        M[1][0] = y[0];M[1][1] = y[1];M[1][2] = y[2];
+        M[2][0] = z[0];M[2][1] = z[1];M[2][2] = z[2];
+
+        Vec3d ogl_pos = camera_ori.rotate(Pcam);
+
+        //flip X for opengl convention
+        ogl_pos[0] *= -1;
+
+        //Compute transpose for opengl convention
         for (unsigned int j = 0; j < 3; j++)
         {
             for (unsigned int i = 0; i < 3; i++)
             {
-                MM[j*4+i] = Rcam[j][i];
+                MM[i*4+j] = M[j][i];
             }
 
-            MM[3*4+j] = Pcam[j];
+            MM[3*4+j] = ogl_pos[j];
             MM[j*4+3] = 0;
         }
         MM[3*4+3] = 1.0;
