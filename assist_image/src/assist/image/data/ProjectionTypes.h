@@ -345,8 +345,13 @@ public:
         MP[3*4+0] = 0;
 
         MP[0*4+1] = 0;
+
         MP[1*4+1] = 2.0 * cvK[1][1] / height;
         MP[2*4+1] = (-1.0 * height + 2.0 * cvK[1][2] + 2.0*y0) / height;
+
+//        MP[1*4+1] = -2.0 * cvK[1][1] / height;
+//        MP[2*4+1] = (height - 2.0 * cvK[1][2] + 2.0*y0) / height;
+
         MP[3*4+1] = 0;
 
         MP[0*4+2] = 0;
@@ -363,6 +368,7 @@ public:
     static void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM) {
         Quat camera_ori;
         camera_ori.fromMatrix(Rcam);
+        camera_ori.normalize();
 
         Vec3d x = camera_ori.rotate(Vec3d(1,0,0));
         Vec3d y = camera_ori.rotate(Vec3d(0,1,0));
@@ -377,7 +383,7 @@ public:
         M[1][0] = y[0];M[1][1] = y[1];M[1][2] = y[2];
         M[2][0] = z[0];M[2][1] = z[1];M[2][2] = z[2];
 
-        Vec3d ogl_pos = camera_ori.rotate(Pcam);
+        Vec3d ogl_pos = camera_ori.inverseRotate(Pcam);
 
         //flip X for opengl convention
         ogl_pos[0] *= -1;
