@@ -9,11 +9,11 @@
 namespace assist::image {
 
 template <class T>
-class ImageDataWidget : public visual::WidgetData<T> {
+class ImageDataWidget : public visual::TBaseWidgetData<T> {
 public:
 
-    ImageDataWidget(core::BaseDataContainer::WPtr d)
-    : visual::WidgetData<T>(d)
+    ImageDataWidget(core::Base::SPtr d)
+    : visual::TBaseWidgetData<T>(d)
     , m_lastNumberOfModification(-1) {
 		glGenTextures(1, &m_image_texture);
 	}
