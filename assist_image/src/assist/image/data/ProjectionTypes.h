@@ -180,8 +180,13 @@ public:
         Mat3x3d Rq;
         Orig.toMatrix(Rq);
 
+        std::cout << "RQ = " << Rq << std::endl;
+        std::cout << "K = " << K << std::endl;
+
+
         Mat3x3d C = K * Rq.transposed();
         Vector3 T = -C * camera_pos;
+
 
         Mat3x4d M;
 
@@ -278,7 +283,7 @@ public:
         /** K computation **/
         //C = KR
         //C*C^t = KK^t or K is upper triangular
-        //P = ones one the antidiagonal, transposition matrix inverting the order of either the column or the lines depending on the multiplication (left or right) --> P=P^t=P^-1, P*P = I
+        //P = ones on the antidiagonal, transposition matrix inverting the order of either the column or the lines depending on the multiplication (left or right) --> P=P^t=P^-1, P*P = I
         //LL^t decomposition of PCC^tP gives L that equals L = PKP --> K = PLP
         //Result is very close to the decomposeProjectionMatrix methods, it only requires an additional orthonormalization of R, the K matrix is very close to the original one, and the R matrix differs only a tiny bit (error of the amount of 10^-3 rad)
 
@@ -288,45 +293,54 @@ public:
 
         cvK = P * LLTSolver.matrixL() * P;
 
-        cvR = cvK.ldlt().solve(cvM.block<3, 3>(0, 0));
-        cvT = cvK.ldlt().solve(cvM.block<3, 1>(0, 3));
+        auto iK = cvK.inverse();
 
-        /**ORTHONORMALIZATION OF R**/
+//        std::cout << "iK = " << iK << std::endl;
 
-        double error = cvR.col(1).dot(cvR.col(0));
-        auto temp = cvR.col(0);
+        cvR = iK * cvM.block<3, 3>(0, 0);
+        cvT = iK * cvM.block<3, 1>(0, 3);
 
-        //Correct x and y the same way
-        cvR.col(0) = cvR.col(0) - error / 2 * cvR.col(1);
-        cvR.col(1) = cvR.col(1) - error / 2 * temp;
-        cvR.col(0) = cvR.col(0) / cvR.col(0).norm();
 
-        //Do a final orthonormalization because the first one is not very precise
-        cvR.col(1) = cvR.col(1) - cvR.col(0) * cvR.col(1).dot(cvR.col(0));
-        cvR.col(1) = cvR.col(1) / cvR.col(1).norm();
+//        std::cout << "DIFFCMV = " << cvM.block<3, 3>(0, 0) - cvK*cvR << std::endl;
 
-        //Compute z
-        cvR.col(2) = cvR.col(0).cross(cvR.col(1));
+
+
+//        /**ORTHONORMALIZATION OF R**/
+
+//        double error = cvR.col(1).dot(cvR.col(0));
+//        auto temp = cvR.col(0);
+
+//        //Correct x and y the same way
+//        cvR.col(0) = cvR.col(0) - error / 2 * cvR.col(1);
+//        cvR.col(1) = cvR.col(1) - error / 2 * temp;
+//        cvR.col(0) = cvR.col(0) / cvR.col(0).norm();
+
+//        //Do a final orthonormalization because the first one is not very precise
+//        cvR.col(1) = cvR.col(1) - cvR.col(0) * cvR.col(1).dot(cvR.col(0));
+//        cvR.col(1) = cvR.col(1) / cvR.col(1).norm();
+
+//        //Compute z
+//        cvR.col(2) = cvR.col(0).cross(cvR.col(1));
 
         //Extrinsic
         Vector3 camera_pos = Vector3(cvT(0, 0), cvT(1, 0), cvT(2, 0)) * 1.0;
 
-        Mat3x3d R;
+//        Mat3x3d R;
         for (unsigned j = 0; j < 3; j++)
         {
             for (unsigned i = 0; i < 3; i++)
             {
-                R[j][i] = cvR(i, j);
+                Rcam[j][i] = cvR(i, j);
             }
         }
-        Quatd camera_ori;
-        camera_ori.fromMatrix(R);
+//        Quatd camera_ori;
+//        camera_ori.fromMatrix(R);
 //        camera_ori *= Quat(Vector3(0, 1, 0), -M_PI) * Quat(Vector3(0, 0, 1), -M_PI);
 
-        camera_ori.toMatrix(Rcam);
-        Mat3x3d iRcam = Rcam.transposed();
+//        camera_ori.toMatrix(Rcam);
+//        Mat3x3d iRcam = Rcam.transposed();
 
-        Pcam = -iRcam * camera_pos;
+        Pcam = -Rcam * camera_pos;
 
         for (unsigned j = 0; j < 3; j++) {
             for (unsigned i = 0; i < 3; i++) {

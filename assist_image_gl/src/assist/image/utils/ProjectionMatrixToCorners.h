@@ -31,16 +31,10 @@ public:
     , d_resolution(initLink(&d_resolution,"resolution","Resolution of the image"))
     , d_corners(initParams(&d_corners,"corners", "Image position corners"))
     , d_drawCamera(initParams(&d_drawCamera,false, "drawCamera", "Draw camera"))
-    , m_projection_center(0,0,0)
 	{
         installTask("execute", std::bind(&ProjectionMatrixToCorners::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix,&d_resolution}))
         .addInputs(core::TaskInput_OnModification::create({&d_depth, &d_projectionMatrix,&d_resolution}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        ;
-        installTask("updateCenter", std::bind(&ProjectionMatrixToCorners::updateProjectionCenter,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix}))
-        .addInputs(core::TaskInput_OnModification::create({&d_projectionMatrix}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
     }
@@ -59,26 +53,18 @@ public:
         d_corners.setValue(image::CornersData(C,X,Y));
 
 
+        Vec3d P;
+        Matrix3 Q;
+        Matrix3 K;
+        M.decompose(P,Q,K);
+
+        Quat q;
+        q.fromMatrix(Q);
+        std::cout << "P = " << P << std::endl;
+        std::cout << "q = " << q << std::endl;
+        std::cout << "K = " << K << std::endl;
     }
 
-    void updateProjectionCenter(core::TaskEvent *)
-    {
-        const image::ProjectionMatrixData & M = d_projectionMatrix.getValue();
-
-        Mat3x3d cvK;
-        Mat3x3d Rcam;
-
-        M.decompose(m_projection_center,Rcam,cvK);
-
-
-    }
-
-    Vector3 getProjectionCenter()
-    {
-        return m_projection_center;
-    }
-private:
-    Vector3 m_projection_center;
 
 };
 
@@ -90,12 +76,7 @@ public:
     ProjectionMatrixToCornersViewer()
     :  d_activated(initParams(&d_activated, true, "activated", "If true, draw image on screen"))
     , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
-
     {
-
-    }
-
-    virtual ~ProjectionMatrixToCornersViewer() {
 
     }
 
@@ -105,18 +86,27 @@ public:
         const Vector3 & C = getThis()->d_corners.getValue().getOrigin();
         const Vector3 & X = getThis()->d_corners.getValue().getX();
         const Vector3 & Y = getThis()->d_corners.getValue().getY();
-        const Vector3 & Pcam = getThis()->getProjectionCenter();
 
         bbox.include(C);
         bbox.include(C+X);
         bbox.include(C+X+Y);
         bbox.include(C+Y);
-        bbox.include(Pcam);
 
     }
 
     void draw(gl::DisplayFlag * ) override {
-        Vec3d Pcam = getThis()->getProjectionCenter();
+        if (!d_activated.getValue()) return;
+
+        const image::ProjectionMatrixData & M = getThis()->d_projectionMatrix.getValue();
+
+        Mat3x3d cvK;
+        Mat3x3d Rcam;
+
+        Vec3d Pcam;
+        M.decompose(Pcam,Rcam,cvK);
+
+//        std::cout << "PCAM = " << Pcam << " | " << M.get3DFrom2DPosition(0,0,0) << std::endl;
+
 
         Vec3d origin = getThis()->d_corners.getValue().getOrigin();
         const Vector3 X = getThis()->d_corners.getValue().getX();
