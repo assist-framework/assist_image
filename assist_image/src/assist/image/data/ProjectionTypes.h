@@ -180,13 +180,8 @@ public:
         Mat3x3d Rq;
         Orig.toMatrix(Rq);
 
-        std::cout << "RQ = " << Rq << std::endl;
-        std::cout << "K = " << K << std::endl;
-
-
         Mat3x3d C = K * Rq.transposed();
         Vector3 T = -C * camera_pos;
-
 
         Mat3x4d M;
 

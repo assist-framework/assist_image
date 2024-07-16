@@ -53,16 +53,16 @@ public:
         d_corners.setValue(image::CornersData(C,X,Y));
 
 
-        Vec3d P;
-        Matrix3 Q;
-        Matrix3 K;
-        M.decompose(P,Q,K);
+//        Vec3d P;
+//        Matrix3 Q;
+//        Matrix3 K;
+//        M.decompose(P,Q,K);
 
-        Quat q;
-        q.fromMatrix(Q);
-        std::cout << "P = " << P << std::endl;
-        std::cout << "q = " << q << std::endl;
-        std::cout << "K = " << K << std::endl;
+//        Quat q;
+//        q.fromMatrix(Q);
+//        std::cout << "P = " << P << std::endl;
+//        std::cout << "q = " << q << std::endl;
+//        std::cout << "K = " << K << std::endl;
     }
 
 
