@@ -22,7 +22,7 @@ public:
 	core::DataLinkIn<image::ProjectionMatrixData> d_projectionMatrix;
     core::DataLinkIn<Vec2u> d_resolution;
     core::DataOut<image::CornersData> d_corners;
-	core::Params<bool> d_drawCamera;
+    core::Params<bool> d_drawCamera;
 
 
     ProjectionMatrixToCorners()

@@ -19,11 +19,13 @@ public:
     core::DataLinkIn<BaseImageData> d_inputImage;
     core::DataLinkIn<image::CornersData> d_corners;
     Params<bool> d_bgr;
+    core::Params<bool> d_flipImage;
 
     TextureRendering()
     : d_inputImage(initLink(&d_inputImage, "inputImage", "inputImage"))
     , d_corners(initLink(&d_corners,"corners", "Image position corners"))
     , d_bgr(initParams(&d_bgr, false, "bgr", "Use bgr for channel 3 and 4"))
+    , d_flipImage(initParams(&d_flipImage,false, "flipImage", "Flip image"))
     {}
 };
 
@@ -83,10 +85,24 @@ public:
         const Vector3 & X = getThis()->d_corners.getValue().getX();
         const Vector3 & Y = getThis()->d_corners.getValue().getY();
 
-        Vector3 p1 = C;
-        Vector3 p2 = C + Y;
-        Vector3 p3 = C + X + Y;
-        Vector3 p4 = C + X;
+        Vector3 p1;
+        Vector3 p2;
+        Vector3 p3;
+        Vector3 p4;
+        if(getThis()->d_flipImage.getValue())
+        {
+            p1 = C + X;
+            p2 = C + X + Y;
+            p3 = C + Y;
+            p4 = C;
+        }
+        else
+        {
+            p1 = C + Y;
+            p2 = C;
+            p3 = C + X;
+            p4 = C + Y + X;
+        }
 
         glDisable(GL_LIGHTING);
 
