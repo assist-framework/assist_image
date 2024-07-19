@@ -91,17 +91,17 @@ public:
         Vector3 p4;
         if(getThis()->d_flipImage.getValue())
         {
-            p1 = C + X;
-            p2 = C + X + Y;
-            p3 = C + Y;
-            p4 = C;
-        }
-        else
-        {
             p1 = C + Y;
             p2 = C;
             p3 = C + X;
             p4 = C + Y + X;
+        }
+        else
+        {
+            p1 = C;
+            p2 = C + Y;
+            p3 = C + X + Y;
+            p4 = C + X;
         }
 
         glDisable(GL_LIGHTING);
