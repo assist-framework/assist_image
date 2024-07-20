@@ -14,8 +14,8 @@ namespace assist::image {
 class ImageComposite : public core::TaskNode  {
 public:
 
-    SignalIn<core::RTEvent> d_scheduler;
     core::DataListInput<assist::image::BufferImageData> d_list_image;
+    SignalIn<core::RTEvent> d_scheduler;
     core::Params<int> d_number_image_line;
     core::DataLinkOut<assist::image::BufferImageData> d_image_output;
 
@@ -26,187 +26,63 @@ public:
         , d_image_output(initLink(&d_image_output, "channels","Channels"))
     {
         installTask("execute", std::bind(&ImageComposite::execute,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_image_output}))
-                .addInputs(core::TaskInput_OnModification::create({&d_list_image,&d_number_image_line}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
-        installTask("execute", std::bind(&ImageComposite::execute,this,std::placeholders::_1))
-                .addRequirements(core::TaskRequirement_Connected::create({&d_image_output}))
-                .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
-                .addInputs(core::TaskInput_OnTaskValidation::create());
+        .addRequirements(core::TaskRequirement_Connected::create({&d_image_output}))
+        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}));
     }
 
-assist::image::BufferImageData fillIntoLargerVector(
-    assist::image::BufferImageData largeImage,
-    assist::image::BufferImageData smallImage,
-    int offsetX,
-    int offsetY) {
+    void fillIntoLargerVector(
+        assist::image::BufferImageData & largeImage,
+        const assist::image::BufferImageData & smallImage,
+        int offsetX,int offsetY,int lineWidth) {
 
-    std::vector<unsigned char> smallVec = smallImage.dataVector();
-    std::vector<unsigned char> largeVec = largeImage.dataVector();
-    int smallWidth = smallImage.width();
-    int smallHeight = smallImage.height();
-    int largeWidth = largeImage.width();
-    int largeHeight = largeImage.height();
-    int smallChannels = smallImage.channels();
-    int largeChannels = largeImage.channels();
-
-    // Check if the small image fits within the large image at the given position
-    if (offsetX + smallWidth > largeWidth || offsetY + smallHeight > largeHeight) {
-        throw std::invalid_argument("The small vector does not fit within the larger vector at the specified position.");
-    }
-
-    // Iterate over the small vector row by row and copy its content to the appropriate position in the large vector
-    for (int y = 0; y < smallHeight; ++y) {
-        int smallRowIndex = y * smallWidth * smallChannels;
-        int largeRowIndex = ((y + offsetY) * largeWidth + offsetX) * largeChannels;
-
-        if (smallChannels == 1) {
-            // If small image has one channel, replicate it to all channels of the large image
-            for (int x = 0; x < smallWidth; ++x) {
-                int smallPixelIndex = smallRowIndex + x * smallChannels;
-                int largePixelIndex = largeRowIndex + x * largeChannels;
-                for (int c = 0; c < largeChannels; ++c) {
-                    largeVec[largePixelIndex + c] = smallVec[smallPixelIndex];
+        // Iterate over the small vector row by row and copy its content to the appropriate position in the large vector
+        for (unsigned y = 0; y < smallImage.height(); ++y) {
+            for (unsigned x = 0; x < smallImage.width(); ++x) {
+                for (unsigned c = 0; c < smallImage.channels(); ++c) {
+                    largeImage.dataVector()[offsetY + y * lineWidth + offsetX + x*largeImage.channels() + c] =
+                            smallImage.dataVector()[y * smallImage.width()*smallImage.channels() + x * smallImage.channels() + c];
                 }
             }
-        } else {
-            // Copy entire row block for multi-channel images
-            std::copy(smallVec.begin() + smallRowIndex,
-                      smallVec.begin() + smallRowIndex + smallWidth * smallChannels,
-                      largeVec.begin() + largeRowIndex);
         }
     }
 
-    assist::image::BufferImageData output(largeWidth, largeHeight, largeChannels, largeImage.depth(), largeVec);
-    return output;
-}
+    void execute(core::TaskEvent *) {
+        if(! d_list_image.hasInput()) return;
+        if(d_number_image_line.getValue()==0) return;
 
-    std::vector<unsigned char> convertGrayToRGB(const std::vector<unsigned char>& grayImage, int width, int height) {
-        std::vector<unsigned char> rgbImage;
-        rgbImage.reserve(width * height * 3);  // Reserve space for the RGB image
+        unsigned n_row = (d_list_image.size() + d_number_image_line.getValue() - 1) / d_number_image_line.getValue();
+        unsigned n_cols = (d_list_image.size() + n_row - 1) / n_row;
 
-        for (int i = 0; i < width * height; ++i) {
-            unsigned char grayValue = grayImage[i];
-            rgbImage.push_back(grayValue); // Red channel
-            rgbImage.push_back(grayValue); // Green channel
-            rgbImage.push_back(grayValue); // Blue channel
+        unsigned width_max = 0;
+        unsigned height_max = 0;
+        unsigned channel_max = 0;
+        for (unsigned i=0;i<n_cols;i++) {
+            unsigned w_max = 0;
+            unsigned h_max = 0;
+            for (unsigned j=i*n_cols;j<d_list_image.size();j++) {
+                const assist::image::BufferImageData & img = d_list_image.getValue(j);
+                if (w_max<img.width()) w_max=img.width();
+                if (h_max<img.height()) h_max=img.height();
+                if (channel_max<img.channels()) channel_max=img.channels();
+            }
+            if (width_max<w_max) width_max=w_max;
+            if (height_max<h_max) height_max=h_max;
         }
 
-        return rgbImage;
-    }
+        assist::image::BufferImageData & image = d_image_output.beginEdit();
+        image.resize(width_max*n_cols,height_max*n_row,channel_max,1);
 
-    assist::image::BufferImageData fillLineImage(
-        assist::image::BufferImageData largeImage,
-        std::vector<int> list_height_line,
-        std::vector<int> list_lenght,
-        int number_of_line,
-        int numbre_of_image_by_line) {
-
-        int width = largeImage.width();
-        int height = largeImage.height();
-        int start_line = 0;
-        std::vector<unsigned char> img_output_vector;
-        img_output_vector.reserve(width * height * largeImage.channels());
-
-        for (int i = 0; i < number_of_line; ++i) {
-            int width_image = 0;
-            for (int k = 0; k < numbre_of_image_by_line; ++k) {
-                assist::image::BufferImageData img = d_list_image.getValue(k + i * numbre_of_image_by_line);
-                width_image += img.width();
-                if (img.channels() == 3) {
-                    for (int j = 0; j < list_height_line[i]; ++j) {
-                        img_output_vector.insert(img_output_vector.end(), img.dataVector().begin() + 3 * j * img.width(), img.dataVector().begin() + 3 * (j + 1) * img.width());
-                    }
-                }
-//                else{
-//                    for(int j=0;j<list_height_line[i];j++){
-//                        std::vector<unsigned char> line;
-//                        line.reserve(list_lenght[i]);
-//                        auto start = 3 * j * img.width();
-//                        auto rangeEnd = 3 * (j+1) * img.width();
-//                        img_output_vector.insert(line.end(), img_output_vector.begin() + start, img_output_vector.begin() + rangeEnd);
-//                    }
-//                }
-
-            }
-            start_line += largeImage.channels() * list_height_line[i] * list_lenght[i];
-        }
-        assist::image::BufferImageData output(width, height, largeImage.channels(), largeImage.depth(), img_output_vector);
-        return output;
-    }
-
-    virtual void execute(core::TaskEvent *){
-        if(d_list_image.hasInput()){
-            if(d_number_image_line.getValue() !=0){
-                auto start_total = std::chrono::high_resolution_clock::now();
-
-                auto start = std::chrono::high_resolution_clock::now();
-
-                int max_width = 0;
-                int max_height = 0;
-                std::vector<int> height;
-                std::vector<int> list_lenght;
-                int max_channels = 0;
-                int taille = d_list_image.size();
-                int number_of_image_by_line = d_number_image_line.getValue();
-                int number_of_line = (taille + number_of_image_by_line - 1) / number_of_image_by_line;
-
-                for(int i=0;i<number_of_line;i++){
-                    std::vector<assist::image::BufferImageData> list_image_temp;
-                    int max_width_temp = 0;
-                    int max_height_temp = 0;
-                    for(int j=0; j<number_of_image_by_line;j++){
-                        if(i * number_of_image_by_line + j < taille){
-                            assist::image::BufferImageData img = d_list_image.getValue(i * number_of_image_by_line + j);
-                            list_image_temp.push_back(img);
-                            max_width_temp += img.width();
-                            if(img.channels()>max_channels){
-                                max_channels = img.channels();
-                            }
-                            if(img.height()>max_height_temp){
-                                max_height_temp = img.height();
-                            }
-                        }
-                    }
-                    list_lenght.push_back(max_width_temp);
-                    if(max_width_temp>max_width){
-                        max_width = max_width_temp;
-                    }
-                    height.push_back(max_height_temp);
-                    max_height += max_height_temp;
-                }
-
-                std::vector<unsigned char> image_vec(max_width * max_height * max_channels);
-                assist::image::BufferImageData image(max_width,max_height,max_channels,1,image_vec);
-
-                int hauteur = 0;
-                for(int i=0;i<number_of_line;i++){
-                    int lenght = 0;
-                    for(int j=0; j<number_of_image_by_line;j++){
-                        if(i * number_of_image_by_line + j < taille){
-
-                            assist::image::BufferImageData img = d_list_image.getValue(i * number_of_image_by_line + j);
-
-                            image = fillIntoLargerVector(image,img,lenght,hauteur);
-
-                            lenght += img.width();
-                        }
-
-                    }
-                    hauteur += height[i];
-                }
-
-                d_image_output.beginEdit();
-                d_image_output.setValue(image);
-                d_image_output.endEdit();
-            }
-            else{
-                assist::image::BufferImageData image;
-                d_image_output.beginEdit();
-                d_image_output.setValue(image);
-                d_image_output.endEdit();
+        for (unsigned j=0;j<n_row;j++) {
+            unsigned offset_y = j*width_max*n_cols*channel_max*height_max;
+            for (unsigned i=0;i<n_cols;i++) {
+                unsigned offset_x = i*width_max*channel_max;
+                if (j*n_row+i>=d_list_image.size()) continue;
+                const assist::image::BufferImageData & img = d_list_image.getValue(j*n_row+i);
+                fillIntoLargerVector(image,img,offset_x,offset_y,width_max*channel_max*n_cols);
             }
         }
+        d_image_output.endEdit();
+
     }
 
 };

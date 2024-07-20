@@ -97,6 +97,8 @@ public:
 
     inline std::vector<unsigned char> & dataVector() { return m_data; }
 
+    inline const std::vector<unsigned char> & dataVector() const { return m_data; }
+
     inline BufferImageData& operator = (const BufferImageData& in)
     {
         m_width=in.m_width;
