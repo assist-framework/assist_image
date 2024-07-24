@@ -29,6 +29,7 @@ public:
 
     Params<unsigned> d_cameraId;
     Params<double> d_zNear, d_zFar;
+    Params<bool> d_flip;
 
     DataOut<BufferImageData> d_image;
 
@@ -46,6 +47,7 @@ public:
     , d_zNear(initParams(&d_zNear,1.00, "zNear", "zNear in opengl rendering"))
     , d_zFar(initParams(&d_zFar,1000.00, "zFar", "zFar in opengl rendering"))
     , d_image(initData(&d_image,"image", "OutputImage"))
+    , d_flip(initData(&d_flip,false,"flip", "Flip Image"))
     {
         m_initialized = false;
 
@@ -208,6 +210,30 @@ public:
         // Read the pixels from the texture into a buffer
         image.resize(d_resolution.getValue()[0], d_resolution.getValue()[1]);
         glGetTextureImage(m_texture, 0, GL_RGB, GL_UNSIGNED_BYTE, image.buffersize(), image.data());
+
+        if (d_flip.getValue()) {
+            unsigned char * data = image.dataVector().data();
+
+            unsigned length= d_resolution.getValue()[0]*image.channels();
+            for (unsigned j=0;j<d_resolution.getValue()[1]/2;j++) {
+                if (j>=d_resolution.getValue()[1]-j-1) continue;
+
+                unsigned char * line_up = data + j*length;
+                unsigned char * line_down = data + (d_resolution.getValue()[1]-j-1)*length;
+
+                for (unsigned i=0;i<d_resolution.getValue()[0];i++) {
+                    for (unsigned c=0;c<image.channels();c++) {
+                        unsigned id_line = i*image.channels() + c;
+
+                        //swap
+                        char s = line_up[id_line];
+                        line_up[id_line] = line_down[id_line];
+                        line_down[id_line] = s;
+                    }
+                }
+            }
+        }
+
         d_image.endEdit();
 
     }
