@@ -21,13 +21,13 @@ public:
 
     ImageComposite()
         : d_list_image(initLink(&d_list_image,"image", "Image loaded"))
-        , d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
+        , d_scheduler(initSignal(&d_scheduler, "scheduler", "Scheduler"))
         , d_number_image_line(initParams(&d_number_image_line, 1, "number_image_line","Number of image by line"))
         , d_image_output(initLink(&d_image_output, "channels","Channels"))
     {
         installTask("execute", std::bind(&ImageComposite::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_image_output}))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}));
+        .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}));
     }
 
     void fillIntoLargerVector(

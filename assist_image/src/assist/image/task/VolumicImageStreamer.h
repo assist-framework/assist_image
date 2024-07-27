@@ -16,7 +16,7 @@ namespace assist::image {
 class VolumicImageStreamer : public core::TaskNode {
 public:
 
-    SignalIn<core::RTEvent> d_scheduler;
+    SignalIn<TaskEvent_Any> d_scheduler;
     core::DataLinkIn<BufferImageData> d_imageIn;
     core::DataLinkOut<BufferImageData> d_imageOut;
     core::Params<Vec2u> d_id;
@@ -26,7 +26,7 @@ public:
     * \brief default constructor
     */
     VolumicImageStreamer()
-    : d_scheduler(initLink(&d_scheduler,"scheduler","scheduler"))
+    : d_scheduler(initSignal(&d_scheduler,"scheduler","scheduler"))
     , d_imageIn (initLink(&d_imageIn,"imageIn", "Volumic image input"))
     , d_imageOut(initLink(&d_imageOut,"imageOut", "2D image output"))
     , d_id(initParams(&d_id,Vec2u(1,1),"id","Image id"))
@@ -37,7 +37,7 @@ public:
         .addRequirements(core::TaskRequirement_Connected::create({&d_imageIn}))
         .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
         .addInputs(core::TaskInput_OnModification::create({&d_imageIn}))
-        .addInputs(core::TaskInput_OnAnyEvent::create({&d_scheduler}))
+        .addInputs(core::TaskInput_OnSignal::create({&d_scheduler}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
     }
 

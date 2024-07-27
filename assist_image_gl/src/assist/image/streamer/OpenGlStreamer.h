@@ -22,16 +22,16 @@ namespace assist::image::streamer {
 class OpenGlStreamer : public core::TaskNode {
 public:
 
-    SignalIn<core::TaskEvent_Any> d_scheduler;
+    SignalIn<TaskEvent_Any> d_scheduler;
 
 //    DataLinkIn<ProjectionMatrixData> d_projection;
     Params<Vec2u> d_resolution;
 
     Params<unsigned> d_cameraId;
     Params<double> d_zNear, d_zFar;
+    DataOut<BufferImageData> d_image;
     Params<bool> d_flip;
 
-    DataOut<BufferImageData> d_image;
 
 
     /*!
@@ -39,7 +39,7 @@ public:
     * \brief Class default constructor
     */
     OpenGlStreamer()
-    : d_scheduler(initLink(&d_scheduler, "scheduler", "Scheduler"))
+    : d_scheduler(initSignal(&d_scheduler, "scheduler", "Scheduler"))
 //    , d_projection(initLink(&d_projection, "projectionMatrix", "Model view matrix from whuch the rendering will be performed"))
 //    , d_positionCamera(initParams(&d_positionCamera, "positionCamera", "Activate the positioning of the camera"))
     , d_resolution(TaskNode::initParams(&d_resolution,Vec2u(800,600),"resolution", "Resolution of the image"))
@@ -62,7 +62,7 @@ public:
 
         installTask("OpenglStreamer",[this](core::TaskEvent *){ update(); })
 //        .addRequirements(core::TaskRequirement_Connected::create({&d_projection}))
-        .addInputs((core::TaskInput_OnAnyEvent::create({&d_scheduler})));
+        .addInputs((core::TaskInput_OnSignal::create({&d_scheduler})));
 //        initOpenglContext();
 //        assist::core::helper::Scheduler::addScheduler(this,"OpenglStreamer",std::bind(&OpenGlStreamer::update,this));
     }
