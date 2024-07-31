@@ -154,12 +154,12 @@ public:
 			if (d_imageIn.getValue().data() == NULL)
 				return;
 
-            if(   (m_lastImageModifcation != d_imageIn.getLinked()->getNumberOfModification())
-				||(m_lastCrossSizeModification != d_crossSize.getNumberOfModification())
+            if(   (m_lastImageModifcation != d_imageIn.getLinked()->getNbModification())
+                ||(m_lastCrossSizeModification != d_crossSize.getNbModification())
                 ||((unsigned) m_lastNumberOfPoints != m_crossPoints.size()))
 			{
-                m_lastImageModifcation = d_imageIn.getLinked()->getNumberOfModification();
-				m_lastCrossSizeModification = d_crossSize.getNumberOfModification();
+                m_lastImageModifcation = d_imageIn.getLinked()->getNbModification();
+                m_lastCrossSizeModification = d_crossSize.getNbModification();
 				m_lastNumberOfPoints = m_crossPoints.size();
 
 

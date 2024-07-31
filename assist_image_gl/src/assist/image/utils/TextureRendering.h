@@ -70,7 +70,7 @@ public:
     bool isDirty() {
         const auto & image = getThis()->d_inputImage.getValue();
         return m_textureImage == 0 ||
-               getThis()->d_inputImage.getNumberOfModification() != m_nmodifs ||
+               getThis()->d_inputImage.getNbModification() != m_nmodifs ||
                image.width() != m_width ||
                image.height() != m_height ||
                image.channels() != m_channel;
@@ -141,7 +141,7 @@ public:
 
     void updateTexture() {
         const auto & image = getThis()->d_inputImage.getValue();
-        m_nmodifs = getThis()->d_inputImage.getNumberOfModification();
+        m_nmodifs = getThis()->d_inputImage.getNbModification();
 
         if (m_width != image.width() ||
             m_height != image.height() ||

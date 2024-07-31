@@ -78,11 +78,11 @@ public:
         if (height < 0.0)
             height = width / ((float) data->width()) * data->height();
 
-        if(m_lastNumberOfModification != d->getNumberOfModification()) {
+        if(m_lastNumberOfModification != d->getNbModification()) {
             // Create a OpenGL texture identifier
             glBindTexture(GL_TEXTURE_2D, m_image_texture);
             update_texture(data);
-            m_lastNumberOfModification = d->getNumberOfModification();
+            m_lastNumberOfModification = d->getNbModification();
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
