@@ -48,6 +48,7 @@ public:
     , d_zFar(initParams(&d_zFar,1000.00, "zFar", "zFar in opengl rendering"))
     , d_image(initData(&d_image,"image", "OutputImage"))
     , d_flip(initData(&d_flip,false,"flip", "Flip Image"))
+    , m_display_flag(this)
     {
         m_initialized = false;
 
@@ -196,8 +197,8 @@ public:
 
 
         //We should move the flags to a param
-        gl::DisplayFlag flag;
-        gl::GLContext::getGlContext()->draw(&flag);
+
+        gl::GLContext::getGlContext()->draw(&m_display_flag);
 
 
         glFlush();
@@ -379,6 +380,8 @@ private :
     GLuint m_depthrenderbuffer;
 
     bool m_initialized;
+
+    gl::DisplayFlag m_display_flag;
 
 //    Mat4x4 m_viewmatrix;
 //    Mat4x4 m_projmatrix;
