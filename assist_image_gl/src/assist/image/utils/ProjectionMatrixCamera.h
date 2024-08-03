@@ -36,6 +36,8 @@ public:
 
     std::string getClassName() const override { return "ProjectionCamera"; }
 
+    size_t getCameraId() const { return getId(); }
+
     const std::vector<std::shared_ptr<core::BaseParameter> > & getCameraParams() const override { return getParams(); }
 
     void updateOpenGLMatrices(core::TaskEvent *) {
