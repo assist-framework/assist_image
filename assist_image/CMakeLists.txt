@@ -34,4 +34,4 @@ target_link_libraries(${PROJECT_NAME}
 )
 set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
 
-create_package()
+assist_create_plugin(${PROJECT_NAME})
