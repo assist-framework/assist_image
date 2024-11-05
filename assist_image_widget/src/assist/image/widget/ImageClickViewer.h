@@ -220,10 +220,11 @@ public:
 
 
 
-			ImGui::Image((void*)(intptr_t)m_image_texture,  imageRenderedSize);//, ImVec2(0, 1), ImVec2(1, 0));
+            ImGui::Image((intptr_t)m_image_texture,  imageRenderedSize);//, ImVec2(0, 1), ImVec2(1, 0));
 
 
-			ImGui::SetItemUsingMouseWheel();
+            // ImGui::SetItemUsingMouseWheel();
+            ImGui::SetItemKeyOwner(ImGuiKey_MouseWheelY);
 
 			if(ImGui::IsItemHovered()) //Mouse is on the image
 			{

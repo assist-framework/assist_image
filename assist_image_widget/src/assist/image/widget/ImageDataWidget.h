@@ -86,7 +86,7 @@ public:
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
-        ImGui::Image((void*)(intptr_t)m_image_texture, ImVec2(width, height));
+        ImGui::Image((intptr_t)m_image_texture, ImVec2(width, height));
 	}
 
 private:
