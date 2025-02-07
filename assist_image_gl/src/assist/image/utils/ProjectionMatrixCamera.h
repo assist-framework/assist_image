@@ -2,7 +2,7 @@
 
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/TaskEvent.h>
 #include <assist/core/model/TaskPolicy.h>
 #include <assist/gl/camera/BaseCamera.h>

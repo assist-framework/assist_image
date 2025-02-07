@@ -3,7 +3,7 @@
 #include <memory>
 #include <vector>
 #include <cstring>
-#include <assist/core/model/DataNode.h>
+#include <assist/core/model/nodes/DataNode.h>
 #include <assist/core/type/Quat.h>
 #include <assist/core/type/Vec.h>
 

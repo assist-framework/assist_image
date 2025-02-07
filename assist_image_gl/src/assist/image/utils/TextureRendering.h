@@ -4,7 +4,7 @@
 #include <assist/image/data/ProjectionTypes.h>
 
 #include <assist/core/model/TaskPolicy.h>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/gl/visual/VisualModel.h>
 #include <GL/glew.h>
 #include <GL/gl.h>

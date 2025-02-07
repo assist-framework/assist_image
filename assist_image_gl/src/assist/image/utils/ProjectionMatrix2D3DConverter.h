@@ -3,7 +3,7 @@
 
 #include <assist/core/type/Mat.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/model/TaskPolicy.h>
 
 namespace assist::image::utils {

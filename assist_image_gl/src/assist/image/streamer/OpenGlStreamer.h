@@ -2,7 +2,7 @@
 
 #include <stdio.h>
 #include <string>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/image/data/ImageData.h>
 #include <GL/glew.h>

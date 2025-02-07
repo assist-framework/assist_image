@@ -1,7 +1,7 @@
 #pragma once
 
 #include <assist/core/model/Base.h>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/core/type/RangeData.h>
 #include <assist/image/data/ImageData.h>
 #include <assist/core/model/TaskPolicy.h>

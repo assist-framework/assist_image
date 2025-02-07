@@ -5,7 +5,7 @@
 
 #include <assist/core/type/RangeData.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/core/model/TaskNode.h>
+#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/gl/visual/VisualModel.h>
 #include <assist/core/model/TaskPolicy.h>
 #include <GL/glew.h>
