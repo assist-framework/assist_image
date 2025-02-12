@@ -82,7 +82,7 @@ public:
         core::TaskNode::WPtr m_task;
 	};
 
-    core::DataLinkIn<BaseImageData> d_imageIn;
+    core::DataLinkIn<BufferImageData> d_imageIn;
 	core::DataLinkOut<std::vector<Vec2i> > d_clickedPoints;
 	core::Params<unsigned > d_crossSize;
 
