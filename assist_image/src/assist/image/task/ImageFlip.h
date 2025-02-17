@@ -21,7 +21,7 @@ public:
     ImageFlip()
         : d_in_image(initLink(&d_in_image,"image", "Image loaded"))
         , d_scheduler(initSignal(&d_scheduler, "scheduler", "Scheduler"))
-        , d_output(initParams(&d_output, "out","Number of image by line"))
+        , d_output(initDataOut(&d_output, "out","Number of image by line"))
     {
         installTask("flip_image", std::bind(&ImageFlip::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_in_image}))

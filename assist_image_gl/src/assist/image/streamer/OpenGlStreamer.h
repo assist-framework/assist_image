@@ -46,8 +46,8 @@ public:
     , d_cameraId(initParams(&d_cameraId, (unsigned) 0, "cameraId", "cameraId"))
     , d_zNear(initParams(&d_zNear,1.00, "zNear", "zNear in opengl rendering"))
     , d_zFar(initParams(&d_zFar,1000.00, "zFar", "zFar in opengl rendering"))
-    , d_image(initData(&d_image,"image", "OutputImage"))
-    , d_flip(initData(&d_flip,false,"flip", "Flip Image"))
+    , d_image(initDataOut(&d_image,"image", "OutputImage"))
+    , d_flip(initDataOut(&d_flip,false,"flip", "Flip Image"))
     , m_display_flag(this)
     {
         m_initialized = false;

@@ -44,8 +44,8 @@ public:
     core::DataOut<image::ProjectionMatrixData> d_projectionMatrix;
 
     GLProjectionMatrix()
-    : d_resolution(initData(&d_resolution,"resolution","Resolution of the image"))
-    , d_projectionMatrix(initData(&d_projectionMatrix,"projectionMatrix", "Projection Matrix"))
+    : d_resolution(initDataOut(&d_resolution,"resolution","Resolution of the image"))
+    , d_projectionMatrix(initDataOut(&d_projectionMatrix,"projectionMatrix", "Projection Matrix"))
     {}
 
 };
