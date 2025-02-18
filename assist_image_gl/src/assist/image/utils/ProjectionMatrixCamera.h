@@ -38,7 +38,7 @@ public:
 
     size_t getCameraId() const { return getId(); }
 
-    const std::vector<std::shared_ptr<core::BaseData> > & getCameraParams() const override { return getParams(); }
+    gl::BaseCameraParams::SPtr getCameraParams() const override { return gl::CameraParams<core::BaseParameter>::create(getParams()); }
 
     void updateOpenGLMatrices(core::TaskEvent *) {
         decompose(d_projection.getValue());
