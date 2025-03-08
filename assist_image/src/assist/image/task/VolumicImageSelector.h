@@ -33,9 +33,11 @@ public:
         installTask("execute", std::bind(&VolumicImageSelector::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_imageIn,&d_imageOut}))
         .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
-        .addInputs(core::TaskInput_OnModification::create({&d_imageIn,&d_id}))
+        .addInputs(core::TaskInput_OnModification::create({&d_imageIn}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
+
+        d_id.addCallback([this](){ execute(NULL); });
     }
 
     virtual void execute(core::TaskEvent *)

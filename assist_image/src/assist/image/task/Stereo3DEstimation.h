@@ -31,9 +31,11 @@ public:
         installTask("execute",std::bind(&Stereo3DEstimation::doDetection,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_DataValid::create({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection}))
         .addRequirements(core::TaskRequirement_Connected::create({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection,&d_3Dpoints}))
-        .addInputs(core::TaskInput_OnModification::create({&p_iterations, &d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection}))
+        .addInputs(core::TaskInput_OnModification::create({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
+
+        p_iterations.addCallback([this](){ doDetection(NULL); });
 	}
 
 

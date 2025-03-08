@@ -33,12 +33,12 @@ public:
 
 class TextureRenderingGL : public assist::gl::VisualModel<TextureRendering> {
 public:
-    Data<bool> d_activated;
-    Data<Vector4> d_drawcolor;
+    Params<bool> d_activated;
+    Params<Vector4> d_drawcolor;
 
     TextureRenderingGL()
-    : d_activated(initData(&d_activated, true, "activated", "If true, draw image on screen"))
-    , d_drawcolor(initData(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
+    : d_activated(initParams(&d_activated, true, "activated", "If true, draw image on screen"))
+    , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
 
     {
         m_textureImage = 0;

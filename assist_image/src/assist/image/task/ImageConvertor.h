@@ -28,10 +28,10 @@ public:
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
 
-        installTask("chage_type", [this](core::TaskEvent* ) {
+        d_type.addCallback([this](){
             m_toImageT = NULL;//first we delete
             m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(),this);
-        }).addInputs(core::TaskInput_OnModification::create({&d_type}));
+        });
     }
 
 

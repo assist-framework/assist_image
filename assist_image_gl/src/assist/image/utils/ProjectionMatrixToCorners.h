@@ -34,9 +34,11 @@ public:
 	{
         installTask("execute", std::bind(&ProjectionMatrixToCorners::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix,&d_resolution}))
-        .addInputs(core::TaskInput_OnModification::create({&d_depth, &d_projectionMatrix,&d_resolution}))
+        .addInputs(core::TaskInput_OnModification::create({&d_projectionMatrix,&d_resolution}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
+
+        d_depth.addCallback([this]() { execute(NULL); });
     }
 
     void execute(core::TaskEvent *)
@@ -70,12 +72,12 @@ public:
 
 class ProjectionMatrixToCornersViewer : public assist::gl::VisualModel<ProjectionMatrixToCorners> {
 public:
-    Data<bool> d_activated;
-    Data<Vector4> d_drawcolor;
+    Params<bool> d_activated;
+    Params<Vector4> d_drawcolor;
 
     ProjectionMatrixToCornersViewer()
-    : d_activated(initData(&d_activated, true, "activated", "If true, draw image on screen"))
-    , d_drawcolor(initData(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
+    : d_activated(initParams(&d_activated, true, "activated", "If true, draw image on screen"))
+    , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
     {
 
     }

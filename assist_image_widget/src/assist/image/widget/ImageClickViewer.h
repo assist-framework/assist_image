@@ -21,10 +21,10 @@ public:
 	class ImageClickViewerWidget : public visual::BaseCustomGUI
 	{
     public:
-        core::Data<std::string > d_taskName;
+        Params<std::string > d_taskName;
 
         ImageClickViewerWidget()
-        : d_taskName(initData(&d_taskName,"taskName","task name"))
+        : d_taskName(initParams(&d_taskName,"taskName","task name"))
         , m_task(std::weak_ptr<ImageClickViewer>())
         {
             d_taskName.addCallback([this](){findTask();});

@@ -30,15 +30,22 @@ public:
     {
         installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_resolution,&d_projection}))
-        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection,&d_zNear,&d_zFar}))
+        .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
+
+        auto update = [=]() {
+            this->updateOpenGLMatrices(NULL);
+        };
+
+        d_zNear.addCallback(update);
+        d_zFar.addCallback(update);
     }
 
     std::string getClassName() const override { return "ProjectionCamera"; }
 
     size_t getCameraId() const { return getId(); }
 
-    gl::BaseCameraParams::SPtr getCameraParams() const override { return gl::CameraParams<core::BaseParameter>::create(getParams()); }
+    gl::BaseCameraParams::SPtr getCameraParams() const override { return gl::CameraParams<core::BaseParams>::create(getParams()); }
 
     void updateOpenGLMatrices(core::TaskEvent *) {
         decompose(d_projection.getValue());
