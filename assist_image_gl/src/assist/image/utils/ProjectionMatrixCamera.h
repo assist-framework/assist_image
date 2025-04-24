@@ -43,7 +43,7 @@ public:
 
     std::string getClassName() const override { return "ProjectionCamera"; }
 
-    size_t getCameraId() const { return getId(); }
+    size_t getCameraId() const { return (size_t) this; }
 
     gl::BaseCameraParams::SPtr getCameraParams() const override { return gl::CameraParams<core::BaseParams>::create(getParams()); }
 
