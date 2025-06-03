@@ -43,9 +43,7 @@ public:
 
     std::string getClassName() const override { return "ProjectionCamera"; }
 
-    size_t getCameraId() const { return (size_t) this; }
-
-    gl::BaseCameraParams::SPtr getCameraParams() const override { return gl::CameraParams<core::BaseParams>::create(getParams()); }
+    const std::string & getName() const override { return assist::core::TaskNode::getName(); };
 
     void updateOpenGLMatrices(core::TaskEvent *) {
         decompose(d_projection.getValue());
