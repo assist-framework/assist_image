@@ -96,7 +96,7 @@ public:
 
     }
 
-    void draw(gl::DisplayFlag * ) override {
+    void draw(const gl::DisplayFlag * ) override {
         if (!d_activated.getValue()) return;
         if (!getThis()->d_drawCamera.getValue()) return;
         if (!getThis()->d_projectionMatrix.isConnected()) return;

@@ -48,7 +48,6 @@ public:
     , d_zFar(initParams(&d_zFar,1000.00, "zFar", "zFar in opengl rendering"))
     , d_image(initDataOut(&d_image,"image", "OutputImage"))
     , d_flip(initParams(&d_flip,false,"flip", "Flip Image"))
-    , m_display_flag(this)
     {
         m_initialized = false;
 
