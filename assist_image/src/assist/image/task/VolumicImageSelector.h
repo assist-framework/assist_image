@@ -35,9 +35,9 @@ public:
         .addRequirements(core::TaskRequirement_DataValid::create({&d_imageIn}))
         .addInputs(core::TaskInput_OnModification::create({&d_imageIn}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
+        .addInputs(core::TaskInput_OnParamModification::create({&d_id}))
         ;
 
-        d_id.addCallback([this](){ execute(NULL); });
     }
 
     virtual void execute(core::TaskEvent *)

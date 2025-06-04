@@ -38,7 +38,7 @@ public:
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
 
-        d_depth.addCallback([this]() { execute(NULL); });
+        d_depth.addCallback(this,[this]() { execute(NULL); });
     }
 
     void execute(core::TaskEvent *)
