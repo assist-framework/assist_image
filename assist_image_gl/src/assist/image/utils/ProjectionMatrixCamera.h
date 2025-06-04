@@ -89,7 +89,9 @@ public:
 
 //    virtual void setPosition(const Vector3 &) override {}
 
-    virtual void resetCamera() {}
+    virtual void resetCamera() override {}
+
+    virtual void window_size_changed(int /*x*/, int /*y*/) override {}
 
     void renderCamera(unsigned /*width*/,unsigned /*height*/) override {
 //        std::cout << "RENDER PROJECTION : P = " << Pcam << " R = " << Rcam << std::endl;
