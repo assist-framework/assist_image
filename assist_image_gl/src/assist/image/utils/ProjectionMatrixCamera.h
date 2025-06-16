@@ -43,7 +43,7 @@ public:
 
     std::string getClassName() const override { return "ProjectionCamera"; }
 
-    const std::string & getName() const override { return assist::core::TaskNode::getName(); };
+    const char * getName() const override { return assist::core::TaskNode::getName(); };
 
     void updateOpenGLMatrices(core::TaskEvent *) {
         decompose(d_projection.getValue());
