@@ -43,16 +43,17 @@ public:
 
     void execute(core::TaskEvent *)
 	{
-        const image::ProjectionMatrixData & M = d_projectionMatrix.getValue();
+          //To Fix:
+//        const image::ProjectionMatrixData & M = d_projectionMatrix.getValue();
 
-        unsigned width = d_resolution.getValue()[0];
-        unsigned height = d_resolution.getValue()[1];
+//        unsigned width = d_resolution.getValue()[0];
+//        unsigned height = d_resolution.getValue()[1];
 
-        Vector3 C = M.get3DFrom2DPosition(0,0,d_depth.getValue());
-        Vector3 X = M.get3DFrom2DPosition(width,0,d_depth.getValue()) - C;
-        Vector3 Y = M.get3DFrom2DPosition(0,height,d_depth.getValue()) - C;
+//        Vector3 C = M.get3DFrom2DPosition(0,0,d_depth.getValue());
+//        Vector3 X = M.get3DFrom2DPosition(width,0,d_depth.getValue()) - C;
+//        Vector3 Y = M.get3DFrom2DPosition(0,height,d_depth.getValue()) - C;
 
-        d_corners.setValue(image::CornersData(C,X,Y));
+//        d_corners.setValue(image::CornersData(C,X,Y));
 
 
 //        Vec3d P;
