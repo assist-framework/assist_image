@@ -18,8 +18,8 @@ namespace assist::image::utils {
 class ProjectionMatrixToCorners : public core::TaskNode {
 public:
 
-	core::Params<double> d_depth;
-	core::DataLinkIn<image::ProjectionMatrixData> d_projectionMatrix;
+    core::Params<double> d_depth;
+    core::DataLinkIn<image::ProjectionMatrixData> d_projectionMatrix;
     core::DataLinkIn<Vec2u> d_resolution;
     core::DataOut<image::CornersData> d_corners;
     core::Params<bool> d_drawCamera;
@@ -31,41 +31,42 @@ public:
     , d_resolution(initLink(&d_resolution,"resolution","Resolution of the image"))
     , d_corners(initDataOut(&d_corners,"corners", "Image position corners"))
     , d_drawCamera(initParams(&d_drawCamera,false, "drawCamera", "Draw camera"))
-	{
+    {
         installTask("execute", std::bind(&ProjectionMatrixToCorners::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix,&d_resolution}))
         .addInputs(core::TaskInput_OnModification::create({&d_projectionMatrix,&d_resolution}))
         .addInputs(core::TaskInput_OnTaskValidation::create())
+        .addInputs(core::TaskInput_OnParamModification::create({&d_depth}))
         ;
 
-        d_depth.addCallback(this,[this]() { execute(NULL); });
+        // d_depth.addCallback(this,[this]() { execute(NULL); });
     }
 
     void execute(core::TaskEvent *)
-	{
-          //To Fix:
-//        const image::ProjectionMatrixData & M = d_projectionMatrix.getValue();
+    {
+        //To Fix:
+       const image::ProjectionMatrixData & M = d_projectionMatrix.getValue();
 
-//        unsigned width = d_resolution.getValue()[0];
-//        unsigned height = d_resolution.getValue()[1];
+       unsigned width = d_resolution.getValue()[0];
+       unsigned height = d_resolution.getValue()[1];
 
-//        Vector3 C = M.get3DFrom2DPosition(0,0,d_depth.getValue());
-//        Vector3 X = M.get3DFrom2DPosition(width,0,d_depth.getValue()) - C;
-//        Vector3 Y = M.get3DFrom2DPosition(0,height,d_depth.getValue()) - C;
+       Vector3 C = M.get3DFrom2DPosition(0,0,d_depth.getValue());
+       Vector3 X = M.get3DFrom2DPosition(width,0,d_depth.getValue()) - C;
+       Vector3 Y = M.get3DFrom2DPosition(0,height,d_depth.getValue()) - C;
 
-//        d_corners.setValue(image::CornersData(C,X,Y));
+       d_corners.setValue(image::CornersData(C,X,Y));
 
 
-//        Vec3d P;
-//        Matrix3 Q;
-//        Matrix3 K;
-//        M.decompose(P,Q,K);
+       // Vec3d P;
+       // Matrix3 Q;
+       // Matrix3 K;
+       // M.decompose(P,Q,K);
 
-//        Quat q;
-//        q.fromMatrix(Q);
-//        std::cout << "P = " << P << std::endl;
-//        std::cout << "q = " << q << std::endl;
-//        std::cout << "K = " << K << std::endl;
+       // Quat q;
+       // q.fromMatrix(Q);
+       // std::cout << "P = " << P << std::endl;
+       // std::cout << "q = " << q << std::endl;
+       // std::cout << "K = " << K << std::endl;
     }
 
 
