@@ -12,7 +12,7 @@ template <class T>
 class ImageDataWidget : public visual::TBaseWidgetData<T> {
 public:
 
-    ImageDataWidget(core::Base::SPtr d)
+    ImageDataWidget(core::DeleteNotifyer * d)
     : visual::TBaseWidgetData<T>(d)
     , m_lastNumberOfModification(-1) {
 		glGenTextures(1, &m_image_texture);
@@ -66,9 +66,6 @@ public:
     }
 
     void draw(float width, float height) override {
-        auto d = this->m_data.lock();
-        if (!d) return;
-
         const T * data = this->getValue();
         if (!data) return;
 
@@ -78,11 +75,11 @@ public:
         if (height < 0.0)
             height = width / ((float) data->width()) * data->height();
 
-        if(m_lastNumberOfModification != d->getNbModification()) {
+        if(m_lastNumberOfModification != this->m_data->getNbModification()) {
             // Create a OpenGL texture identifier
             glBindTexture(GL_TEXTURE_2D, m_image_texture);
             update_texture(data);
-            m_lastNumberOfModification = d->getNbModification();
+            m_lastNumberOfModification = this->m_data->getNbModification();
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
