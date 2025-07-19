@@ -42,25 +42,36 @@ public:
 
     virtual void execute(core::TaskEvent *)
     {
-		d_id.beginEdit().setMin(1);
+        // volumeDepth = number of slices
+        unsigned volDepth = d_imageIn.getValue().volumeDepth();
 
-		d_id.beginEdit().setMax(d_imageIn.getValue().depth());
+        d_id.beginEdit().setMin(1);
+        d_id.beginEdit().setMax(volDepth);
+
         auto imageIn = d_imageIn.getValue();
-        std::vector<unsigned char > temp;
 
-        unsigned id = std::max(std::min(d_id.getValue().getValue(),(int) d_imageIn.getValue().depth()), 1);
-        if(d_imageIn.getValue().depth() == 0)
+        if (volDepth == 0)
         {
-            d_imageOut.setValue(BufferImageData(0,0,0,0,temp));
+            d_imageOut.setValue(BufferImageData(0, 0, 0, 0, 0, NULL));
             return;
-        };
+        }
 
-        unsigned nbuchar = imageIn.width()*imageIn.height()*imageIn.channels()*1;
-        temp.resize(nbuchar);
+        unsigned sliceSizeBytes = imageIn.width() * imageIn.height() * imageIn.channels() * imageIn.depth();
+        std::vector<unsigned char> temp(sliceSizeBytes);
 
-        memcpy(temp.data(),imageIn[id-1], nbuchar*sizeof(unsigned char));
-        d_imageOut.setValue(BufferImageData(imageIn.width(),imageIn.height(),imageIn.channels(),1,temp));
+        // Copy the selected slice (id - 1 because id starts at 1)
+        unsigned id = std::max(std::min(d_id.getValue().getValue(), (int)volDepth), 1);
 
+        memcpy(temp.data(), imageIn[id - 1], sliceSizeBytes);
+
+        // Construct a 2D image with depth = imageIn.depth() (bytes per channel), volumeDepth = 1
+        d_imageOut.setValue(BufferImageData(
+            imageIn.width(),
+            imageIn.height(),
+            imageIn.channels(),
+            imageIn.depth(),
+            1,
+            temp.data()));
     }
 
 };
