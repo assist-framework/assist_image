@@ -37,8 +37,8 @@ public:
             this->updateOpenGLMatrices(NULL);
         };
 
-        d_zNear.addCallback(this,update);
-        d_zFar.addCallback(this,update);
+        d_zNear.addCallback(update);
+        d_zFar.addCallback(update);
     }
 
     std::string getClassName() const override { return "ProjectionCamera"; }
