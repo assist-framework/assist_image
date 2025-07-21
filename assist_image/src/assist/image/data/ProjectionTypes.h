@@ -121,28 +121,41 @@ class CornersData
 public:
     CornersData() {}
 
-    CornersData(Vector3 O, Vector3 X, Vector3 Y) : m_origin(O), m_X(X), m_Y(Y) {}
+    CornersData(const Vector3 & O,const  Vector3 & X,const Vector3 & Y)
+    : CornersData(O,O+X,O+X+Y,O+Y) {}
+
+    CornersData(const Vector3 & _p00,const Vector3 & _px0,const Vector3 & _pxy,const Vector3 & _p0y)
+    : p00(_p00)
+    , px0(_px0)
+    , pxy(_pxy)
+    , p0y(_p0y) {}
 
     friend std::istream &operator>>(std::istream &in, CornersData &d)
     {
-        in >> d.m_origin >> d.m_X >> d.m_Y;
+        in >> d.p00 >> d.px0 >> d.pxy >> d.p0y;
         return in;
     }
 
     friend std::ostream &operator<<(std::ostream &out, const CornersData &d)
     {
-        out << d.m_origin << " " << d.m_X << " " << d.m_Y;
+        out << d.p00 << " " << d.px0 << " " << d.pxy << " " << d.p0y;
         return out;
     }
 
-    const Vector3 &getOrigin() const { return m_origin; }
+    const Vector3 &getP00() const { return p00; }
 
-    const Vector3 &getX() const { return m_X; }
+    const Vector3 &getPX0() const { return px0; }
 
-    const Vector3 &getY() const { return m_Y; }
+    const Vector3 &getPXY() const { return pxy; }
+
+    const Vector3 &getP0Y() const { return p0y; }
+
+    const Vector3 getX() const { return px0-p00; }
+
+    const Vector3 getY() const { return p0y-p00; }
 
 private:
-    Vector3 m_origin, m_X, m_Y;
+    Vector3 p00, px0, pxy, p0y;
 };
 
 

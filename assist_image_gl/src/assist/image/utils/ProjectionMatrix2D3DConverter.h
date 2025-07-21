@@ -44,7 +44,7 @@ public:
 
     void execute(core::TaskEvent *)
 	{
-		Vector3 C = d_corners.getValue().getOrigin() ;
+        Vector3 C = d_corners.getValue().getP00() ;
         Vector3 X = d_corners.getValue().getX() ;
         Vector3 Y = d_corners.getValue().getY() ;
 

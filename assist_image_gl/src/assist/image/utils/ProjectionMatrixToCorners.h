@@ -87,7 +87,7 @@ public:
     void computeBBox(assist::gl::BoundingBox & bbox) override {
         if (!d_activated.getValue()) return;
 
-        const Vector3 & C = getThis()->d_corners.getValue().getOrigin();
+        const Vector3 & C = getThis()->d_corners.getValue().getP00();
         const Vector3 & X = getThis()->d_corners.getValue().getX();
         const Vector3 & Y = getThis()->d_corners.getValue().getY();
 
@@ -114,7 +114,7 @@ public:
 //        std::cout << "PCAM = " << Pcam << " | " << M.get3DFrom2DPosition(0,0,0) << std::endl;
 
 
-        Vec3d origin = getThis()->d_corners.getValue().getOrigin();
+        Vec3d origin = getThis()->d_corners.getValue().getP00();
         const Vector3 X = getThis()->d_corners.getValue().getX();
         const Vector3 Y = getThis()->d_corners.getValue().getY();
 

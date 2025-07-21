@@ -57,7 +57,7 @@ public:
         if (!d_activated.getValue()) return;
         if (!getThis()->d_corners.isConnected()) return;
 
-        const Vector3 & C = getThis()->d_corners.getValue().getOrigin();
+        const Vector3 & C = getThis()->d_corners.getValue().getP00();
         const Vector3 & X = getThis()->d_corners.getValue().getX();
         const Vector3 & Y = getThis()->d_corners.getValue().getY();
 
@@ -81,28 +81,10 @@ public:
         if (!getThis()->d_inputImage.isConnected()) return;
         if (!getThis()->d_corners.isConnected()) return;
 
-        const Vector3 & C = getThis()->d_corners.getValue().getOrigin();
-        const Vector3 & X = getThis()->d_corners.getValue().getX();
-        const Vector3 & Y = getThis()->d_corners.getValue().getY();
-
-        Vector3 p1;
-        Vector3 p2;
-        Vector3 p3;
-        Vector3 p4;
-        if(getThis()->d_flipImage.getValue())
-        {
-            p1 = C + Y;
-            p2 = C;
-            p3 = C + X;
-            p4 = C + Y + X;
-        }
-        else
-        {
-            p1 = C;
-            p2 = C + Y;
-            p3 = C + X + Y;
-            p4 = C + X;
-        }
+        const Vector3 & p1 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getP0Y() : getThis()->d_corners.getValue().getP00();
+        const Vector3 & p2 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getP00() : getThis()->d_corners.getValue().getP0Y();
+        const Vector3 & p3 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getPX0() : getThis()->d_corners.getValue().getPXY();
+        const Vector3 & p4 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getPXY() : getThis()->d_corners.getValue().getPX0();
 
         glDisable(GL_LIGHTING);
 
