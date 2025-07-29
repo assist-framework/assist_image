@@ -22,11 +22,11 @@ public:
     DataLinkIn<Vec2u> d_resolution;
 
     ProjectionMatrixCamera()
-    : d_zNear(TaskNode::initParams(&d_zNear,1.00, "drawzNear", "zNear in opengl rendering"))
-    , d_zFar(TaskNode::initParams(&d_zFar,1000.00, "drawzFar", "zFar in opengl rendering"))
-    , d_keepRatio(TaskNode::initParams(&d_keepRatio,true,"keepRatio", "Resolution of the image"))
-    , d_projection(initLink(&d_projection,"projection","Link to projection matrix"))
-    , d_resolution(initLink(&d_resolution,"resolution", "Resolution of the image"))
+    : d_zNear(_init(1.00, "drawzNear", "zNear in opengl rendering"))
+    , d_zFar(_init(1000.00, "drawzFar", "zFar in opengl rendering"))
+    , d_keepRatio(_init(true,"keepRatio", "Resolution of the image"))
+    , d_projection(_init("projection","Link to projection matrix"))
+    , d_resolution(_init("resolution", "Resolution of the image"))
     {
         installTask("updateOpenGLMatrices", std::bind(&ProjectionMatrixCamera::updateOpenGLMatrices,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_resolution,&d_projection}))
