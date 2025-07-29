@@ -39,7 +39,7 @@ public:
         .addInputs(core::TaskInput_OnParamModification::create({&d_depth}))
         ;
 
-        // d_depth.addCallback([this]() { execute(NULL); });
+        // d_depth.signal_modification.add_callback([this]() { execute(NULL); });
     }
 
     void execute(core::TaskEvent *)

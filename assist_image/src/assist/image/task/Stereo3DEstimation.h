@@ -35,7 +35,7 @@ public:
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
 
-        p_iterations.addCallback([this](){ doDetection(NULL); });
+        p_iterations.signal_modification.add_callback([this](core::TaskEvent_Modification*){ doDetection(NULL); });
 	}
 
 

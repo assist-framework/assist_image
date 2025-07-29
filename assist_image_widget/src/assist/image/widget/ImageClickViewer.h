@@ -27,7 +27,7 @@ public:
         : d_taskName(initParams(&d_taskName,"taskName","task name"))
         , m_task(std::weak_ptr<ImageClickViewer>())
         {
-            d_taskName.addCallback([this](){findTask();});
+            d_taskName.signal_modification.add_callback([this](core::TaskEvent_Modification*){findTask();});
         }
 
 		~ImageClickViewerWidget() = default;
