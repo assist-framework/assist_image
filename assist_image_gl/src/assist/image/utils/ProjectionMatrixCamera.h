@@ -33,12 +33,12 @@ public:
         .addInputs(core::TaskInput_OnModification::create({&d_resolution,&d_projection}))
         .addInputs(core::TaskInput_OnTaskValidation::create());
 
-        auto update = [=](core::TaskEvent_Modification*) {
+        auto update = [=]() {
             this->updateOpenGLMatrices(NULL);
         };
 
-        d_zNear.signal_modification.add_callback(update);
-        d_zFar.signal_modification.add_callback(update);
+        d_zNear.add_callback(update);
+        d_zFar.add_callback(update);
     }
 
     std::string getClassName() const override { return "ProjectionCamera"; }

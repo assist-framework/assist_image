@@ -28,7 +28,7 @@ public:
         .addInputs(core::TaskInput_OnTaskValidation::create())
         ;
 
-        d_type.signal_modification.add_callback([this](core::TaskEvent_Modification *){
+        d_type.add_callback([this](){
             m_toImageT = NULL;//first we delete
             m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(),this);
         });
