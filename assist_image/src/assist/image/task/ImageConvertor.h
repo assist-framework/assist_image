@@ -21,7 +21,7 @@ public:
     , m_toImageT(NULL)
     {
 
-        installTask("execute", std::bind(&ImageConvertor::execute,this,std::placeholders::_1))
+        m_task = installTask("execute", std::bind(&ImageConvertor::execute,this,std::placeholders::_1))
         .addRequirements(core::TaskRequirement_Connected::create({&d_input}))
         .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
         .addInputs(core::TaskInput_OnModification::create({&d_input}))
@@ -45,7 +45,7 @@ public:
 
 private:
     DataImage::SPtr m_toImageT;
-    core::LocalTask::SPtr m_task;
+    core::LocalTask * m_task;
 
 };
 
