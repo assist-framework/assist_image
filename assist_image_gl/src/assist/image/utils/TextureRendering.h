@@ -88,7 +88,7 @@ public:
 
         glDisable(GL_LIGHTING);
 
-//        glColor4f(1, 1, 1, 1);
+        // glColor4f(1, 1, 1, 1);
 
         if (isDirty()) updateTexture();
 
@@ -114,10 +114,9 @@ public:
         glVertex3dv(p4.data());
         glEnd();
 
-//        glDisable(GL_TEXTURE_2D);
-        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
-
         glBindTexture(GL_TEXTURE_2D, 0);
+        glDisable(GL_TEXTURE_2D);
+        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
     }
 
 
