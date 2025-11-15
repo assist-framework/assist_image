@@ -3,7 +3,12 @@
 
 namespace assist::image::streamer {
 
-int OpenGlStreamerClass = core::RegisterObject("OpenCVImageStreamer")
-.add_task<OpenGlStreamer>();
+int OpenGlStreamerClass = core::RegisterObject()
+.add_task<OpenGlStreamer>(R"(* The `OpenGlStreamer` component renders an OpenGL scene to an offscreen framebuffer
+     * and outputs the resulting image as a `BufferImageData`. It allows configuring
+     * the camera, resolution, and near/far planes. Optionally, the image can be vertically
+     * flipped. The task is triggered by a scheduler signal and handles the full
+     * OpenGL context initialization, rendering, and image readback.)"
+);
 
 }

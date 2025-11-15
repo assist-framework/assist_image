@@ -1,52 +1,52 @@
 #pragma once
 
-#include <assist/core/model/nodes/TaskNode.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/components/RTScheduler.h>
 #include <assist/image/data/ImageFactory.h>
 #include <assist/core/type/DataListOption.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::image {
 
-class ImageConvertor : public core::TaskNode {
+class ImageConvertor
+    : public core::SimpleTaskNode
+    , public core::TaskRequirement<core::TaskRequirement_Connected,core::TaskRequirement_DataValid>
+    , public core::TaskInput<core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
+{
 public:
 
-    core::Params<core::ListOption<std::string> > d_type;
+    core::Params<core::ListOption<std::string>> d_type;
     core::DataLinkIn<BufferImageData> d_input;
-//    core::DataLinkOut<BaseImageData > d_output;
 
-	ImageConvertor()
-    : d_type(initParams(&d_type,core::ListOption<std::string>(&FactoryImage::getRegisteredKeys()),"type","Type of the output image"))
-    , d_input(initLink(&d_input,"input","Input image data"))
-    , m_toImageT(NULL)
+    ImageConvertor()
+        : d_type(_init(core::ListOption<std::string>(&FactoryImage::getRegisteredKeys()),"type","Select the output image type"))
+        , d_input(_init("input", "Input image data to convert"))
+        , m_toImageT(nullptr)
     {
+        addRequirementsConnected({&d_input});
+        addRequirementsDataValid({&d_input});
+        addInputModification({&d_input});
 
-        m_task = installTask("execute", std::bind(&ImageConvertor::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_input}))
-        .addRequirements(core::TaskRequirement_DataValid::create({&d_input}))
-        .addInputs(core::TaskInput_OnModification::create({&d_input}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        ;
-
-        d_type.add_callback([this](){
-            m_toImageT = NULL;//first we delete
-            m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(),this);
+        d_type.add_callback([this]() {
+            m_toImageT = nullptr;
+            m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(), this);
         });
     }
 
+protected:
 
-    virtual void execute(core::TaskEvent*)
-    {
-
-		if(m_toImageT)
-			m_toImageT->update(&(d_input.getValue()));
+    void on_modification(core::TaskEvent_Modification*) override {
+        if (m_toImageT)
+            m_toImageT->update(&(d_input.getValue()));
     }
 
+    void on_validation(core::TaskEvent_TaskValidation*) override {
+        if (m_toImageT)
+            m_toImageT->update(&(d_input.getValue()));
+    }
 
 private:
     DataImage::SPtr m_toImageT;
-    core::LocalTask * m_task;
-
 };
 
 }

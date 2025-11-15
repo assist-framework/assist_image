@@ -4,36 +4,39 @@
 #include <assist/image/data/ImageData.h>
 #include <assist/core/type/RangeData.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::image::utils {
 
-class ProjectionMatrixComposite : public core::TaskNode {
+class ProjectionMatrixComposite
+    : public core::SimpleTaskNode
+    , public core::TaskRequirement<core::TaskRequirement_Connected>
+    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+{
 public:
-
-	core::DataLinkIn <image::IntrinsicMatrixData>   d_intrinsicMatrix;
-	core::DataLinkIn <image::ExtrinsicMatrixData>   d_extrinsicMatrix;
-	core::DataLinkOut <image::ProjectionMatrixData> d_projectionMatrix;
+    core::DataLinkIn<image::IntrinsicMatrixData> d_intrinsicMatrix;
+    core::DataLinkIn<image::ExtrinsicMatrixData> d_extrinsicMatrix;
+    core::DataLinkOut<image::ProjectionMatrixData> d_projectionMatrix;
 
     ProjectionMatrixComposite()
-    : d_intrinsicMatrix(initLink(&d_intrinsicMatrix,"intrinsicMatrix", "Position of the camera"))
-    , d_extrinsicMatrix(initLink(&d_extrinsicMatrix,"extrinsicMatrix", "Projection matrix"))
-    , d_projectionMatrix(initLink(&d_projectionMatrix,"projectionMatrix", "Model view matrix (2D/3D projection)"))
+        : d_intrinsicMatrix(_init("intrinsicMatrix", "Intrinsic matrix of the camera"))
+        , d_extrinsicMatrix(_init("extrinsicMatrix", "Extrinsic matrix of the camera"))
+        , d_projectionMatrix(_init("projectionMatrix", "Computed projection matrix (ModelView)"))
     {
-
-        installTask("execute", std::bind(&ProjectionMatrixComposite::execute,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_projectionMatrix,&d_intrinsicMatrix,&d_extrinsicMatrix}))
-        .addInputs(core::TaskInput_OnModification::create({&d_intrinsicMatrix,&d_extrinsicMatrix}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        ;
+        addRequirementsConnected({&d_projectionMatrix, &d_intrinsicMatrix, &d_extrinsicMatrix});
+        addInputModification({&d_intrinsicMatrix, &d_extrinsicMatrix});
     }
 
-    void execute(core::TaskEvent *) {
-		image::ProjectionMatrixData P(d_intrinsicMatrix.getValue(), d_extrinsicMatrix.getValue());
+protected:
+    void on_modification(core::TaskEvent_Modification *) override { execute(); }
+    void on_validation(core::TaskEvent_TaskValidation *) override { execute(); }
+
+private:
+    void execute() {
+        image::ProjectionMatrixData P(d_intrinsicMatrix.getValue(), d_extrinsicMatrix.getValue());
         d_projectionMatrix.setValue(P);
     }
-
 };
 
-}
+} // namespace assist::image::utils

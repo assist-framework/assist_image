@@ -3,7 +3,10 @@
 
 namespace assist::image::utils {
 
-int ProjectionMatrixCompositeClass = core::RegisterObject("ProjectionMatrixComposite")
-.add_task<ProjectionMatrixComposite>();
+int ProjectionMatrixCompositeClass = core::RegisterObject()
+.add_task<ProjectionMatrixComposite>(R"(* The `ProjectionMatrixComposite` component combines intrinsic and extrinsic camera matrices
+     * to compute the full projection matrix used for 2D-to-3D and 3D-to-2D transformations.
+     * This node outputs a `ProjectionMatrixData` object representing the camera's ModelView transformation.)"
+);
 
 }

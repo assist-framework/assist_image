@@ -1,90 +1,61 @@
+#pragma once
+
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
-
 #include <assist/core/type/Mat.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/core/model/nodes/TaskNode.h>
-#include <assist/core/model/TaskPolicy.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 
-namespace assist::image::utils
-{
+namespace assist::image::utils {
 
 /*!
  * \class OpenCV3D2DConverter
- * \brief Tracker to convert 2D positions to 3D
+ * \brief Converts 3D positions to 2D pixel coordinates using a projection matrix
  */
-	class OpenCV3D2DConverter : public core::TaskNode {
-	public:
+class OpenCV3D2DConverter
+    : public core::SimpleTaskNode
+    , public core::TaskRequirement<core::TaskRequirement_Connected>
+    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+{
+public:
+    typedef Mat3x3d ImagePosition;
 
-		typedef Mat3x3d ImagePosition;
+    core::DataLinkIn<std::vector<Vector3>> d_input;
+    core::DataLinkOut<std::vector<Vec2i>> d_output;
+    core::DataLinkIn<image::ProjectionMatrixData> d_projectionMatrix;
 
-		core::DataLinkIn<std::vector<Vector3> > d_input;
-        core::DataLinkOut<std::vector<Vec2i> > d_output;
-		core::DataLinkIn<image::ProjectionMatrixData> d_projectionMatrix;
+    OpenCV3D2DConverter()
+        : d_input(_init("input", "Input 3D positions"))
+        , d_output(_init("output", "Output 2D pixel positions"))
+        , d_projectionMatrix(_init("projectionMatrix", "Projection matrix for 3D->2D conversion"))
+    {
+        addRequirementsConnected({&d_input, &d_output, &d_projectionMatrix});
+        addInputModification({&d_input, &d_projectionMatrix});
+    }
 
+protected:
+    void on_modification(core::TaskEvent_Modification *) override {
+        execute();
+    }
 
-		/*!
-		 * \fn OpenCV3D2DConverter()
-		 * \brief component constructor
-		 */
-		OpenCV3D2DConverter()
-		: d_input(initLink(&d_input, "input", "input 2D position"))
-		, d_output(initLink(&d_output, "output", "output 3D position"))
-		, d_projectionMatrix(initLink(&d_projectionMatrix,"projectionMatrix","projection Matrix"))
-		{
+    void on_validation(core::TaskEvent_TaskValidation *) override {
+        execute();
+    }
 
-            installTask("execute", std::bind(&OpenCV3D2DConverter::execute,this,std::placeholders::_1))
-            .addRequirements(core::TaskRequirement_Connected::create({&d_output,&d_input,&d_projectionMatrix}))
-            .addInputs(core::TaskInput_OnModification::create({&d_input,&d_projectionMatrix}))
-            .addInputs(core::TaskInput_OnTaskValidation::create())
-            ;
+private:
+    void execute() {
+        const auto& in = d_input.getValue();
+        auto& out = d_output.beginEdit();
+        const auto& P = d_projectionMatrix.getValue();
 
-		}
+        out.clear();
+        for (const auto& pos : in) {
+            out.push_back(P.get2DFrom3DPosition(pos));
+        }
 
-        virtual void execute(core::TaskEvent *)
-		{
-            const std::vector<Vector3> & in = d_input.getValue();
-            std::vector<Vec2i> & out = d_output.beginEdit();
-            const image::ProjectionMatrixData & P = d_projectionMatrix.getValue();
+        d_output.endEdit();
+    }
+};
 
-
-
-
-			out.clear();
-			for (unsigned i=0;i<in.size();i++) {
-				out.push_back(P.get2DFrom3DPosition(in[i]));
-			}
-            d_output.endEdit();
-		}
-
-	};
-
-//class OpenCV3Dto2DTracker : public OpenCVTracker<Vector3,Vector2> {
-//public:
-
-//    Data<Mat3x4> d_projectionMatrix;
-
-//    OpenCV3Dto2DTracker()
-//    : d_projectionMatrix( "projectionMatrix", Mat3x4(Vector4(1.0,0.0,0.0,0.0),
-//                                                     Vector4(0.0,1.0,0.0,0.0),
-//                                                     Vector4(0.0,0.0,1.0,0.0)), this)
-//    {}
-
-//    Vector2 get2DFrom3DPosition(const Vector3 & p) {
-//        const Mat3x4 & P = d_projectionMatrix.getValue();
-
-//        double rx = P[0][0] * p[0] + P[0][1] * p[1] + P[0][2] * p[2] + P[0][3];
-//        double ry = P[1][0] * p[0] + P[1][1] * p[1] + P[1][2] * p[2] + P[1][3];
-//        double rz = P[2][0] * p[0] + P[2][1] * p[1] + P[2][2] * p[2] + P[2][3];
-
-//        return Vector2(rx,ry) * 1.0/rz;
-//    }
-
-//    void track(unsigned /*id*/,const cv::Mat & /*image*/,const std::vector<IN> & in,std::vector<OUT> & out) {
-//        for (unsigned i=0;i<in.size();i++) {
-//            out.push_back(get2DFrom3DPosition(in[i]));
-//        }
-//    }
-//};
-
-}
+} // namespace assist::image::utils

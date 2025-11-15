@@ -1,10 +1,10 @@
 #pragma once
 
+#include <assist/core/model/Base.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
-
-#include <assist/core/model/TaskPolicy.h>
-#include <assist/core/model/nodes/TaskNode.h>
 #include <assist/gl/visual/VisualModel.h>
 #include <GL/glew.h>
 #include <GL/gl.h>
@@ -13,22 +13,21 @@
 
 namespace assist::image::utils {
 
-class TextureRendering : public core::TaskNode {
+class TextureRendering : public core::AssistNode
+{
 public:
-
     core::DataLinkIn<BaseImageData> d_inputImage;
     core::DataLinkIn<image::CornersData> d_corners;
-    Params<bool> d_bgr;
+    core::Params<bool> d_bgr;
     core::Params<bool> d_flipImage;
 
     TextureRendering()
-    : d_inputImage(initLink(&d_inputImage, "inputImage", "inputImage"))
-    , d_corners(initLink(&d_corners,"corners", "Image position corners"))
-    , d_bgr(initParams(&d_bgr, false, "bgr", "Use bgr for channel 3 and 4"))
-    , d_flipImage(initParams(&d_flipImage,false, "flipImage", "Flip image"))
+        : d_inputImage(_init("inputImage", "Input image to render"))
+        , d_corners(_init("corners", "Corners defining the image position"))
+        , d_bgr(_init(false, "bgr", "Use BGR channel order for channels 3 and 4"))
+        , d_flipImage(_init(false, "flipImage", "Flip the image vertically"))
     {}
 };
-
 
 
 class TextureRenderingGL : public assist::gl::VisualModel<TextureRendering> {

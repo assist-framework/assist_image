@@ -1,104 +1,80 @@
 #pragma once
+
 #include <assist/core/model/Base.h>
-#include <assist/core/model/nodes/TaskNode.h>
+#include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/type/RangeData.h>
-#include <assist/core/model/TaskPolicy.h>
 #include <assist/image/data/ProjectionTypes.h>
+#include <assist/core/model/tasks/TaskRequirements.h>
 
-namespace assist::image
-{
+namespace assist::image {
 
-class Stereo3DEstimation : public core::TaskNode
+class Stereo3DEstimation
+    : public core::SimpleTaskNode
+    , public core::TaskRequirement<core::TaskRequirement_Connected, core::TaskRequirement_DataValid>
+    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
-	DataLinkIn<std::vector<Vec2i>> d_pointsA;
-	DataLinkIn<std::vector<Vec2i>> d_pointsB;
-	DataLinkIn<ProjectionMatrixData> d_cameraAProjection;
-	DataLinkIn<ProjectionMatrixData> d_cameraBProjection;
 
-	DataLinkOut<std::vector<Vec3d>> d_3Dpoints;
+    core::DataLinkIn<std::vector<Vec2i>> d_pointsA;
+    core::DataLinkIn<std::vector<Vec2i>> d_pointsB;
+    core::DataLinkIn<ProjectionMatrixData> d_cameraAProjection;
+    core::DataLinkIn<ProjectionMatrixData> d_cameraBProjection;
+    core::DataLinkOut<std::vector<Vec3d>> d_3Dpoints;
 
-	Params<unsigned> p_iterations;
+    core::Params<unsigned> p_iterations;
 
-	Stereo3DEstimation()
-	: d_pointsA(initLink(&d_pointsA,"pointsA","pointsA"))
-	, d_pointsB(initLink(&d_pointsB,"pointsB","pointsB"))
-	, d_cameraAProjection(initLink(&d_cameraAProjection,"cameraAProjection","cameraAProjection"))
-	, d_cameraBProjection(initLink(&d_cameraBProjection,"cameraBProjection","cameraBProjection"))
-	, d_3Dpoints(initLink(&d_3Dpoints,"3Dpoints","3Dpoints"))
-	, p_iterations(initParams(&p_iterations,(unsigned) 1 ,"iterations","iterations"))
-	{
-        installTask("execute",std::bind(&Stereo3DEstimation::doDetection,this,std::placeholders::_1))
-        .addRequirements(core::TaskRequirement_DataValid::create({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection}))
-        .addRequirements(core::TaskRequirement_Connected::create({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection,&d_3Dpoints}))
-        .addInputs(core::TaskInput_OnModification::create({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection}))
-        .addInputs(core::TaskInput_OnTaskValidation::create())
-        ;
+    Stereo3DEstimation()
+        : d_pointsA(_init("pointsA","2D points from camera A"))
+        , d_pointsB(_init("pointsB","2D points from camera B"))
+        , d_cameraAProjection(_init("cameraAProjection","Projection matrix of camera A"))
+        , d_cameraBProjection(_init("cameraBProjection","Projection matrix of camera B"))
+        , d_3Dpoints(_init("3Dpoints","Computed 3D points from stereo correspondence"))
+        , p_iterations(_init((unsigned) 1,"iterations","Number of refinement iterations"))
+    {
+        addRequirementsConnected({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection,&d_3Dpoints});
+        addRequirementsDataValid({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
+        addInputModification({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
+        p_iterations.add_callback([this](){ doDetection(nullptr); });
+    }
 
-        p_iterations.add_callback([this](){ doDetection(NULL); });
-	}
+protected:
 
+    void on_modification(core::TaskEvent_Modification*) override { doDetection(nullptr); }
+    void on_validation(core::TaskEvent_TaskValidation*) override { doDetection(nullptr); }
 
-    void doDetection(core::TaskEvent*)
-	{
+private:
 
-		if(d_pointsA.getValue().size() != d_pointsB.getValue().size())
-		{
-			serr << "Input points are not of the same size" << sendl;
-			return;
-		}
+    void doDetection(core::TaskEvent*) {
+        if (d_pointsA.getValue().size() != d_pointsB.getValue().size()) { serr << "Input points are not of the same size" << sendl; return; }
 
-		auto & output = d_3Dpoints.beginEdit();
+        auto & output = d_3Dpoints.beginEdit();
+        output.clear();
 
-		auto & projectionA = d_cameraAProjection.getValue();
-		auto & projectionB = d_cameraBProjection.getValue();
+        auto & projectionA = d_cameraAProjection.getValue();
+        auto & projectionB = d_cameraBProjection.getValue();
+        auto & pointsA = d_pointsA.getValue();
+        auto & pointsB = d_pointsB.getValue();
 
-		auto & pointsA = d_pointsA.getValue();
-		auto & pointsB = d_pointsB.getValue();
+        Vec3d camFrom, camDest;
+        Matrix3 Rfrom, Kfrom; projectionA.decompose(camFrom,Rfrom,Kfrom);
+        Matrix3 Rdest, Kdest; projectionB.decompose(camDest,Rdest,Kdest);
 
-		output.clear();
+        for (unsigned i = 0; i < pointsA.size(); i++) {
+            Vec3d optCenterProjectFrom = projectionA.get3DFrom2DPosition(pointsA[i][0],pointsA[i][1],1);
+            Vec3d optCenterProjectDest = projectionB.get3DFrom2DPosition(pointsB[i][0],pointsB[i][1],1);
 
-		Vec3d camFrom;
-		Vec3d camDest;
+            Vec3d vFrom = optCenterProjectFrom - camFrom; vFrom /= vFrom.norm();
+            Vec3d vDest = optCenterProjectDest - camDest; vDest /= vDest.norm();
 
-		Matrix3 Rfrom, Kfrom ;
-		projectionA.decompose(camFrom,Rfrom,Kfrom) ;
-
-		Matrix3 Rdest, Kdest ;
-		projectionB.decompose(camDest,Rdest,Kdest) ;
-
-
-		for(unsigned i=0; i<pointsA.size();i++)
-		{
-
-			auto optCenterProjectFrom = projectionA.get3DFrom2DPosition(pointsA[i][0],pointsA[i][1],1);
-			auto optCenterProjectDest = projectionB.get3DFrom2DPosition(pointsB[i][0],pointsB[i][1],1);
-
-			//Compute the first projection vector
-			Vec3d vFrom=optCenterProjectFrom - camFrom;
-			vFrom/=vFrom.norm();
-
-			//Compute the second projection vector
-			Vec3d vDest=optCenterProjectDest - camDest;
-			vDest/=vDest.norm();
-
-			//Initiate the points
-			Vec3d pointFrom=optCenterProjectFrom;
-			Vec3d projFrom = pointFrom;
-			for(unsigned j=0; j<p_iterations.getValue(); j++)
-			{
-				//Project first point on second projective line
-				projFrom  = dot(pointFrom - camDest,vDest)*vDest + camDest;
-
-				//Reproject the projection on the first projection line
-				pointFrom = dot(projFrom  - camFrom,vFrom)*vFrom + camFrom;
-			}
-			output.push_back((pointFrom+projFrom)/2);
-		}
-
-
-
-	}
+            Vec3d pointFrom = optCenterProjectFrom;
+            Vec3d projFrom = pointFrom;
+            for (unsigned j = 0; j < p_iterations.getValue(); j++) {
+                projFrom = dot(pointFrom - camDest,vDest)*vDest + camDest;
+                pointFrom = dot(projFrom - camFrom,vFrom)*vFrom + camFrom;
+            }
+            output.push_back((pointFrom + projFrom) / 2);
+        }
+    }
 };
 
 }
