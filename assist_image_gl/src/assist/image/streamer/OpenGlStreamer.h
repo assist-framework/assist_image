@@ -32,7 +32,8 @@ public:
     Params<bool> d_flip;
 
     OpenGlStreamer()
-        : d_resolution(_init(Vec2u(800,600), "resolution", "Resolution of the output image"))
+        : core::TaskInput_OnSignal<TaskEvent_Any>("signal")
+        , d_resolution(_init(Vec2u(800,600), "resolution", "Resolution of the output image"))
         , d_cameraId(_init((unsigned)0, "cameraId", "Index of the camera to render"))
         , d_zNear(_init(1.0, "zNear", "Near plane distance for OpenGL rendering"))
         , d_zFar(_init(1000.0, "zFar", "Far plane distance for OpenGL rendering"))

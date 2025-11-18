@@ -24,7 +24,8 @@ public:
     core::Params<std::string> p_pth;
 
     ImageExport()
-        : d_in_image(_init("image","Input image to export"))
+        : core::TaskInput_OnSignal<core::RTEvent>("signal")
+        , d_in_image(_init("image","Input image to export"))
         , p_pth(_init("path","Output image path (PGM/PPM or directory)"))
     {
         addRequirementsConnected({&d_in_image});

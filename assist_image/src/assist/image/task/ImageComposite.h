@@ -22,7 +22,8 @@ public:
     core::DataLinkOut<assist::image::BufferImageData> d_image_output;
 
     ImageComposite()
-        : d_list_image(_init("image","List of input images to assemble"))
+        : core::TaskInput_OnSignal<core::RTEvent>("signal")
+        , d_list_image(_init("image","List of input images to assemble"))
         , d_number_image_line(_init(1,"number_image_line","Number of images per row in the mosaic"))
         , d_image_output(_init("channels","Output composite mosaic image"))
     {

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "assist/core/model/tasks/TaskInputs.h"
 #include <assist/core/model/Base.h>
 #include <assist/core/type/Vec.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
@@ -22,7 +23,8 @@ public:
     core::DataOut<assist::image::BufferImageData> d_output;
 
     ImageFlip()
-        : d_in_image(_init("image","Input image to flip vertically"))
+        : core::TaskInput_OnAnySignal("signal")
+        , d_in_image(_init("image","Input image to flip vertically"))
         , d_output(_init("out","Vertically flipped output image"))
     {
         addRequirementsConnected({&d_in_image});
