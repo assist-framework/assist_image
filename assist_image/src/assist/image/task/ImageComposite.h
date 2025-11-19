@@ -6,14 +6,12 @@
 #include <assist/image/data/ImageData.h>
 #include <assist/core/type/DataListOption.h>
 #include <assist/core/components/RTScheduler.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::image {
 
 class ImageComposite
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected>
-    , public core::TaskInput<core::TaskInput_OnSignal<core::RTEvent>>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnSignal<core::RTEvent>>
 {
 public:
 
@@ -22,13 +20,12 @@ public:
     core::DataLinkOut<assist::image::BufferImageData> d_image_output;
 
     ImageComposite()
-        : core::TaskInput_OnSignal<core::RTEvent>("signal")
+        : core::TaskInput_OnSignal<core::RTEvent>("scheduler")
         , d_list_image(_init("image","List of input images to assemble"))
         , d_number_image_line(_init(1,"number_image_line","Number of images per row in the mosaic"))
         , d_image_output(_init("channels","Output composite mosaic image"))
     {
         addRequirementsConnected({&d_image_output});
-        core::TaskInput_OnSignal<core::RTEvent>::setSignalName("scheduler");
     }
 
 protected:

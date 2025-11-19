@@ -3,7 +3,6 @@
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/image/data/ImageData.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/core/type/RangeData.h>
 #include <assist/image/data/ImageData.h>
 
@@ -15,8 +14,8 @@ namespace assist::image {
 */
 class VolumicImageSelector
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected, core::TaskRequirement_DataValid>
-    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
+                              core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
 

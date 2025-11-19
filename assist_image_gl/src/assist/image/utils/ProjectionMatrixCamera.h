@@ -1,5 +1,6 @@
 #pragma once
 
+#include "assist/core/model/tasks/TaskPolicy.h"
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
@@ -12,8 +13,7 @@ namespace assist::image::utils {
 class ProjectionMatrixCamera
     : public core::SimpleTaskNode
     , public assist::gl::BaseCamera
-    , public core::TaskRequirement<core::TaskRequirement_Connected>
-    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
     core::Params<double> d_zNear, d_zFar;
@@ -33,8 +33,11 @@ public:
         addInputModification({&d_resolution, &d_projection, &d_zNear, &d_zFar});
 
         auto update = [=]() { this->updateOpenGLMatrices(nullptr); };
+
+        #ifdef NOINPUT
         d_zNear.add_callback(update);
         d_zFar.add_callback(update);
+        #endif
     }
 
     std::string getClassName() const override { return "ProjectionCamera"; }

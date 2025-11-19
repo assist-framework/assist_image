@@ -5,7 +5,6 @@
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/image/data/ImageData.h>
 #include <assist/core/components/RTScheduler.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::image {
 
@@ -15,8 +14,8 @@ namespace assist::image {
 */
 class VolumicImageStreamer
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected, core::TaskRequirement_DataValid>
-    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnSignal<TaskEvent_Any>, core::TaskInput_OnTaskValidation>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
+                              core::TaskInput_OnModification, core::TaskInput_OnSignal<TaskEvent_Any>, core::TaskInput_OnTaskValidation>
 {
 public:
 
@@ -25,7 +24,7 @@ public:
     core::Params<Vec2u> d_id;
 
     VolumicImageStreamer()
-        : core::TaskInput_OnSignal<TaskEvent_Any>("signal")
+        : core::TaskInput_OnSignal<TaskEvent_Any>("scheduler")
         , d_imageIn(_init("imageIn","Volumic image input"))
         , d_imageOut(_init("imageOut","2D image output slice"))
         , d_id(_init(Vec2u(1,1),"id","Slice id range"))
@@ -33,7 +32,6 @@ public:
     {
         addRequirementsConnected({&d_imageIn});
         addRequirementsDataValid({&d_imageIn});
-        core::TaskInput_OnSignal<TaskEvent_Any>::setSignalName("scheduler");
     }
 
 protected:

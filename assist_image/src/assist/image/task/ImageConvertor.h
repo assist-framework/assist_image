@@ -4,14 +4,13 @@
 #include <assist/core/components/RTScheduler.h>
 #include <assist/image/data/ImageFactory.h>
 #include <assist/core/type/DataListOption.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::image {
 
 class ImageConvertor
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected,core::TaskRequirement_DataValid>
-    , public core::TaskInput<core::TaskInput_OnModification,core::TaskInput_OnTaskValidation>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
+                              core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
 
@@ -27,10 +26,12 @@ public:
         addRequirementsDataValid({&d_input});
         addInputModification({&d_input});
 
+        #ifdef NOINPUT
         d_type.add_callback([this]() {
             m_toImageT = nullptr;
             m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(), this);
         });
+        #endif
     }
 
 protected:

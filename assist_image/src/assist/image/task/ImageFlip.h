@@ -1,21 +1,18 @@
 #pragma once
 
-#include "assist/core/model/tasks/TaskInputs.h"
 #include <assist/core/model/Base.h>
 #include <assist/core/type/Vec.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/image/data/ImageData.h>
 #include <assist/core/type/DataListOption.h>
 #include <assist/core/components/RTScheduler.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 #include <cstring>
 
 namespace assist::image {
 
 class ImageFlip
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected>
-    , public core::TaskInput<core::TaskInput_OnAnySignal>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnAnySignal>
 {
 public:
 
@@ -23,12 +20,11 @@ public:
     core::DataOut<assist::image::BufferImageData> d_output;
 
     ImageFlip()
-        : core::TaskInput_OnAnySignal("signal")
+        : core::TaskInput_OnAnySignal("scheduler")
         , d_in_image(_init("image","Input image to flip vertically"))
         , d_output(_init("out","Vertically flipped output image"))
     {
         addRequirementsConnected({&d_in_image});
-        core::TaskInput_OnAnySignal::setAnySignalName("scheduler");
     }
 
 protected:

@@ -6,7 +6,6 @@
 #include <assist/image/data/ImageData.h>
 #include <assist/core/type/DataListOption.h>
 #include <assist/core/components/RTScheduler.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 #include <fstream>
 #include <string>
 #include <vector>
@@ -15,8 +14,7 @@ namespace assist::image {
 
 class ImageExport
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected>
-    , public core::TaskInput<core::TaskInput_OnSignal<core::RTEvent>>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnSignal<core::RTEvent>>
 {
 public:
 
@@ -24,12 +22,11 @@ public:
     core::Params<std::string> p_pth;
 
     ImageExport()
-        : core::TaskInput_OnSignal<core::RTEvent>("signal")
+        : core::TaskInput_OnSignal<core::RTEvent>("scheduler")
         , d_in_image(_init("image","Input image to export"))
         , p_pth(_init("path","Output image path (PGM/PPM or directory)"))
     {
         addRequirementsConnected({&d_in_image});
-        core::TaskInput_OnSignal<core::RTEvent>::setSignalName("scheduler");
     }
 
 protected:

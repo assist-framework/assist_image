@@ -4,14 +4,13 @@
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/type/RangeData.h>
 #include <assist/image/data/ProjectionTypes.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 
 namespace assist::image {
 
 class Stereo3DEstimation
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected, core::TaskRequirement_DataValid>
-    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
+                              core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
 
@@ -34,7 +33,9 @@ public:
         addRequirementsConnected({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection,&d_3Dpoints});
         addRequirementsDataValid({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
         addInputModification({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
+        #ifdef NOINPUT
         p_iterations.add_callback([this](){ doDetection(nullptr); });
+        #endif
     }
 
 protected:

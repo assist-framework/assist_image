@@ -18,8 +18,7 @@ namespace assist::image {
 
 class ImageClickViewer
     : public core::SimpleTaskNode
-    , public core::TaskRequirement<core::TaskRequirement_Connected>
-    , public core::TaskInput<core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
     core::DataLinkIn<BufferImageData> d_imageIn;
@@ -35,7 +34,9 @@ public:
         : d_taskName(initParams(&d_taskName,"taskName","task name"))
         , m_task(std::weak_ptr<ImageClickViewer>())
         {
+            #ifdef NOINPUT
             d_taskName.add_callback([this](){findTask();});
+            #endif
         }
 
         ~ImageClickViewerWidget() = default;
