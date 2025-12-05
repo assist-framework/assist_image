@@ -61,9 +61,10 @@ public:
     core::Params<bool> d_activated;
     core::Params<Vector4> d_drawcolor;
 
-    ProjectionMatrixToCornersViewer()
-        : d_activated(_init(true, "activated", "Enable drawing of image corners"))
-        , d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "Color for drawing"))
+    ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r)
+    : assist::gl::VisualModel<ProjectionMatrixToCorners>(r)
+    , d_activated(_init(true, "activated", "Enable drawing of image corners"))
+    , d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "Color for drawing"))
     {}
 
     void computeBBox(assist::gl::BoundingBox & bbox) override {

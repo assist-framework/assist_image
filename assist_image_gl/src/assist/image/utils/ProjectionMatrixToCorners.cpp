@@ -11,6 +11,6 @@ int ProjectionMatrixToCornersClass = core::RegisterObject()
 );
 
 int ProjectionMatrixToCornersViewerClass = assist::gl::VisualFactory::RegisterClass()
-.add_gl<ProjectionMatrixToCorners ,ProjectionMatrixToCornersViewer >();
+.add_gl<ProjectionMatrixToCornersViewer>();
 
 }

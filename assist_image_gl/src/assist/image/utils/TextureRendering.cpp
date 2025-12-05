@@ -12,7 +12,7 @@ int TextureRenderingClass = core::RegisterObject()
 );
 
 int TextureRenderingGLClass = assist::gl::VisualFactory::RegisterClass()
-.add_gl<TextureRendering ,TextureRenderingGL >();
+.add_gl<TextureRenderingGL>();
 
 }
 

@@ -12,6 +12,6 @@ int GLProjectionMatrixClass = core::RegisterObject()
 );
 
 int GLProjectionMatrixModelClass = assist::gl::VisualFactory::RegisterClass()
-.add_gl<GLProjectionMatrix , GLProjectionMatrix::VisualModel >();
+.add_gl<GLProjectionMatrix::VisualModel>();
 
 }

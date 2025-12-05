@@ -17,6 +17,10 @@ public:
 
     class VisualModel : public assist::gl::VisualModel<GLProjectionMatrix> {
     public:
+
+        VisualModel(GLProjectionMatrix * p)
+        : assist::gl::VisualModel<GLProjectionMatrix>(p) {}
+
         void computeBBox(assist::gl::BoundingBox & /*bbox*/) override {}
 
         void draw(const gl::DisplayFlag *) override {
