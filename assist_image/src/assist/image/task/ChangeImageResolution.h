@@ -32,8 +32,10 @@ public:
 protected:
 
     unsigned char getPixelValue(const std::vector<unsigned char>& img,int width,int height,int channels,int depth,int x,int y,int channel,int byteIndex=0) {
-        if (x < 0) x = 0; if (y < 0) y = 0;
-        if (x >= width) x = width - 1; if (y >= height) y = height - 1;
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (x >= width) x = width - 1;
+        if (y >= height) y = height - 1;
         int pixelStart = ((y * width + x) * channels + channel) * depth;
         return img[pixelStart + byteIndex];
     }
