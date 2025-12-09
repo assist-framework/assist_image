@@ -33,9 +33,8 @@ public:
         addRequirementsConnected({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection,&d_3Dpoints});
         addRequirementsDataValid({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
         addInputModification({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
-        #ifdef NOINPUT
+
         p_iterations.add_callback([this](){ doDetection(nullptr); });
-        #endif
     }
 
 protected:

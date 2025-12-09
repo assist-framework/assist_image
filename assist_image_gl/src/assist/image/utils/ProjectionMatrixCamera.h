@@ -32,27 +32,26 @@ public:
         addRequirementsConnected({&d_resolution, &d_projection});
         addInputModification({&d_resolution, &d_projection, &d_zNear, &d_zFar});
 
-        auto update = [=]() { this->updateOpenGLMatrices(nullptr); };
+        auto update = [this]() { this->updateOpenGLMatrices(); };
 
-        #ifdef NOINPUT
         d_zNear.add_callback(update);
         d_zFar.add_callback(update);
-        #endif
     }
 
-    std::string getClassName() const override { return "ProjectionCamera"; }
+//    std::string getClassName() const override { return "ProjectionCamera"; }
+
     const char* getName() const override { return core::TaskNode::getName(); }
 
 protected:
     void on_modification(core::TaskEvent_Modification *) override {
-        updateOpenGLMatrices(nullptr);
+        updateOpenGLMatrices();
     }
 
     void on_validation(core::TaskEvent_TaskValidation *) override {
-        updateOpenGLMatrices(nullptr);
+        updateOpenGLMatrices();
     }
 
-    void updateOpenGLMatrices(core::TaskEvent *) {
+    void updateOpenGLMatrices() {
         decompose(d_projection.getValue());
     }
 

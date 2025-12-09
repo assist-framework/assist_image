@@ -26,12 +26,10 @@ public:
         addRequirementsDataValid({&d_input});
         addInputModification({&d_input});
 
-        #ifdef NOINPUT
         d_type.add_callback([this]() {
             m_toImageT = nullptr;
             m_toImageT = FactoryImage::createDataToT(d_type.getValue().toString(), this);
         });
-        #endif
     }
 
 protected:

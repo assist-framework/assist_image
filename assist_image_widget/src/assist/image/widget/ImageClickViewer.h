@@ -34,9 +34,7 @@ public:
         : d_taskName(initParams(&d_taskName,"taskName","task name"))
         , m_task(std::weak_ptr<ImageClickViewer>())
         {
-            #ifdef NOINPUT
             d_taskName.add_callback([this](){findTask();});
-            #endif
         }
 
         ~ImageClickViewerWidget() = default;

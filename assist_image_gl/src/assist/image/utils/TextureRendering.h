@@ -35,8 +35,8 @@ public:
     Params<bool> d_activated;
     Params<Vector4> d_drawcolor;
 
-    TextureRenderingGL(TextureRendering * r)
-    : assist::gl::VisualModel<TextureRendering>(r)
+    TextureRenderingGL(TextureRendering * r,BaseVisualModel * parent)
+    : assist::gl::VisualModel<TextureRendering>(r,parent)
     , d_activated(initParams(&d_activated, true, "activated", "If true, draw image on screen"))
     , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
 

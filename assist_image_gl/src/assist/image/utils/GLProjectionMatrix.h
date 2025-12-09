@@ -18,8 +18,8 @@ public:
     class VisualModel : public assist::gl::VisualModel<GLProjectionMatrix> {
     public:
 
-        VisualModel(GLProjectionMatrix * p)
-        : assist::gl::VisualModel<GLProjectionMatrix>(p) {}
+        VisualModel(GLProjectionMatrix * p,BaseVisualModel * parent)
+        : assist::gl::VisualModel<GLProjectionMatrix>(p,parent) {}
 
         void computeBBox(assist::gl::BoundingBox & /*bbox*/) override {}
 

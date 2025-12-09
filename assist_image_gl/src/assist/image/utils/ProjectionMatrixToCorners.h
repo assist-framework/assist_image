@@ -61,8 +61,8 @@ public:
     core::Params<bool> d_activated;
     core::Params<Vector4> d_drawcolor;
 
-    ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r)
-    : assist::gl::VisualModel<ProjectionMatrixToCorners>(r)
+    ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r,BaseVisualModel * parent)
+    : assist::gl::VisualModel<ProjectionMatrixToCorners>(r,parent)
     , d_activated(_init(true, "activated", "Enable drawing of image corners"))
     , d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "Color for drawing"))
     {}
