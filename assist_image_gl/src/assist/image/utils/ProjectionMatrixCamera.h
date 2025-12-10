@@ -11,9 +11,9 @@
 namespace assist::image::utils {
 
 class ProjectionMatrixCamera
-    : public core::SimpleTaskNode
-    , public assist::gl::BaseCamera
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
+    : public virtual core::SimpleTaskNode
+    , public virtual assist::gl::BaseCamera
+    , public virtual core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
 {
 public:
     core::Params<double> d_zNear, d_zFar;
