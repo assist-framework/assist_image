@@ -8,6 +8,7 @@
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
+#include <assist/gl/visual/VisualFactory.h>
 #include <Eigen/Eigen>
 
 namespace assist::image::utils {

@@ -6,6 +6,7 @@
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/gl/visual/VisualModel.h>
+#include <assist/gl/visual/VisualFactory.h>
 #include <GL/glew.h>
 #include <GL/gl.h>
 

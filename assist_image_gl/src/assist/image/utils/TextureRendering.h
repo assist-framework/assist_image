@@ -6,6 +6,7 @@
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/gl/visual/VisualModel.h>
+#include <assist/gl/visual/VisualFactory.h>
 #include <GL/glew.h>
 #include <GL/gl.h>
 
