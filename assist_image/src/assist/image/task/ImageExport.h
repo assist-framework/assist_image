@@ -14,7 +14,7 @@ namespace assist::image {
 
 class ImageExport
     : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnSignal<core::RTEvent>>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnAnySignal>
 {
 public:
 
@@ -22,7 +22,7 @@ public:
     core::Params<std::string> p_pth;
 
     ImageExport()
-        : core::TaskInput_OnSignal<core::RTEvent>("scheduler")
+        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
         , d_in_image(_init("image","Input image to export"))
         , p_pth(_init("path","Output image path (PGM/PPM or directory)"))
     {
@@ -31,7 +31,7 @@ public:
 
 protected:
 
-    void on_signal(core::RTEvent*) override {
+    void on_any_signal() override {
         const assist::image::BaseImageData & image = d_in_image.getValue();
         const std::string path = p_pth.getValue();
         if (image.empty() || image.width() == 0 || image.height() == 0 || image.volumeDepth() == 0) return;

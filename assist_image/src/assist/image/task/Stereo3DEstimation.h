@@ -34,17 +34,17 @@ public:
         addRequirementsDataValid({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
         addInputModification({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
 
-        p_iterations.add_callback([this](){ doDetection(nullptr); });
+        p_iterations.add_callback([this](){ doDetection(); });
     }
 
 protected:
 
-    void on_modification(core::TaskEvent_Modification*) override { doDetection(nullptr); }
-    void on_validation(core::TaskEvent_TaskValidation*) override { doDetection(nullptr); }
+    void on_modification(core::TaskEvent_Modification*) override { doDetection(); }
+    void on_validation(core::TaskEvent_TaskValidation*) override { doDetection(); }
 
 private:
 
-    void doDetection(core::TaskEvent*) {
+    void doDetection() {
         if (d_pointsA.getValue().size() != d_pointsB.getValue().size()) { serr << "Input points are not of the same size" << sendl; return; }
 
         auto & output = d_3Dpoints.beginEdit();

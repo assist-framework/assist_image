@@ -15,7 +15,7 @@ namespace assist::image {
 class VolumicImageStreamer
     : public core::SimpleTaskNode
     , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
-                              core::TaskInput_OnModification, core::TaskInput_OnSignal<TaskEvent_Any>, core::TaskInput_OnTaskValidation>
+                              core::TaskInput_OnModification, core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
 {
 public:
 
@@ -24,7 +24,7 @@ public:
     core::Params<Vec2u> d_id;
 
     VolumicImageStreamer()
-        : core::TaskInput_OnSignal<TaskEvent_Any>("scheduler")
+        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
         , d_imageIn(_init("imageIn","Volumic image input"))
         , d_imageOut(_init("imageOut","2D image output slice"))
         , d_id(_init(Vec2u(1,1),"id","Slice id range"))
@@ -37,7 +37,7 @@ public:
 protected:
 
     void on_modification(core::TaskEvent_Modification*) override { streamSlice(); }
-    void on_signal(TaskEvent_Any*) override { streamSlice(); }
+    void on_any_signal() override { streamSlice(); }
     void on_validation(core::TaskEvent_TaskValidation*) override { streamSlice(); }
 
 private:

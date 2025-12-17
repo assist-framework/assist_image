@@ -21,7 +21,7 @@ namespace assist::image::streamer {
  */
 class OpenGlStreamer
     : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskInput_OnSignal<TaskEvent_Any>>
+    , public core::TaskPolicy<core::TaskInput_OnAnySignal>
 {
 public:
     Params<Vec2u> d_resolution;
@@ -31,7 +31,7 @@ public:
     Params<bool> d_flip;
 
     OpenGlStreamer()
-        : core::TaskInput_OnSignal<TaskEvent_Any>("scheduler")
+        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
         , d_resolution(_init(Vec2u(800,600), "resolution", "Resolution of the output image"))
         , d_cameraId(_init((unsigned)0, "cameraId", "Index of the camera to render"))
         , d_zNear(_init(1.0, "zNear", "Near plane distance for OpenGL rendering"))
@@ -45,14 +45,9 @@ public:
         m_depthrenderbuffer = 0;
     }
 
-    void update() {
+    void on_any_signal() override {
         if (!m_initialized) initOpenglContext();
         draw();
-    }
-
-protected:
-    void on_signal(TaskEvent_Any *) override {
-        update();
     }
 
 private:

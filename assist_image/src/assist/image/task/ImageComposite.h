@@ -11,7 +11,7 @@ namespace assist::image {
 
 class ImageComposite
     : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnSignal<core::RTEvent>>
+    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnAnySignal>
 {
 public:
 
@@ -20,7 +20,7 @@ public:
     core::DataLinkOut<assist::image::BufferImageData> d_image_output;
 
     ImageComposite()
-        : core::TaskInput_OnSignal<core::RTEvent>("scheduler")
+        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
         , d_list_image(_init("image","List of input images to assemble"))
         , d_number_image_line(_init(1,"number_image_line","Number of images per row in the mosaic"))
         , d_image_output(_init("channels","Output composite mosaic image"))
@@ -38,7 +38,7 @@ protected:
                         smallImage.dataVector()[y * smallImage.width() * smallImage.channels() + x * smallImage.channels() + c];
     }
 
-    void on_signal(core::RTEvent*) override {
+    void on_any_signal() override {
         if (!d_list_image.getLinked().size()) return;
         if (d_number_image_line.getValue() == 0) return;
 
