@@ -80,7 +80,7 @@ public:
         bbox.include(C+Y);
     }
 
-    void draw(const gl::DisplayFlag *) override {
+    void draw(gl::VisualFlags *) override {
         if (!d_activated.getValue() || !getThis()->d_drawCamera.getValue() || !getThis()->d_projectionMatrix.isConnected())
             return;
 

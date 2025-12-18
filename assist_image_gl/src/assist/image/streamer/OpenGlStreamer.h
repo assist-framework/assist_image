@@ -141,7 +141,7 @@ private:
     GLuint m_texture = 0;
     GLuint m_depthrenderbuffer = 0;
     bool m_initialized = false;
-    gl::DisplayFlag m_display_flag;
+    gl::VisualFlags m_display_flag;
 
     Mat3x3d cvK;
     Vector3 Pcam;

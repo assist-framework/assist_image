@@ -24,7 +24,7 @@ public:
 
         void computeBBox(assist::gl::BoundingBox & /*bbox*/) override {}
 
-        void draw(const gl::DisplayFlag *) override {
+        void draw(gl::VisualFlags *) override {
             GLProjectionMatrix * obj = getThis();
             GLint viewport[4];
             glGetIntegerv(GL_VIEWPORT, viewport);
