@@ -12,10 +12,9 @@
 
 namespace assist::image {
 
-class ImageExport
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnAnySignal>
-{
+class ImageExport : public core::SimpleTaskNode
+                  , public core::TaskRequirement_Connected
+                  , public core::TaskInput_OnAnySignal {
 public:
 
     core::DataLinkIn<assist::image::BufferImageData> d_in_image;

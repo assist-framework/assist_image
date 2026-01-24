@@ -9,10 +9,10 @@
 
 namespace assist::image::utils {
 
-class ProjectionMatrixComposite
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class ProjectionMatrixComposite : public core::SimpleTaskNode
+                                , public core::TaskRequirement_Connected
+                                , public core::TaskInput_OnModification
+                                , public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkIn<image::IntrinsicMatrixData> d_intrinsicMatrix;
     core::DataLinkIn<image::ExtrinsicMatrixData> d_extrinsicMatrix;

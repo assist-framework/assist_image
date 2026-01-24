@@ -6,11 +6,11 @@
 
 namespace assist::image {
 
-class ImageInsight
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
-                              core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class ImageInsight : public core::SimpleTaskNode
+                   , public core::TaskRequirement_Connected
+                   , public core::TaskRequirement_DataValid
+                   , public core::TaskInput_OnModification
+                   , public core::TaskInput_OnTaskValidation {
 public:
 
     core::DataLinkIn<BaseImageData> d_imageIn;

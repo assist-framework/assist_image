@@ -10,10 +10,9 @@
 
 namespace assist::image {
 
-class ImageFlip
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnAnySignal>
-{
+class ImageFlip : public core::SimpleTaskNode
+                , public core::TaskRequirement_Connected
+                , public core::TaskInput_OnAnySignal {
 public:
 
     core::DataLinkIn<assist::image::BufferImageData> d_in_image;

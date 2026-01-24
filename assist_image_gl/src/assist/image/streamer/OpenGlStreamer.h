@@ -19,10 +19,8 @@ namespace assist::image::streamer {
  * \class OpenGlStreamer
  * Streams OpenGL view to cv::Mat images.
  */
-class OpenGlStreamer
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskInput_OnAnySignal>
-{
+class OpenGlStreamer : public core::SimpleTaskNode
+                     , public core::TaskInput_OnAnySignal {
 public:
     Params<Vec2u> d_resolution;
     Params<unsigned> d_cameraId;

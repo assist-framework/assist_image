@@ -9,10 +9,9 @@
 
 namespace assist::image {
 
-class ImageComposite
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnAnySignal>
-{
+class ImageComposite : public core::SimpleTaskNode
+                     , public core::TaskRequirement_Connected
+                     , public core::TaskInput_OnAnySignal {
 public:
 
     core::DataListInput<assist::image::BufferImageData> d_list_image;

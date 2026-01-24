@@ -12,11 +12,12 @@ namespace assist::image {
 * \class VolumicImageStreamer
 * \brief Streams individual slices from a volumetric image input
 */
-class VolumicImageStreamer
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
-                              core::TaskInput_OnModification, core::TaskInput_OnAnySignal, core::TaskInput_OnTaskValidation>
-{
+class VolumicImageStreamer : public core::SimpleTaskNode
+                           , public core::TaskRequirement_Connected
+                           , public core::TaskRequirement_DataValid
+                           , public core::TaskInput_OnModification
+                           , public core::TaskInput_OnAnySignal
+                           , public core::TaskInput_OnTaskValidation {
 public:
 
     core::DataLinkIn<BufferImageData> d_imageIn;

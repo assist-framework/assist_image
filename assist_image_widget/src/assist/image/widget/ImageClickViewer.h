@@ -16,10 +16,10 @@
 
 namespace assist::image {
 
-class ImageClickViewer
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class ImageClickViewer : public core::SimpleTaskNode
+                       , public core::TaskRequirement_Connected
+                       , public core::TaskInput_OnModification
+                       , public core::TaskInput_OnTaskValidation {
 public:
     core::DataLinkIn<BufferImageData> d_imageIn;
     core::DataLinkOut<std::vector<Vec2i>> d_clickedPoints;

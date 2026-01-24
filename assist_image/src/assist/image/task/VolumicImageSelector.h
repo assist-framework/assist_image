@@ -12,11 +12,11 @@ namespace assist::image {
 * \class VolumicImageSelector
 * \brief Selects a 2D slice from a volumetric image based on a parametric ID
 */
-class VolumicImageSelector
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskRequirement_DataValid,
-                              core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class VolumicImageSelector : public core::SimpleTaskNode
+                           , public core::TaskRequirement_Connected
+                           , public core::TaskRequirement_DataValid
+                           , public core::TaskInput_OnModification
+                           , public core::TaskInput_OnTaskValidation {
 public:
 
     core::DataLinkIn<BufferImageData> d_imageIn;

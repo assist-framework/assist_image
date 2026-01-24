@@ -13,10 +13,10 @@ namespace assist::image::utils {
  * \class OpenCV3D2DConverter
  * \brief Converts 3D positions to 2D pixel coordinates using a projection matrix
  */
-class OpenCV3D2DConverter
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class OpenCV3D2DConverter : public core::SimpleTaskNode
+                          , public core::TaskRequirement_Connected
+                          , public core::TaskInput_OnModification
+                          , public core::TaskInput_OnTaskValidation {
 public:
     typedef Mat3x3d ImagePosition;
 

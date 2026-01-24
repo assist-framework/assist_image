@@ -1,6 +1,5 @@
 #pragma once
 
-#include "assist/core/model/tasks/TaskPolicy.h"
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
@@ -10,11 +9,11 @@
 
 namespace assist::image::utils {
 
-class ProjectionMatrixCamera
-    : public virtual core::SimpleTaskNode
-    , public virtual assist::gl::BaseCamera
-    , public virtual core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class ProjectionMatrixCamera : public core::SimpleTaskNode
+                             , public assist::gl::BaseCamera
+                             , public core::TaskRequirement_Connected
+                             , public core::TaskInput_OnModification
+                             , public core::TaskInput_OnTaskValidation {
 public:
     core::Params<double> d_zNear, d_zFar;
     core::Params<bool> d_keepRatio;

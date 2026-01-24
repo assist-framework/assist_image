@@ -13,10 +13,10 @@
 
 namespace assist::image::utils {
 
-class ProjectionMatrixToCorners
-    : public core::SimpleTaskNode
-    , public core::TaskPolicy<core::TaskRequirement_Connected, core::TaskInput_OnModification, core::TaskInput_OnTaskValidation>
-{
+class ProjectionMatrixToCorners : public core::SimpleTaskNode
+                                , public core::TaskRequirement_Connected
+                                , public core::TaskInput_OnModification
+                                , public core::TaskInput_OnTaskValidation {
 public:
     core::Params<double> d_depth;
     core::DataLinkIn<image::ProjectionMatrixData> d_projectionMatrix;
