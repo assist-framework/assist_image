@@ -26,7 +26,7 @@ public:
 
 
 	CopyImageDataToT(core::TaskNode *owner, std::string type)
-    : m_data(owner->_init(&m_data, "output", "Output data link for the task"))
+    : m_data(owner->_init("output", "Output data link for the task"))
     , m_type(type)
     , m_owner(owner)
 	{

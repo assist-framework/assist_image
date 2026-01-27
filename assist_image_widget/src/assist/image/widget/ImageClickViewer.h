@@ -31,7 +31,7 @@ public:
         Params<std::string > d_taskName;
 
         ImageClickViewerWidget()
-        : d_taskName(initParams(&d_taskName,"taskName","task name"))
+        : d_taskName(_init("taskName","task name"))
         , m_task(std::weak_ptr<ImageClickViewer>())
         {
             d_taskName.add_callback([this](){findTask();});

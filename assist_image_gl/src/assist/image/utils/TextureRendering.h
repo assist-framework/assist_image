@@ -38,8 +38,8 @@ public:
 
     TextureRenderingGL(TextureRendering * r,BaseVisualModel * parent)
     : assist::gl::VisualModel<TextureRendering>(r,parent)
-    , d_activated(initParams(&d_activated, true, "activated", "If true, draw image on screen"))
-    , d_drawcolor(initParams(&d_drawcolor, Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
+    , d_activated(_init(true, "activated", "If true, draw image on screen"))
+    , d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
 
     {
         m_textureImage = 0;
