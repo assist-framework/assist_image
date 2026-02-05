@@ -29,7 +29,7 @@ public:
     Params<bool> d_flip;
 
     OpenGlStreamer()
-        : core::TaskInput_OnAnySignal(this, "scheduler","Signal running the task")
+        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
         , d_resolution(_init(Vec2u(800,600), "resolution", "Resolution of the output image"))
         , d_cameraId(_init((unsigned)0, "cameraId", "Index of the camera to render"))
         , d_zNear(_init(1.0, "zNear", "Near plane distance for OpenGL rendering"))

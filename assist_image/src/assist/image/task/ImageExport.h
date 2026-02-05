@@ -21,7 +21,7 @@ public:
     core::Params<std::string> p_pth;
 
     ImageExport()
-        : core::TaskInput_OnAnySignal(this, "scheduler","Signal running the task")
+        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
         , d_in_image(_init("image","Input image to export"))
         , p_pth(_init("path","Output image path (PGM/PPM or directory)"))
     {
