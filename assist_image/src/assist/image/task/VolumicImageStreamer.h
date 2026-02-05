@@ -25,7 +25,7 @@ public:
     core::Params<Vec2u> d_id;
 
     VolumicImageStreamer()
-        : core::TaskInput_OnAnySignal("scheduler","Signal running the task")
+        : core::TaskInput_OnAnySignal(this, "scheduler","Signal running the task")
         , d_imageIn(_init("imageIn","Volumic image input"))
         , d_imageOut(_init("imageOut","2D image output slice"))
         , d_id(_init(Vec2u(1,1),"id","Slice id range"))
