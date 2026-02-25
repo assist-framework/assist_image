@@ -9,7 +9,7 @@
 #include <GL/glu.h>
 #include <assist/core/helper/Scheduler.h>
 #include <assist/gl/visual/VisualFactory.h>
-#include <assist/core/Context.h>
+#include <assist/core/model/Context.h>
 #include <assist/image/utils/ProjectionMatrixCamera.h>
 #include <vector>
 

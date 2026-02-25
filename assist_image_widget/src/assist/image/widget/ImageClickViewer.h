@@ -41,9 +41,11 @@ public:
 
         void findTask()
         {
-            m_task = core::Context::getRootContext()->getTask(d_taskName.getValue());
-            if(!std::dynamic_pointer_cast<ImageClickViewer>(m_task.lock()))
+            auto task = core::Context::getRootContext()->getTask(d_taskName.getValue());
+            if(! dynamic_cast<ImageClickViewer*>(task)) {
                 std::cout << "ERROR ImageClickViewerWidget : "<<"no ImageClickViewer task called "<<d_taskName.getValue()<<std::endl;
+            }
+            m_task = task->getWptr();
         }
 
         void disconnect(std::string name)
@@ -55,11 +57,11 @@ public:
         virtual void parametrize()
         {
             std::vector<std::string> ICVNames;
-            auto & tasks = core::Context::getRootContext()->getTasks();
             ImageClickViewer::SPtr test;
-            for (auto it=tasks.cbegin();it!=tasks.cend();it++) {
-                if ((test = std::dynamic_pointer_cast<ImageClickViewer>(*it)))
+            for (auto t : core::Context::getRootContext()->getTasks()) {
+                if (auto test = dynamic_cast<ImageClickViewer*>(t)) {
                     ICVNames.push_back(test->getName());
+                }
             }
 
             if(ICVNames.empty())
@@ -85,7 +87,7 @@ public:
             }
         }
     private:
-        core::TaskNode::WPtr m_task;
+        std::weak_ptr<core::BaseNode> m_task;
     };
 
     ImageClickViewer()
