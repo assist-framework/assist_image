@@ -1,978 +1,830 @@
 {
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageData.cpp": {
-        "factory": {
-            "add": {
-                "BufferImageData": {
-                    "docs": [
-                        "BufferImageData"
-                    ]
+    "dependencies": "assist_core",
+    "module": "assist_image",
+    "sources": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageData.cpp": {
+            "factory": {
+                "add": {
+                    "BufferImageData": {
+                        "docs": [
+                            "BufferImageData"
+                        ]
+                    }
+                },
+                "add_data": {
+                    "BufferImageData": {
+                        "docs": [
+                            "(* The `BufferImageData` class represents an image buffer storing pixel data\n   * in memory, supporting 2D and volumetric images. It manages width, height,\n   * number of channels, pixel depth, and volume depth, and provides methods to\n   * resize, copy, and access raw image data. The class enables direct manipulation\n   * of image bytes while preserving image dimensions and structure, supporting\n   * downstream image processing tasks."
+                        ]
+                    }
                 }
             },
-            "add_data": {
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/data/ImageData.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageData.h": {
+            "classes": {
+                "BaseImageData": {
+                    "methods": [
+                        "unsigned buffersize() const",
+                        "bool empty() const",
+                        "std::istream & operator >> ( std::istream& in, BaseImageData & )",
+                        "std::ostream & operator << (std::ostream& out, const BaseImageData &)"
+                    ],
+                    "namespace": "assist::image"
+                },
                 "BufferImageData": {
-                    "docs": [
-                        "(* The `BufferImageData` class represents an image buffer storing pixel data\n   * in memory, supporting 2D and volumetric images. It manages width, height,\n   * number of channels, pixel depth, and volume depth, and provides methods to\n   * resize, copy, and access raw image data. The class enables direct manipulation\n   * of image bytes while preserving image dimensions and structure, supporting\n   * downstream image processing tasks."
-                    ]
+                    "bases": [
+                        "BaseImageData"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_width(0)",
+                                "m_height(0)",
+                                "m_channels(3)",
+                                "m_depth(1)",
+                                "m_volumeDepth(1)"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_width(width)",
+                                "m_height(height)",
+                                "m_channels(channels)",
+                                "m_depth(depth)",
+                                "m_volumeDepth(volumeDepth)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_channels": "unsigned",
+                        "m_data": "std::vector<unsigned char>",
+                        "m_depth": "unsigned",
+                        "m_height": "unsigned",
+                        "m_volumeDepth": "unsigned",
+                        "m_width": "unsigned"
+                    },
+                    "methods": [
+                        "BufferImageData()",
+                        "BufferImageData(unsigned width, unsigned height, unsigned channels, unsigned depth, unsigned volumeDepth = 1)",
+                        "BufferImageData(unsigned width, unsigned height, unsigned channels, unsigned depth, unsigned volumeDepth, const unsigned char * data)",
+                        "BufferImageData(const BufferImageData & in)",
+                        "void copyFrom(unsigned width, unsigned height, unsigned channels, unsigned depth, unsigned volumeDepth, const unsigned char * data)",
+                        "void resize(unsigned w, unsigned h, unsigned c = 3, unsigned d = 1, unsigned volumeDepth = 1)",
+                        "unsigned char * data() const override",
+                        "unsigned char * data() override",
+                        "unsigned char * operator[](unsigned i) const",
+                        "unsigned width() const override",
+                        "unsigned height() const override",
+                        "unsigned channels() const override",
+                        "unsigned depth() const override",
+                        "unsigned volumeDepth() const override",
+                        "std::vector<unsigned char> & dataVector()",
+                        "std::vector<unsigned char> & dataVector() const",
+                        "BufferImageData & operator = (const BufferImageData& in)",
+                        "BufferImageData & operator = (const BaseImageData& in)"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int DataIntClass = core::RegisterObject()\n"
+            "file_timestamp": 1753181197,
+            "include_path": "assist/image/data/ImageData.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/data/ImageData.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageData.h": {
-        "classes": {
-            "BaseImageData": {
-                "methods": [
-                    "unsigned buffersize() const",
-                    "bool empty() const",
-                    "std::istream & operator >> ( std::istream& in, BaseImageData & )",
-                    "std::ostream & operator << (std::ostream& out, const BaseImageData &)"
-                ],
-                "namespace": "assist::image"
-            },
-            "BufferImageData": {
-                "bases": [
-                    "BaseImageData"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_width(0)",
-                            "m_height(0)",
-                            "m_channels(3)",
-                            "m_depth(1)",
-                            "m_volumeDepth(1)"
-                        ]
-                    },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_width(width)",
-                            "m_height(height)",
-                            "m_channels(channels)",
-                            "m_depth(depth)",
-                            "m_volumeDepth(volumeDepth)"
-                        ]
-                    }
-                ],
-                "members": {
-                    "m_channels": {
-                        "type": "unsigned"
-                    },
-                    "m_data": {
-                        "type": "std::vector<unsigned char>"
-                    },
-                    "m_depth": {
-                        "type": "unsigned"
-                    },
-                    "m_height": {
-                        "type": "unsigned"
-                    },
-                    "m_volumeDepth": {
-                        "type": "unsigned"
-                    },
-                    "m_width": {
-                        "type": "unsigned"
-                    }
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory.cpp": {
+            "file_timestamp": 1750403866,
+            "include_path": "assist/image/data/ImageFactory.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory.h": {
+            "classes": {
+                "BaseCreator": {
+                    "internal-class": "FactoryImage",
+                    "namespace": "assist::image"
                 },
-                "methods": [
-                    "BufferImageData()",
-                    "BufferImageData(unsigned width, unsigned height, unsigned channels, unsigned depth, unsigned volumeDepth = 1)",
-                    "BufferImageData(unsigned width, unsigned height, unsigned channels, unsigned depth, unsigned volumeDepth, const unsigned char * data)",
-                    "BufferImageData(const BufferImageData & in)",
-                    "void copyFrom(unsigned width, unsigned height, unsigned channels, unsigned depth, unsigned volumeDepth, const unsigned char * data)",
-                    "void resize(unsigned w, unsigned h, unsigned c = 3, unsigned d = 1, unsigned volumeDepth = 1)",
-                    "unsigned char * data() const override",
-                    "unsigned char * data() override",
-                    "unsigned char * operator[](unsigned i) const",
-                    "unsigned width() const override",
-                    "unsigned height() const override",
-                    "unsigned channels() const override",
-                    "unsigned depth() const override",
-                    "unsigned volumeDepth() const override",
-                    "std::vector<unsigned char> & dataVector()",
-                    "std::vector<unsigned char> & dataVector() const",
-                    "BufferImageData & operator = (const BufferImageData& in)",
-                    "BufferImageData & operator = (const BaseImageData& in)"
-                ],
-                "namespace": "assist::image"
-            }
-        },
-        "file_timestamp": 1753181197,
-        "include_path": "assist/image/data/ImageData.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory.cpp": {
-        "file_timestamp": 1750403866,
-        "include_path": "assist/image/data/ImageFactory.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory.h": {
-        "classes": {
-            "BaseCreator": {
-                "internal-class": "FactoryImage",
-                "namespace": "assist::image"
+                "CopyImageDataToT": {
+                    "bases": [
+                        "DataImage"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_data(core::make_initializer(owner,\"output\", \"Output data link for the task\"))",
+                                "m_type(type)",
+                                "m_owner(owner)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "m_data": "core::DataLinkOut<LIBRARY_T>",
+                        "m_type": "std::string"
+                    },
+                    "methods": [
+                        "CopyImageDataToT(core::TaskNode *owner, std::string type)",
+                        "~CopyImageDataToT()",
+                        "std::string getType() const override",
+                        "void update(const BaseImageData* in) override"
+                    ],
+                    "namespace": "assist::image"
+                },
+                "Creator": {
+                    "bases": [
+                        "BaseCreator"
+                    ],
+                    "internal-class": "FactoryImage",
+                    "methods": [
+                        "Creator()",
+                        "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * owner) override"
+                    ],
+                    "namespace": "assist::image"
+                },
+                "DataImage": {
+                    "methods": [
+                        "void update(const BaseImageData* )"
+                    ],
+                    "namespace": "assist::image"
+                },
+                "FactoryImage": {
+                    "bases": [
+                        "BaseCreator"
+                    ],
+                    "members": {
+                        "m_creators": "std::map<std::string, std::shared_ptr<BaseCreator> >",
+                        "m_keys": "std::vector<std::string>"
+                    },
+                    "methods": [
+                        "Creator()",
+                        "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * owner) override",
+                        "RegisterClass add(std::string typeName)",
+                        "operator int()",
+                        "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * container)",
+                        "std::vector<std::string> &  getRegisteredKeys()",
+                        "FactoryImage()"
+                    ],
+                    "namespace": "assist::image"
+                },
+                "RegisterClass": {
+                    "internal-class": "FactoryImage",
+                    "methods": [
+                        "RegisterClass add(std::string typeName)",
+                        "operator int()"
+                    ],
+                    "namespace": "assist::image"
+                }
             },
-            "CopyImageDataToT": {
-                "bases": [
-                    "DataImage"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_data(core::make_initializer(owner,\"output\", \"Output data link for the task\"))",
-                            "m_type(type)",
-                            "m_owner(owner)"
+            "file_timestamp": 1769523799,
+            "include_path": "assist/image/data/ImageFactory.h"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageTransform.cpp": {
+            "factory": {
+                "add_data": {
+                    "ImageTransform": {
+                        "docs": [
+                            "(* The `ImageTransform` class encapsulates a 3D transformation for an image or object,\n   * including translation (position), scaling, and rotation (orientation). It provides\n   * simple getter and setter methods to manipulate or retrieve the position vector,\n   * scale vector, and orientation quaternion, enabling consistent geometric transformations\n   * within a 3D space or image processing pipeline."
                         ]
                     }
-                ],
-                "members": {
-                    "m_data": {
-                        "type": "core::DataLinkOut<LIBRARY_T>"
-                    },
-                    "m_type": {
-                        "type": "std::string"
-                    }
-                },
-                "methods": [
-                    "CopyImageDataToT(core::TaskNode *owner, std::string type)",
-                    "~CopyImageDataToT()",
-                    "std::string getType() const override",
-                    "void update(const BaseImageData* in) override"
-                ],
-                "namespace": "assist::image"
+                }
             },
-            "Creator": {
-                "bases": [
-                    "BaseCreator"
-                ],
-                "internal-class": "FactoryImage",
-                "methods": [
-                    "Creator()",
-                    "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * owner) override"
-                ],
-                "namespace": "assist::image"
-            },
-            "DataImage": {
-                "methods": [
-                    "void update(const BaseImageData* )"
-                ],
-                "namespace": "assist::image"
-            },
-            "FactoryImage": {
-                "bases": [
-                    "BaseCreator"
-                ],
-                "members": {
-                    "m_creators": {
-                        "type": "std::map<std::string, std::shared_ptr<BaseCreator> >"
-                    },
-                    "m_keys": {
-                        "type": "std::vector<std::string>"
-                    }
-                },
-                "methods": [
-                    "Creator()",
-                    "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * owner) override",
-                    "RegisterClass add(std::string typeName)",
-                    "operator int()",
-                    "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * container)",
-                    "std::vector<std::string> &  getRegisteredKeys()",
-                    "FactoryImage()"
-                ],
-                "namespace": "assist::image"
-            },
-            "RegisterClass": {
-                "internal-class": "FactoryImage",
-                "methods": [
-                    "RegisterClass add(std::string typeName)",
-                    "operator int()"
-                ],
-                "namespace": "assist::image"
-            }
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/data/ImageTransform.cpp"
         },
-        "factory": null,
-        "file_timestamp": 1769523799,
-        "include_path": "assist/image/data/ImageFactory.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageTransform.cpp": {
-        "factory": {
-            "add_data": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageTransform.h": {
+            "classes": {
                 "ImageTransform": {
-                    "docs": [
-                        "(* The `ImageTransform` class encapsulates a 3D transformation for an image or object,\n   * including translation (position), scaling, and rotation (orientation). It provides\n   * simple getter and setter methods to manipulate or retrieve the position vector,\n   * scale vector, and orientation quaternion, enabling consistent geometric transformations\n   * within a 3D space or image processing pipeline."
-                    ]
+                    "members": {
+                        "m_orientation": "Quat",
+                        "m_position": "Vector3",
+                        "m_scale": "Vector3"
+                    },
+                    "methods": [
+                        "void setPos(const Vector3 & p)",
+                        "void setScale(const Vector3 & s)",
+                        "void setOrientation(const Quat & q)",
+                        "Vector3 getPos() const",
+                        "Vector3 getScale() const",
+                        "Quat getOrientation() const"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ImageTransformClass = core::RegisterObject()\n"
+            "file_timestamp": 1750403866,
+            "include_path": "assist/image/data/ImageTransform.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/data/ImageTransform.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageTransform.h": {
-        "classes": {
-            "ImageTransform": {
-                "members": {
-                    "m_orientation": {
-                        "type": "Quat"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ProjectionTypes.cpp": {
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/data/ProjectionTypes.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ProjectionTypes.h": {
+            "classes": {
+                "CornersData": {
+                    "constructors": [
+                        {
+                            "base_calls": [
+                                "CornersData(O,O+X,O+X+Y,O+Y)"
+                            ],
+                            "initializers": []
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "p00(_p00)",
+                                "px0(_px0)",
+                                "pxy(_pxy)",
+                                "p0y(_p0y)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "p00": "Vector3",
+                        "p0y": "Vector3",
+                        "px0": "Vector3",
+                        "pxy": "Vector3"
                     },
-                    "m_position": {
-                        "type": "Vector3"
-                    },
-                    "m_scale": {
-                        "type": "Vector3"
-                    }
+                    "methods": [
+                        "CornersData()",
+                        "CornersData(const Vector3 & O,const  Vector3 & X,const Vector3 & Y)",
+                        "CornersData(const Vector3 & _p00,const Vector3 & _px0,const Vector3 & _pxy,const Vector3 & _p0y)",
+                        "std::istream &operator>>(std::istream &in, CornersData &d)",
+                        "std::ostream &operator<<(std::ostream &out, const CornersData &d)",
+                        "Vector3 &getP00() const",
+                        "Vector3 &getPX0() const",
+                        "Vector3 &getPXY() const",
+                        "Vector3 &getP0Y() const",
+                        "Vector3 getX() const",
+                        "Vector3 getY() const"
+                    ],
+                    "namespace": "image"
                 },
-                "methods": [
-                    "void setPos(const Vector3 & p)",
-                    "void setScale(const Vector3 & s)",
-                    "void setOrientation(const Quat & q)",
-                    "Vector3 getPos() const",
-                    "Vector3 getScale() const",
-                    "Quat getOrientation() const"
-                ],
-                "namespace": "assist::image"
-            }
-        },
-        "file_timestamp": 1750403866,
-        "include_path": "assist/image/data/ImageTransform.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ProjectionTypes.cpp": {
-        "factory": {
-            "before_call": "int OpenProjectionDataClass = core::RegisterObject()\n"
-        },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/data/ProjectionTypes.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ProjectionTypes.h": {
-        "classes": {
-            "CornersData": {
-                "constructors": [
-                    {
-                        "base_calls": [
-                            "CornersData(O,O+X,O+X+Y,O+Y)"
-                        ],
-                        "initializers": []
+                "IntrinsicMatrixData": {
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_fx(1)",
+                                "m_s(0)",
+                                "m_x0(0)",
+                                "m_fy(1)",
+                                "m_y0(0)"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_fx(fx)",
+                                "m_s(s)",
+                                "m_x0(x0)",
+                                "m_fy(fy)",
+                                "m_y0(y0)"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_fx(M[0][0])",
+                                "m_s(M[0][1])",
+                                "m_x0(M[0][2])",
+                                "m_fy(M[1][1])",
+                                "m_y0(M[1][2])"
+                            ]
+                        },
+                        {
+                            "base_calls": [
+                                "IntrinsicMatrixData(\n            M)"
+                            ],
+                            "initializers": []
+                        }
+                    ],
+                    "members": {
+                        "m_distCoeff": "std::vector<double>",
+                        "m_fx": "double",
+                        "m_fy": "double",
+                        "m_s": "double",
+                        "m_x0": "double",
+                        "m_y0": "double"
                     },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "p00(_p00)",
-                            "px0(_px0)",
-                            "pxy(_pxy)",
-                            "p0y(_p0y)"
-                        ]
-                    }
-                ],
-                "members": {
-                    "p00": {
-                        "type": "Vector3"
-                    },
-                    "p0y": {
-                        "type": "Vector3"
-                    },
-                    "px0": {
-                        "type": "Vector3"
-                    },
-                    "pxy": {
-                        "type": "Vector3"
-                    }
+                    "methods": [
+                        "IntrinsicMatrixData()",
+                        "IntrinsicMatrixData(double fx, double s, double x0, double fy, double y0)",
+                        "IntrinsicMatrixData(const Mat3x3 &M)",
+                        "IntrinsicMatrixData(const Mat3x3 &M, const std::vector<double> &distCoeff)",
+                        "std::istream &operator>>(std::istream &in, IntrinsicMatrixData &d)",
+                        "std::ostream &operator<<(std::ostream &out, const IntrinsicMatrixData &d)",
+                        "Mat3x3d getCameraMatrix() const",
+                        "std::vector<double> getDistortionCoefficients() const",
+                        "double getFx() const",
+                        "double getS() const",
+                        "double getX0() const",
+                        "double getFy() const",
+                        "double getY0() const",
+                        "bool isDefined() const"
+                    ],
+                    "namespace": "image"
                 },
-                "methods": [
-                    "CornersData()",
-                    "CornersData(const Vector3 & O,const  Vector3 & X,const Vector3 & Y)",
-                    "CornersData(const Vector3 & _p00,const Vector3 & _px0,const Vector3 & _pxy,const Vector3 & _p0y)",
-                    "std::istream &operator>>(std::istream &in, CornersData &d)",
-                    "std::ostream &operator<<(std::ostream &out, const CornersData &d)",
-                    "Vector3 &getP00() const",
-                    "Vector3 &getPX0() const",
-                    "Vector3 &getPXY() const",
-                    "Vector3 &getP0Y() const",
-                    "Vector3 getX() const",
-                    "Vector3 getY() const"
-                ],
-                "namespace": "image"
+                "ProjectionMatrixData": {
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_projectionMatrix(\n            Mat3x4d(Vec4d(1.0, 0.0, 0.0, 0.0), Vec4d(0.0, 1.0, 0.0, 0.0), Vec4d(0.0, 0.0, 1.0, 0.0)))"
+                            ]
+                        },
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "m_projectionMatrix(M)"
+                            ]
+                        },
+                        {
+                            "base_calls": [
+                                "ProjectionMatrixData(Mat3x4d(P[0], P[1], P[2]))"
+                            ],
+                            "initializers": []
+                        }
+                    ],
+                    "members": {
+                        "m_projectionMatrix": "Mat3x4d"
+                    },
+                    "methods": [
+                        "std::istream &operator>>(std::istream &in, ProjectionMatrixData &d)",
+                        "std::ostream &operator<<(std::ostream &out, const ProjectionMatrixData &d)",
+                        "ProjectionMatrixData()",
+                        "ProjectionMatrixData(const Mat3x4d &M)",
+                        "ProjectionMatrixData(const Mat4x4d &P)",
+                        "ProjectionMatrixData(const IntrinsicMatrixData &intrinsicMatrix, const ExtrinsicMatrixData &extrinsicMatrix)",
+                        "Vector3 get3DFrom2DPosition(double x, double y, double depth) const",
+                        "Vector2 get2DFrom3DPosition(const Vector3 &p) const",
+                        "Mat3x4d &getMatrix() const",
+                        "void decompose(double * MP, double * MM, Vec2u resolution, double zNear = 1.0, double zFar = 1000.0) const",
+                        "void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const",
+                        "void build_opengl_projection_matrix(const Mat3x3d & cvK,double * MP, unsigned width, unsigned height, double znear = 1.0, double zfar = 1000.0,double x0 = 0.0,double y0 = 0.0)",
+                        "void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM)",
+                        "void decompose(double * MP, double * MM, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) const"
+                    ],
+                    "namespace": "image"
+                }
             },
-            "IntrinsicMatrixData": {
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_fx(1)",
-                            "m_s(0)",
-                            "m_x0(0)",
-                            "m_fy(1)",
-                            "m_y0(0)"
-                        ]
-                    },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_fx(fx)",
-                            "m_s(s)",
-                            "m_x0(x0)",
-                            "m_fy(fy)",
-                            "m_y0(y0)"
-                        ]
-                    },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_fx(M[0][0])",
-                            "m_s(M[0][1])",
-                            "m_x0(M[0][2])",
-                            "m_fy(M[1][1])",
-                            "m_y0(M[1][2])"
-                        ]
-                    },
-                    {
-                        "base_calls": [
-                            "IntrinsicMatrixData(\n            M)"
-                        ],
-                        "initializers": []
-                    }
-                ],
-                "members": {
-                    "m_distCoeff": {
-                        "type": "std::vector<double>"
-                    },
-                    "m_fx": {
-                        "type": "double"
-                    },
-                    "m_fy": {
-                        "type": "double"
-                    },
-                    "m_s": {
-                        "type": "double"
-                    },
-                    "m_x0": {
-                        "type": "double"
-                    },
-                    "m_y0": {
-                        "type": "double"
-                    }
-                },
-                "methods": [
-                    "IntrinsicMatrixData()",
-                    "IntrinsicMatrixData(double fx, double s, double x0, double fy, double y0)",
-                    "IntrinsicMatrixData(const Mat3x3 &M)",
-                    "IntrinsicMatrixData(const Mat3x3 &M, const std::vector<double> &distCoeff)",
-                    "std::istream &operator>>(std::istream &in, IntrinsicMatrixData &d)",
-                    "std::ostream &operator<<(std::ostream &out, const IntrinsicMatrixData &d)",
-                    "Mat3x3d getCameraMatrix() const",
-                    "std::vector<double> getDistortionCoefficients() const",
-                    "double getFx() const",
-                    "double getS() const",
-                    "double getX0() const",
-                    "double getFy() const",
-                    "double getY0() const",
-                    "bool isDefined() const"
-                ],
-                "namespace": "image"
-            },
-            "ProjectionMatrixData": {
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_projectionMatrix(\n            Mat3x4d(Vec4d(1.0, 0.0, 0.0, 0.0), Vec4d(0.0, 1.0, 0.0, 0.0), Vec4d(0.0, 0.0, 1.0, 0.0)))"
-                        ]
-                    },
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "m_projectionMatrix(M)"
-                        ]
-                    },
-                    {
-                        "base_calls": [
-                            "ProjectionMatrixData(Mat3x4d(P[0], P[1], P[2]))"
-                        ],
-                        "initializers": []
-                    }
-                ],
-                "members": {
-                    "m_projectionMatrix": {
-                        "type": "Mat3x4d"
-                    }
-                },
-                "methods": [
-                    "std::istream &operator>>(std::istream &in, ProjectionMatrixData &d)",
-                    "std::ostream &operator<<(std::ostream &out, const ProjectionMatrixData &d)",
-                    "ProjectionMatrixData()",
-                    "ProjectionMatrixData(const Mat3x4d &M)",
-                    "ProjectionMatrixData(const Mat4x4d &P)",
-                    "ProjectionMatrixData(const IntrinsicMatrixData &intrinsicMatrix, const ExtrinsicMatrixData &extrinsicMatrix)",
-                    "Vector3 get3DFrom2DPosition(double x, double y, double depth) const",
-                    "Vector2 get2DFrom3DPosition(const Vector3 &p) const",
-                    "Mat3x4d &getMatrix() const",
-                    "void decompose(double * MP, double * MM, Vec2u resolution, double zNear = 1.0, double zFar = 1000.0) const",
-                    "void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const",
-                    "void build_opengl_projection_matrix(const Mat3x3d & cvK,double * MP, unsigned width, unsigned height, double znear = 1.0, double zfar = 1000.0,double x0 = 0.0,double y0 = 0.0)",
-                    "void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM)",
-                    "void decompose(double * MP, double * MM, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) const"
-                ],
-                "namespace": "image"
-            }
+            "file_timestamp": 1753181197,
+            "include_path": "assist/image/data/ProjectionTypes.h"
         },
-        "file_timestamp": 1753181197,
-        "include_path": "assist/image/data/ProjectionTypes.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ChangeImageResolution.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ChangeImageResolution.cpp": {
+            "factory": {
+                "add_task": {
+                    "ChangeImageResolution": {
+                        "docs": [
+                            "(* The `ChangeImageResolution` node rescales an input image to a target\n   * resolution using bilinear interpolation. It reacts to modifications or\n   * validation events on the input image or resolution and produces a resized\n   * `BufferImageData` with preserved channel structure."
+                        ]
+                    }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/ChangeImageResolution.cpp"
+        },
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ChangeImageResolution.h": {
+            "classes": {
                 "ChangeImageResolution": {
-                    "docs": [
-                        "(* The `ChangeImageResolution` node rescales an input image to a target\n   * resolution using bilinear interpolation. It reacts to modifications or\n   * validation events on the input image or resolution and produces a resized\n   * `BufferImageData` with preserved channel structure."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskInput_OnModification",
+                        "core::TaskInput_OnTaskValidation"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_image_in(_init(\"image_in\",\"Input image to be resized\"))",
+                                "d_resolution(_init(\"resolution\",\"Target resolution for output image\"))",
+                                "d_image_output(_init(\"image_out\",\"Resized output image\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_image_in": "core::DataLinkIn<assist::image::BufferImageData>",
+                        "d_image_output": "core::DataLinkOut<assist::image::BufferImageData>",
+                        "d_resolution": "core::DataLinkIn<Vec2u>"
+                    },
+                    "methods": [
+                        "ChangeImageResolution()",
+                        "unsigned char getPixelValue(const std::vector<unsigned char>& img,int width,int height,int channels,int depth,int x,int y,int channel,int byteIndex=0)",
+                        "std::vector<unsigned char> resizeImage(const std::vector<unsigned char>& inputImg,int inWidth,int inHeight,int channels,int depth,int outWidth,int outHeight,int outChannels)",
+                        "void on_modification(core::TaskEvent_Modification*) override",
+                        "void on_validation(core::TaskEvent_TaskValidation*) override",
+                        "void resize()"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ChangeImageResolutionClass = core::RegisterObject()\n"
+            "file_timestamp": 1769415241,
+            "include_path": "assist/image/task/ChangeImageResolution.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/ChangeImageResolution.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ChangeImageResolution.h": {
-        "classes": {
-            "ChangeImageResolution": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskInput_OnModification",
-                    "core::TaskInput_OnTaskValidation"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_image_in(_init(\"image_in\",\"Input image to be resized\"))",
-                            "d_resolution(_init(\"resolution\",\"Target resolution for output image\"))",
-                            "d_image_output(_init(\"image_out\",\"Resized output image\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageComposite.cpp": {
+            "factory": {
+                "add_task": {
+                    "ImageComposite": {
+                        "docs": [
+                            "(* The `ImageComposite` task builds a mosaic image from a list of input images.\n   * Images are arranged in rows according to a user-defined number of images\n   * per line. The node computes the maximal dimensions within each column and\n   * row, allocates a large output buffer, and copies each image into its proper\n   * location to generate a composite grid."
                         ]
                     }
-                ],
-                "members": {
-                    "d_image_in": {
-                        "type": "core::DataLinkIn<assist::image::BufferImageData>"
-                    },
-                    "d_image_output": {
-                        "type": "core::DataLinkOut<assist::image::BufferImageData>"
-                    },
-                    "d_resolution": {
-                        "type": "core::DataLinkIn<Vec2u>"
-                    }
-                },
-                "methods": [
-                    "ChangeImageResolution()",
-                    "unsigned char getPixelValue(const std::vector<unsigned char>& img,int width,int height,int channels,int depth,int x,int y,int channel,int byteIndex=0)",
-                    "std::vector<unsigned char> resizeImage(const std::vector<unsigned char>& inputImg,int inWidth,int inHeight,int channels,int depth,int outWidth,int outHeight,int outChannels)",
-                    "void on_modification(core::TaskEvent_Modification*) override",
-                    "void on_validation(core::TaskEvent_TaskValidation*) override",
-                    "void resize()"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/ImageComposite.cpp"
         },
-        "file_timestamp": 1769415241,
-        "include_path": "assist/image/task/ChangeImageResolution.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageComposite.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageComposite.h": {
+            "classes": {
                 "ImageComposite": {
-                    "docs": [
-                        "(* The `ImageComposite` task builds a mosaic image from a list of input images.\n   * Images are arranged in rows according to a user-defined number of images\n   * per line. The node computes the maximal dimensions within each column and\n   * row, allocates a large output buffer, and copies each image into its proper\n   * location to generate a composite grid."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskInput_OnAnySignal"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
+                                "d_list_image(_init(\"image\",\"List of input images to assemble\"))",
+                                "d_number_image_line(_init(1,\"number_image_line\",\"Number of images per row in the mosaic\"))",
+                                "d_image_output(_init(\"channels\",\"Output composite mosaic image\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_image_output": "core::DataLinkOut<assist::image::BufferImageData>",
+                        "d_list_image": "core::DataListInput<assist::image::BufferImageData>",
+                        "d_number_image_line": "core::Params<int>"
+                    },
+                    "methods": [
+                        "ImageComposite()",
+                        "void fillIntoLargerVector(assist::image::BufferImageData & largeImage,const assist::image::BufferImageData & smallImage,int offsetX,int offsetY,int lineWidth)",
+                        "void on_any_signal() override"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ImageCompositeClass = core::RegisterObject()\n"
+            "file_timestamp": 1770309308,
+            "include_path": "assist/image/task/ImageComposite.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/ImageComposite.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageComposite.h": {
-        "classes": {
-            "ImageComposite": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskInput_OnAnySignal"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
-                            "d_list_image(_init(\"image\",\"List of input images to assemble\"))",
-                            "d_number_image_line(_init(1,\"number_image_line\",\"Number of images per row in the mosaic\"))",
-                            "d_image_output(_init(\"channels\",\"Output composite mosaic image\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageConvertor.cpp": {
+            "factory": {
+                "add_task": {
+                    "ImageConvertor": {
+                        "docs": [
+                            "(* The `ImageConvertor` component transforms an incoming `BufferImageData`\n   * into another image representation selected by the user. It listens for\n   * modifications of the input image, validates that the data is ready, and\n   * invokes the proper conversion backend dynamically based on the configured\n   * output type."
                         ]
                     }
-                ],
-                "members": {
-                    "d_image_output": {
-                        "type": "core::DataLinkOut<assist::image::BufferImageData>"
-                    },
-                    "d_list_image": {
-                        "type": "core::DataListInput<assist::image::BufferImageData>"
-                    },
-                    "d_number_image_line": {
-                        "type": "core::Params<int>"
-                    }
-                },
-                "methods": [
-                    "ImageComposite()",
-                    "void fillIntoLargerVector(assist::image::BufferImageData & largeImage,const assist::image::BufferImageData & smallImage,int offsetX,int offsetY,int lineWidth)",
-                    "void on_any_signal() override"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/ImageConvertor.cpp"
         },
-        "file_timestamp": 1770309308,
-        "include_path": "assist/image/task/ImageComposite.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageConvertor.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageConvertor.h": {
+            "classes": {
                 "ImageConvertor": {
-                    "docs": [
-                        "(* The `ImageConvertor` component transforms an incoming `BufferImageData`\n   * into another image representation selected by the user. It listens for\n   * modifications of the input image, validates that the data is ready, and\n   * invokes the proper conversion backend dynamically based on the configured\n   * output type."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskRequirement_DataValid",
+                        "core::TaskInput_OnModification",
+                        "core::TaskInput_OnTaskValidation"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_type(_init(core::ListOption<std::string>(&FactoryImage::getRegisteredKeys()),\"type\",\"Select the output image type\"))",
+                                "d_input(_init(\"input\", \"Input image data to convert\"))",
+                                "m_toImageT(nullptr)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_input": "core::DataLinkIn<BufferImageData>",
+                        "d_type": "core::Params<core::ListOption<std::string>>",
+                        "m_toImageT": "DataImage::SPtr"
+                    },
+                    "methods": [
+                        "ImageConvertor()",
+                        "void on_modification(core::TaskEvent_Modification*) override",
+                        "void on_validation(core::TaskEvent_TaskValidation*) override"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ImageConvertorClass = core::RegisterObject()\n"
+            "file_timestamp": 1769415241,
+            "include_path": "assist/image/task/ImageConvertor.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/ImageConvertor.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageConvertor.h": {
-        "classes": {
-            "ImageConvertor": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskRequirement_DataValid",
-                    "core::TaskInput_OnModification",
-                    "core::TaskInput_OnTaskValidation"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_type(_init(core::ListOption<std::string>(&FactoryImage::getRegisteredKeys()),\"type\",\"Select the output image type\"))",
-                            "d_input(_init(\"input\", \"Input image data to convert\"))",
-                            "m_toImageT(nullptr)"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageExport.cpp": {
+            "factory": {
+                "add_task": {
+                    "ImageExport": {
+                        "docs": [
+                            "(* The `ImageExport` node exports a 2D input image to a specified file path\n   * in PGM (grayscale) or PPM (RGB) format when a scheduler signal is received.\n   * It handles 8-bit single-slice images and ensures the file is saved only\n   * once per unique path to avoid redundant writes."
                         ]
                     }
-                ],
-                "members": {
-                    "d_input": {
-                        "type": "core::DataLinkIn<BufferImageData>"
-                    },
-                    "d_type": {
-                        "type": "core::Params<core::ListOption<std::string>>"
-                    },
-                    "m_toImageT": {
-                        "type": "DataImage::SPtr"
-                    }
-                },
-                "methods": [
-                    "ImageConvertor()",
-                    "void on_modification(core::TaskEvent_Modification*) override",
-                    "void on_validation(core::TaskEvent_TaskValidation*) override"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/ImageExport.cpp"
         },
-        "factory": null,
-        "file_timestamp": 1769415241,
-        "include_path": "assist/image/task/ImageConvertor.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageExport.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageExport.h": {
+            "classes": {
                 "ImageExport": {
-                    "docs": [
-                        "(* The `ImageExport` node exports a 2D input image to a specified file path\n   * in PGM (grayscale) or PPM (RGB) format when a scheduler signal is received.\n   * It handles 8-bit single-slice images and ensures the file is saved only\n   * once per unique path to avoid redundant writes."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskInput_OnAnySignal"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
+                                "d_in_image(_init(\"image\",\"Input image to export\"))",
+                                "p_pth(_init(\"path\",\"Output image path (PGM/PPM or directory)\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_in_image": "core::DataLinkIn<assist::image::BufferImageData>",
+                        "m_lastSavedPath": "std::string",
+                        "p_pth": "core::Params<std::string>"
+                    },
+                    "methods": [
+                        "ImageExport()",
+                        "void on_any_signal() override",
+                        "std::string getExtension(const std::string& p)",
+                        "std::string toLower(std::string s)",
+                        "bool savePGM(const std::string& path,const assist::image::BaseImageData& img)",
+                        "bool savePPM(const std::string& path,const assist::image::BaseImageData& img)"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ImageExportClass = core::RegisterObject()\n"
+            "file_timestamp": 1770309308,
+            "include_path": "assist/image/task/ImageExport.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/ImageExport.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageExport.h": {
-        "classes": {
-            "ImageExport": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskInput_OnAnySignal"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
-                            "d_in_image(_init(\"image\",\"Input image to export\"))",
-                            "p_pth(_init(\"path\",\"Output image path (PGM/PPM or directory)\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageFlip.cpp": {
+            "factory": {
+                "add_task": {
+                    "ImageFlip": {
+                        "docs": [
+                            "(* The `ImageFlip` task vertically flips an input image each time a signal is\n   * received. It mirrors the image along the horizontal axis by reversing the\n   * order of scanlines and outputs the resulting flipped `BufferImageData`."
                         ]
                     }
-                ],
-                "members": {
-                    "d_in_image": {
-                        "type": "core::DataLinkIn<assist::image::BufferImageData>"
-                    },
-                    "m_lastSavedPath": {
-                        "type": "std::string"
-                    },
-                    "p_pth": {
-                        "type": "core::Params<std::string>"
-                    }
-                },
-                "methods": [
-                    "ImageExport()",
-                    "void on_any_signal() override",
-                    "std::string getExtension(const std::string& p)",
-                    "std::string toLower(std::string s)",
-                    "bool savePGM(const std::string& path,const assist::image::BaseImageData& img)",
-                    "bool savePPM(const std::string& path,const assist::image::BaseImageData& img)"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/ImageFlip.cpp"
         },
-        "file_timestamp": 1770309308,
-        "include_path": "assist/image/task/ImageExport.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageFlip.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageFlip.h": {
+            "classes": {
                 "ImageFlip": {
-                    "docs": [
-                        "(* The `ImageFlip` task vertically flips an input image each time a signal is\n   * received. It mirrors the image along the horizontal axis by reversing the\n   * order of scanlines and outputs the resulting flipped `BufferImageData`."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskInput_OnAnySignal"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
+                                "d_in_image(_init(\"image\",\"Input image to flip vertically\"))",
+                                "d_output(_init(\"out\",\"Vertically flipped output image\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_in_image": "core::DataLinkIn<assist::image::BufferImageData>",
+                        "d_output": "core::DataOut<assist::image::BufferImageData>"
+                    },
+                    "methods": [
+                        "ImageFlip()",
+                        "void on_any_signal() override"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ImageFlipClass = core::RegisterObject()\n"
+            "file_timestamp": 1770309308,
+            "include_path": "assist/image/task/ImageFlip.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/ImageFlip.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageFlip.h": {
-        "classes": {
-            "ImageFlip": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskInput_OnAnySignal"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
-                            "d_in_image(_init(\"image\",\"Input image to flip vertically\"))",
-                            "d_output(_init(\"out\",\"Vertically flipped output image\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageInsight.cpp": {
+            "factory": {
+                "add_task": {
+                    "ImageInsight": {
+                        "docs": [
+                            "(* The `ImageInsight` node extracts basic metadata from an input image,\n   * providing its resolution (width, height, depth) and number of channels.\n   * This information can be used downstream for processing or validation\n   * within the task graph."
                         ]
                     }
-                ],
-                "members": {
-                    "d_in_image": {
-                        "type": "core::DataLinkIn<assist::image::BufferImageData>"
-                    },
-                    "d_output": {
-                        "type": "core::DataOut<assist::image::BufferImageData>"
-                    }
-                },
-                "methods": [
-                    "ImageFlip()",
-                    "void on_any_signal() override"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/ImageInsight.cpp"
         },
-        "file_timestamp": 1770309308,
-        "include_path": "assist/image/task/ImageFlip.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageInsight.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageInsight.h": {
+            "classes": {
                 "ImageInsight": {
-                    "docs": [
-                        "(* The `ImageInsight` node extracts basic metadata from an input image,\n   * providing its resolution (width, height, depth) and number of channels.\n   * This information can be used downstream for processing or validation\n   * within the task graph."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskRequirement_DataValid",
+                        "core::TaskInput_OnModification",
+                        "core::TaskInput_OnTaskValidation"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_imageIn(_init(\"image\",\"Input image data\"))",
+                                "d_resolution(_init(\"resolution\",\"Resolution of the input image (width, height, depth)\"))",
+                                "d_channels(_init(\"channels\",\"Number of channels in the input image\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_channels": "core::DataLinkOut<unsigned>",
+                        "d_imageIn": "core::DataLinkIn<BaseImageData>",
+                        "d_resolution": "core::DataLinkOut<Vec3u>"
+                    },
+                    "methods": [
+                        "ImageInsight()",
+                        "void on_modification(core::TaskEvent_Modification*) override",
+                        "void on_validation(core::TaskEvent_TaskValidation*) override",
+                        "void updateInfo()"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int ImageInsightClass = core::RegisterObject()\n"
+            "file_timestamp": 1769415241,
+            "include_path": "assist/image/task/ImageInsight.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/ImageInsight.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageInsight.h": {
-        "classes": {
-            "ImageInsight": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskRequirement_DataValid",
-                    "core::TaskInput_OnModification",
-                    "core::TaskInput_OnTaskValidation"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_imageIn(_init(\"image\",\"Input image data\"))",
-                            "d_resolution(_init(\"resolution\",\"Resolution of the input image (width, height, depth)\"))",
-                            "d_channels(_init(\"channels\",\"Number of channels in the input image\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/Stereo3DEstimation.cpp": {
+            "factory": {
+                "add_task": {
+                    "Stereo3DEstimation": {
+                        "docs": [
+                            "(* The `Stereo3DEstimation` node computes 3D points from corresponding 2D\n   * points in two camera views using their projection matrices. For each\n   * point pair, it iteratively refines the 3D position by projecting between\n   * the two camera rays and averaging the result. The number of iterations\n   * is configurable through a parameter."
                         ]
                     }
-                ],
-                "members": {
-                    "d_channels": {
-                        "type": "core::DataLinkOut<unsigned>"
-                    },
-                    "d_imageIn": {
-                        "type": "core::DataLinkIn<BaseImageData>"
-                    },
-                    "d_resolution": {
-                        "type": "core::DataLinkOut<Vec3u>"
-                    }
-                },
-                "methods": [
-                    "ImageInsight()",
-                    "void on_modification(core::TaskEvent_Modification*) override",
-                    "void on_validation(core::TaskEvent_TaskValidation*) override",
-                    "void updateInfo()"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/Stereo3DEstimation.cpp"
         },
-        "file_timestamp": 1769415241,
-        "include_path": "assist/image/task/ImageInsight.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/Stereo3DEstimation.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/Stereo3DEstimation.h": {
+            "classes": {
                 "Stereo3DEstimation": {
-                    "docs": [
-                        "(* The `Stereo3DEstimation` node computes 3D points from corresponding 2D\n   * points in two camera views using their projection matrices. For each\n   * point pair, it iteratively refines the 3D position by projecting between\n   * the two camera rays and averaging the result. The number of iterations\n   * is configurable through a parameter."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskRequirement_DataValid",
+                        "core::TaskInput_OnModification",
+                        "core::TaskInput_OnTaskValidation"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_pointsA(_init(\"pointsA\",\"2D points from camera A\"))",
+                                "d_pointsB(_init(\"pointsB\",\"2D points from camera B\"))",
+                                "d_cameraAProjection(_init(\"cameraAProjection\",\"Projection matrix of camera A\"))",
+                                "d_cameraBProjection(_init(\"cameraBProjection\",\"Projection matrix of camera B\"))",
+                                "d_3Dpoints(_init(\"3Dpoints\",\"Computed 3D points from stereo correspondence\"))",
+                                "p_iterations(_init((unsigned) 1,\"iterations\",\"Number of refinement iterations\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_3Dpoints": "core::DataLinkOut<std::vector<Vec3d>>",
+                        "d_cameraAProjection": "core::DataLinkIn<ProjectionMatrixData>",
+                        "d_cameraBProjection": "core::DataLinkIn<ProjectionMatrixData>",
+                        "d_pointsA": "core::DataLinkIn<std::vector<Vec2i>>",
+                        "d_pointsB": "core::DataLinkIn<std::vector<Vec2i>>",
+                        "p_iterations": "core::Params<unsigned>"
+                    },
+                    "methods": [
+                        "Stereo3DEstimation()",
+                        "void on_modification(core::TaskEvent_Modification*) override",
+                        "void on_validation(core::TaskEvent_TaskValidation*) override",
+                        "void doDetection()"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int Stereo3DEstimationClass = core::RegisterObject()\n        "
+            "file_timestamp": 1769415241,
+            "include_path": "assist/image/task/Stereo3DEstimation.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/Stereo3DEstimation.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/Stereo3DEstimation.h": {
-        "classes": {
-            "Stereo3DEstimation": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskRequirement_DataValid",
-                    "core::TaskInput_OnModification",
-                    "core::TaskInput_OnTaskValidation"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_pointsA(_init(\"pointsA\",\"2D points from camera A\"))",
-                            "d_pointsB(_init(\"pointsB\",\"2D points from camera B\"))",
-                            "d_cameraAProjection(_init(\"cameraAProjection\",\"Projection matrix of camera A\"))",
-                            "d_cameraBProjection(_init(\"cameraBProjection\",\"Projection matrix of camera B\"))",
-                            "d_3Dpoints(_init(\"3Dpoints\",\"Computed 3D points from stereo correspondence\"))",
-                            "p_iterations(_init((unsigned) 1,\"iterations\",\"Number of refinement iterations\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageSelector.cpp": {
+            "factory": {
+                "add_task": {
+                    "VolumicImageSelector": {
+                        "docs": [
+                            "(* The `VolumicImageSelector` node outputs a single 2D slice from a volumetric\n   * image input based on a user-specified ID. The ID parameter is clamped to the\n   * available slice range and selecting a slice automatically updates the output\n   * image for any modifications, validations, or parameter changes."
                         ]
                     }
-                ],
-                "members": {
-                    "d_3Dpoints": {
-                        "type": "core::DataLinkOut<std::vector<Vec3d>>"
-                    },
-                    "d_cameraAProjection": {
-                        "type": "core::DataLinkIn<ProjectionMatrixData>"
-                    },
-                    "d_cameraBProjection": {
-                        "type": "core::DataLinkIn<ProjectionMatrixData>"
-                    },
-                    "d_pointsA": {
-                        "type": "core::DataLinkIn<std::vector<Vec2i>>"
-                    },
-                    "d_pointsB": {
-                        "type": "core::DataLinkIn<std::vector<Vec2i>>"
-                    },
-                    "p_iterations": {
-                        "type": "core::Params<unsigned>"
-                    }
-                },
-                "methods": [
-                    "Stereo3DEstimation()",
-                    "void on_modification(core::TaskEvent_Modification*) override",
-                    "void on_validation(core::TaskEvent_TaskValidation*) override",
-                    "void doDetection()"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/VolumicImageSelector.cpp"
         },
-        "factory": null,
-        "file_timestamp": 1769415241,
-        "include_path": "assist/image/task/Stereo3DEstimation.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageSelector.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageSelector.h": {
+            "classes": {
                 "VolumicImageSelector": {
-                    "docs": [
-                        "(* The `VolumicImageSelector` node outputs a single 2D slice from a volumetric\n   * image input based on a user-specified ID. The ID parameter is clamped to the\n   * available slice range and selecting a slice automatically updates the output\n   * image for any modifications, validations, or parameter changes."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskRequirement_DataValid",
+                        "core::TaskInput_OnModification",
+                        "core::TaskInput_OnTaskValidation"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "d_imageIn(_init(\"imageIn\",\"Volumic image input\"))",
+                                "d_imageOut(_init(\"imageOut\",\"Selected 2D image output\"))",
+                                "d_id(_init(core::TRange<1,int>(0),\"id\",\"Slice ID to select\"))"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_id": "core::Params<core::TRange<1,int>>",
+                        "d_imageIn": "core::DataLinkIn<BufferImageData>",
+                        "d_imageOut": "core::DataLinkOut<BufferImageData>"
+                    },
+                    "methods": [
+                        "VolumicImageSelector()",
+                        "void on_modification(core::TaskEvent_Modification*) override",
+                        "void on_validation(core::TaskEvent_TaskValidation*) override",
+                        "void selectSlice()"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int VolumicImageSelectorClass = core::RegisterObject()\n"
+            "file_timestamp": 1769415241,
+            "include_path": "assist/image/task/VolumicImageSelector.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/VolumicImageSelector.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageSelector.h": {
-        "classes": {
-            "VolumicImageSelector": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskRequirement_DataValid",
-                    "core::TaskInput_OnModification",
-                    "core::TaskInput_OnTaskValidation"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "d_imageIn(_init(\"imageIn\",\"Volumic image input\"))",
-                            "d_imageOut(_init(\"imageOut\",\"Selected 2D image output\"))",
-                            "d_id(_init(core::TRange<1,int>(0),\"id\",\"Slice ID to select\"))"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageStreamer.cpp": {
+            "factory": {
+                "add_task": {
+                    "VolumicImageStreamer": {
+                        "docs": [
+                            "(* The `VolumicImageStreamer` node extracts 2D slices from a volumetric input\n   * image. It iterates through a configurable range of slice indices, wraps\n   * around when reaching the end, and outputs each slice as a 2D image on\n   * scheduler signals, modification events, or validation triggers."
                         ]
                     }
-                ],
-                "members": {
-                    "d_id": {
-                        "type": "core::Params<core::TRange<1,int>>"
-                    },
-                    "d_imageIn": {
-                        "type": "core::DataLinkIn<BufferImageData>"
-                    },
-                    "d_imageOut": {
-                        "type": "core::DataLinkOut<BufferImageData>"
-                    }
-                },
-                "methods": [
-                    "VolumicImageSelector()",
-                    "void on_modification(core::TaskEvent_Modification*) override",
-                    "void on_validation(core::TaskEvent_TaskValidation*) override",
-                    "void selectSlice()"
-                ],
-                "namespace": "assist::image"
-            }
+                }
+            },
+            "file_timestamp": 1763367894,
+            "include_path": "assist/image/task/VolumicImageStreamer.cpp"
         },
-        "file_timestamp": 1769415241,
-        "include_path": "assist/image/task/VolumicImageSelector.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageStreamer.cpp": {
-        "factory": {
-            "add_task": {
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageStreamer.h": {
+            "classes": {
                 "VolumicImageStreamer": {
-                    "docs": [
-                        "(* The `VolumicImageStreamer` node extracts 2D slices from a volumetric input\n   * image. It iterates through a configurable range of slice indices, wraps\n   * around when reaching the end, and outputs each slice as a 2D image on\n   * scheduler signals, modification events, or validation triggers."
-                    ]
+                    "bases": [
+                        "core::SimpleTaskNode",
+                        "core::TaskRequirement_Connected",
+                        "core::TaskRequirement_DataValid",
+                        "core::TaskInput_OnModification",
+                        "core::TaskInput_OnAnySignal",
+                        "core::TaskInput_OnTaskValidation"
+                    ],
+                    "constructors": [
+                        {
+                            "base_calls": [],
+                            "initializers": [
+                                "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
+                                "d_imageIn(_init(\"imageIn\",\"Volumic image input\"))",
+                                "d_imageOut(_init(\"imageOut\",\"2D image output slice\"))",
+                                "d_id(_init(Vec2u(1,1),\"id\",\"Slice id range\"))",
+                                "m_imageId(1)"
+                            ]
+                        }
+                    ],
+                    "members": {
+                        "d_id": "core::Params<Vec2u>",
+                        "d_imageIn": "core::DataLinkIn<BufferImageData>",
+                        "d_imageOut": "core::DataLinkOut<BufferImageData>",
+                        "m_imageId": "unsigned"
+                    },
+                    "methods": [
+                        "VolumicImageStreamer()",
+                        "void on_modification(core::TaskEvent_Modification*) override",
+                        "void on_any_signal() override",
+                        "void on_validation(core::TaskEvent_TaskValidation*) override",
+                        "void streamSlice()"
+                    ],
+                    "namespace": "assist::image"
                 }
             },
-            "before_call": "int VolumicImageStreamerClass = core::RegisterObject()\n"
+            "file_timestamp": 1770309308,
+            "include_path": "assist/image/task/VolumicImageStreamer.h"
         },
-        "file_timestamp": 1763367894,
-        "include_path": "assist/image/task/VolumicImageStreamer.cpp",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageStreamer.h": {
-        "classes": {
-            "VolumicImageStreamer": {
-                "bases": [
-                    "core::SimpleTaskNode",
-                    "core::TaskRequirement_Connected",
-                    "core::TaskRequirement_DataValid",
-                    "core::TaskInput_OnModification",
-                    "core::TaskInput_OnAnySignal",
-                    "core::TaskInput_OnTaskValidation"
-                ],
-                "constructors": [
-                    {
-                        "base_calls": [],
-                        "initializers": [
-                            "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
-                            "d_imageIn(_init(\"imageIn\",\"Volumic image input\"))",
-                            "d_imageOut(_init(\"imageOut\",\"2D image output slice\"))",
-                            "d_id(_init(Vec2u(1,1),\"id\",\"Slice id range\"))",
-                            "m_imageId(1)"
-                        ]
-                    }
-                ],
-                "members": {
-                    "d_id": {
-                        "type": "core::Params<Vec2u>"
-                    },
-                    "d_imageIn": {
-                        "type": "core::DataLinkIn<BufferImageData>"
-                    },
-                    "d_imageOut": {
-                        "type": "core::DataLinkOut<BufferImageData>"
-                    },
-                    "m_imageId": {
-                        "type": "unsigned"
-                    }
-                },
-                "methods": [
-                    "VolumicImageStreamer()",
-                    "void on_modification(core::TaskEvent_Modification*) override",
-                    "void on_any_signal() override",
-                    "void on_validation(core::TaskEvent_TaskValidation*) override",
-                    "void streamSlice()"
-                ],
-                "namespace": "assist::image"
-            }
-        },
-        "file_timestamp": 1770309308,
-        "include_path": "assist/image/task/VolumicImageStreamer.h",
-        "module": "assist_image"
-    },
-    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/initPlugin.cpp": {
-        "file_timestamp": 1750403866,
-        "include_path": "assist/initPlugin.cpp",
-        "module": "assist_image"
+        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/initPlugin.cpp": {
+            "file_timestamp": 1750403866,
+            "include_path": "assist/initPlugin.cpp"
+        }
     }
 }
