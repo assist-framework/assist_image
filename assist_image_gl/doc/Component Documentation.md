@@ -1,18 +1,18 @@
 <p>This page is generated automatically.</p><p>Here you can find all the components listed in the factory for the plugin <strong>assist_image_gl</strong>.</p>
 
- + \ref ComponentassistimageutilsOpenCV3D2DConverter
-
  + \ref ComponentassistimageutilsProjectionMatrixCamera
 
  + \ref ComponentassistimageutilsProjectionMatrixComposite
+
+ + \ref ComponentassistimageutilsProjectionMatrixToCorners
+
+ + \ref ComponentassistimageutilsOpenCV3D2DConverter
 
  + \ref ComponentassistimageutilsProjectionMatrix2D3DConverter
 
  + \ref ComponentassistimageutilsGLProjectionMatrix
 
  + \ref ComponentassistimagestreamerOpenGlStreamer
-
- + \ref ComponentassistimageutilsProjectionMatrixToCorners
 
  + \ref ComponentassistimageutilsTextureRendering
 
@@ -140,7 +140,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Input 3D positions</li><li><strong>projectionMatrix</strong>: Projection matrix for 3D->2D conversion</li></ul><h3>Output Links:</h3><ul><li><strong>output</strong>: Output 2D pixel positions</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Input 3D positions</li><li><strong>projectionMatrix</strong>: Projection matrix for 3D->2D conversion</li></ul><h3>Output Links:</h3><ul><li><strong>output</strong>: Output 2D pixel positions</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -157,8 +157,8 @@
 <p><strong>Attributes</strong></p>
 <ul>
 <li><b>input</b> : Input 3D positions</li>
-<li><b>projectionMatrix</b> : Projection matrix for 3D->2D conversion</li>
 <li><b>output</b> : Output 2D pixel positions</li>
+<li><b>projectionMatrix</b> : Projection matrix for 3D->2D conversion</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 </ul>
@@ -189,7 +189,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Input 2D positions</li><li><strong>resolution</strong>: Resolution of the image</li><li><strong>corners</strong>: Corners of the image in 3D space</li></ul><h3>Output Links:</h3><ul><li><strong>output</strong>: Output 3D positions</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Input 2D positions</li><li><strong>resolution</strong>: Resolution of the image</li><li><strong>corners</strong>: Corners of the image in 3D space</li></ul><h3>Output Links:</h3><ul><li><strong>output</strong>: Output 3D positions</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -198,7 +198,7 @@
 <ul><li> <strong></strong>: * The `ProjectionMatrix2D3DConverter` component converts 2D pixel positions from
      * an input image into 3D coordinates using the defined image corners and resolution.
      * It outputs a vector of 3D points and reacts to modifications in the input positions,
-     * image resolution, or corner data to update the 3D coordinates dynamically.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input resolution corners output ]</strong>}</li><li><em>TaskRequirement_DataValid</em>: {<strong>[corners ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
+     * image resolution, or corner data to update the 3D coordinates dynamically.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input resolution corners output ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -206,9 +206,9 @@
 <p><strong>Attributes</strong></p>
 <ul>
 <li><b>input</b> : Input 2D positions</li>
+<li><b>output</b> : Output 3D positions</li>
 <li><b>resolution</b> : Resolution of the image</li>
 <li><b>corners</b> : Corners of the image in 3D space</li>
-<li><b>output</b> : Output 3D positions</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 </ul>
@@ -240,7 +240,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>show</strong> (<em>bool</em>): Show the object</li><li><strong>drawzNear</strong> (<em>double</em>): Near clipping plane in OpenGL rendering</li><li><strong>drawzFar</strong> (<em>double</em>): Far clipping plane in OpenGL rendering</li><li><strong>keepRatio</strong> (<em>bool</em>): Maintain image aspect ratio</li></ul><h3>Input Links:</h3><ul><li><strong>projection</strong>: Input projection matrix</li><li><strong>resolution</strong>: Viewport resolution</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>show</strong> (<em>bool</em>): Show the object</li><li><strong>drawzNear</strong> (<em>double</em>): Near clipping plane in OpenGL rendering</li><li><strong>drawzFar</strong> (<em>double</em>): Far clipping plane in OpenGL rendering</li><li><strong>keepRatio</strong> (<em>bool</em>): Maintain image aspect ratio</li></ul><h3>Input Links:</h3><ul><li><strong>projection</strong>: Input projection matrix</li><li><strong>resolution</strong>: Viewport resolution</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -292,7 +292,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>intrinsicMatrix</strong>: Intrinsic matrix of the camera</li><li><strong>extrinsicMatrix</strong>: Extrinsic matrix of the camera</li></ul><h3>Output Links:</h3><ul><li><strong>projectionMatrix</strong>: Computed projection matrix (ModelView)</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>intrinsicMatrix</strong>: Intrinsic matrix of the camera</li><li><strong>extrinsicMatrix</strong>: Extrinsic matrix of the camera</li></ul><h3>Output Links:</h3><ul><li><strong>projectionMatrix</strong>: Computed projection matrix (ModelView)</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -339,7 +339,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>depth</strong> (<em>double</em>): Depth for 3D corner calculation</li><li><strong>drawCamera</strong> (<em>bool</em>): Enable visualization of camera frustum</li></ul><h3>Input Links:</h3><ul><li><strong>projectionMatrix</strong>: Model View matrix (can be generated by OpenCVModelViewComposite)</li><li><strong>resolution</strong>: Resolution of the image</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>depth</strong> (<em>double</em>): Depth for 3D corner calculation</li><li><strong>drawCamera</strong> (<em>bool</em>): Enable visualization of camera frustum</li></ul><h3>Input Links:</h3><ul><li><strong>projectionMatrix</strong>: Model View matrix (can be generated by OpenCVModelViewComposite)</li><li><strong>resolution</strong>: Resolution of the image</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -389,7 +389,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>bgr</strong> (<em>bool</em>): Use BGR channel order for channels 3 and 4</li><li><strong>flipImage</strong> (<em>bool</em>): Flip the image vertically</li></ul><h3>Input Links:</h3><ul><li><strong>inputImage</strong>: Input image to render</li><li><strong>corners</strong>: Corners defining the image position</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>bgr</strong> (<em>bool</em>): Use BGR channel order for channels 3 and 4</li><li><strong>flipImage</strong> (<em>bool</em>): Flip the image vertically</li></ul><h3>Input Links:</h3><ul><li><strong>inputImage</strong>: Input image to render</li><li><strong>corners</strong>: Corners defining the image position</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>

@@ -10,6 +10,12 @@
 
  + Data<\ref DataDataassistimageProjectionMatrixData>
 
+ + \ref ComponentassistimageStereo3DEstimation
+
+ + \ref ComponentassistimageVolumicImageSelector
+
+ + \ref ComponentassistimageVolumicImageStreamer
+
  + \ref ComponentassistimageChangeImageResolution
 
  + \ref ComponentassistimageImageComposite
@@ -21,12 +27,6 @@
  + \ref ComponentassistimageImageFlip
 
  + \ref ComponentassistimageImageInsight
-
- + \ref ComponentassistimageStereo3DEstimation
-
- + \ref ComponentassistimageVolumicImageSelector
-
- + \ref ComponentassistimageVolumicImageStreamer
 
 
 \defgroup Component Component
@@ -51,7 +51,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>image_in</strong>: Input image to be resized</li><li><strong>resolution</strong>: Target resolution for output image</li></ul><h3>Output Links:</h3><ul><li><strong>image_out</strong>: Resized output image</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>image_in</strong>: Input image to be resized</li><li><strong>resolution</strong>: Target resolution for output image</li></ul><h3>Output Links:</h3><ul><li><strong>image_out</strong>: Resized output image</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -101,7 +101,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>number_image_line</strong> (<em>int</em>): Number of images per row in the mosaic</li></ul><h3>Output Links:</h3><ul><li><strong>channels</strong>: Output composite mosaic image</li></ul><h2>Data List Input:</h2><ul><li><strong>image</strong>: List of input images to assemble</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>number_image_line</strong> (<em>int</em>): Number of images per row in the mosaic</li></ul><h3>Input Links:</h3><ul></ul><h3>Output Links:</h3><ul><li><strong>channels</strong>: Output composite mosaic image</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul><li><strong>image</strong>: List of input images to assemble</li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -118,8 +118,8 @@
 <summary><strong>Python Binding</strong></summary>
 <p><strong>Attributes</strong></p>
 <ul>
-<li><b>channels</b> : Output composite mosaic image</li>
 <li><b>image</b> : List of input images to assemble</li>
+<li><b>channels</b> : Output composite mosaic image</li>
 <li><b>name</b> : Name of the component</li>
 <li><b>printLog</b> : Print the log of the component on terminal</li>
 <li><b>number_image_line</b> : Number of images per row in the mosaic</li>
@@ -152,7 +152,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>type</strong> (<em>assist::core::ListOption<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ></em>): Select the output image type</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Input image data to convert</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>type</strong> (<em>assist::core::ListOption<std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > ></em>): Select the output image type</li></ul><h3>Input Links:</h3><ul><li><strong>input</strong>: Input image data to convert</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -162,7 +162,7 @@
    * into another image representation selected by the user. It listens for
    * modifications of the input image, validates that the data is ready, and
    * invokes the proper conversion backend dynamically based on the configured
-   * output type.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input ]</strong>}</li><li><em>TaskRequirement_DataValid</em>: {<strong>[input ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
+   * output type.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[input ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -201,7 +201,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>path</strong> (<em>std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> ></em>): Output image path (PGM/PPM or directory)</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image to export</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>path</strong> (<em>std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> ></em>): Output image path (PGM/PPM or directory)</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image to export</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -248,7 +248,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image to flip vertically</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image to flip vertically</li></ul><h3>Output Links:</h3><ul></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -295,7 +295,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image data</li></ul><h3>Output Links:</h3><ul><li><strong>resolution</strong>: Resolution of the input image (width, height, depth)</li><li><strong>channels</strong>: Number of channels in the input image</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image data</li></ul><h3>Output Links:</h3><ul><li><strong>resolution</strong>: Resolution of the input image (width, height, depth)</li><li><strong>channels</strong>: Number of channels in the input image</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -304,7 +304,7 @@
 <ul><li> <strong></strong>: * The `ImageInsight` node extracts basic metadata from an input image,
    * providing its resolution (width, height, depth) and number of channels.
    * This information can be used downstream for processing or validation
-   * within the task graph.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[image resolution channels ]</strong>}</li><li><em>TaskRequirement_DataValid</em>: {<strong>[image ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
+   * within the task graph.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[image resolution channels ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -345,7 +345,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>iterations</strong> (<em>unsigned int</em>): Number of refinement iterations</li></ul><h3>Input Links:</h3><ul><li><strong>pointsA</strong>: 2D points from camera A</li><li><strong>pointsB</strong>: 2D points from camera B</li><li><strong>cameraAProjection</strong>: Projection matrix of camera A</li><li><strong>cameraBProjection</strong>: Projection matrix of camera B</li></ul><h3>Output Links:</h3><ul><li><strong>3Dpoints</strong>: Computed 3D points from stereo correspondence</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>iterations</strong> (<em>unsigned int</em>): Number of refinement iterations</li></ul><h3>Input Links:</h3><ul><li><strong>pointsA</strong>: 2D points from camera A</li><li><strong>pointsB</strong>: 2D points from camera B</li><li><strong>cameraAProjection</strong>: Projection matrix of camera A</li><li><strong>cameraBProjection</strong>: Projection matrix of camera B</li></ul><h3>Output Links:</h3><ul><li><strong>3Dpoints</strong>: Computed 3D points from stereo correspondence</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -355,7 +355,7 @@
    * points in two camera views using their projection matrices. For each
    * point pair, it iteratively refines the 3D position by projecting between
    * the two camera rays and averaging the result. The number of iterations
-   * is configurable through a parameter.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[pointsA pointsB cameraAProjection cameraBProjection 3Dpoints ]</strong>}</li><li><em>TaskRequirement_DataValid</em>: {<strong>[pointsA pointsB cameraAProjection cameraBProjection ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
+   * is configurable through a parameter.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[pointsA pointsB cameraAProjection cameraBProjection 3Dpoints ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -398,7 +398,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>id</strong> (<em>assist::core::TRange<1, int></em>): Slice ID to select</li></ul><h3>Input Links:</h3><ul><li><strong>imageIn</strong>: Volumic image input</li></ul><h3>Output Links:</h3><ul><li><strong>imageOut</strong>: Selected 2D image output</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>id</strong> (<em>assist::core::TRange<1, int></em>): Slice ID to select</li></ul><h3>Input Links:</h3><ul><li><strong>imageIn</strong>: Volumic image input</li></ul><h3>Output Links:</h3><ul><li><strong>imageOut</strong>: Selected 2D image output</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -407,7 +407,7 @@
 <ul><li> <strong></strong>: * The `VolumicImageSelector` node outputs a single 2D slice from a volumetric
    * image input based on a user-specified ID. The ID parameter is clamped to the
    * available slice range and selecting a slice automatically updates the output
-   * image for any modifications, validations, or parameter changes.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[imageIn imageOut ]</strong>}</li><li><em>TaskRequirement_DataValid</em>: {<strong>[imageIn ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
+   * image for any modifications, validations, or parameter changes.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[imageIn imageOut ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>
@@ -447,7 +447,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>id</strong> (<em>assist::core::Vec<2, unsigned int></em>): Slice id range</li></ul><h3>Input Links:</h3><ul><li><strong>imageIn</strong>: Volumic image input</li></ul><h3>Output Links:</h3><ul><li><strong>imageOut</strong>: 2D image output slice</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>id</strong> (<em>assist::core::Vec<2, unsigned int></em>): Slice id range</li></ul><h3>Input Links:</h3><ul><li><strong>imageIn</strong>: Volumic image input</li></ul><h3>Output Links:</h3><ul><li><strong>imageOut</strong>: 2D image output slice</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>
@@ -456,7 +456,7 @@
 <ul><li> <strong></strong>: * The `VolumicImageStreamer` node extracts 2D slices from a volumetric input
    * image. It iterates through a configurable range of slice indices, wraps
    * around when reaching the end, and outputs each slice as a 2D image on
-   * scheduler signals, modification events, or validation triggers.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[imageIn ]</strong>}</li><li><em>TaskRequirement_DataValid</em>: {<strong>[imageIn ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnAnySignal</em>: {<strong>Input signal executing on OnAnySignal</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
+   * scheduler signals, modification events, or validation triggers.<ul><li><strong>Requirements:</strong><ul><li><em>TaskRequirement_Connected</em>: {<strong>[imageIn ]</strong>}</li></ul></li></ul><ul><li><strong>Input:</strong><ul><li><em>TaskInput_OnModification</em>: {<strong>[]</strong>}</li><li><em>TaskInput_OnAnySignal</em>: {<strong>Input signal executing on OnAnySignal</strong>}</li><li><em>TaskInput_OnTaskValidation</em>: {<strong>TaskInput_OnTaskValidation</strong>}</li></ul></li></ul></li></ul></div>
 </details>
 <hr/>
 <details open>

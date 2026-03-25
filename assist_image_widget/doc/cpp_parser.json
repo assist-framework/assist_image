@@ -1,0 +1,205 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_widget/src/assist/image/widget/ImageClickViewer.cpp": {
+        "factory": {
+            "add": {
+                "ImageClickViewer::ImageClickViewerWidget": {
+                    "docs": [
+                        "ImageClickViewerWidget"
+                    ]
+                }
+            },
+            "add_task": {
+                "ImageClickViewer": {
+                    "docs": [
+                        "(* The `ImageClickViewer` component displays an input image and allows the user\n     * to interactively click points on it. It maintains a list of clicked points,\n     * renders crosses for visual feedback, supports point deletion, and outputs\n     * the clicked points vector. It reacts to modifications in the image or cross\n     * size and updates the display accordingly."
+                    ]
+                }
+            },
+            "before_call": "int ImageClickViewerClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1763367894,
+        "include_path": "assist/image/widget/ImageClickViewer.cpp",
+        "module": "assist_image_widget"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_widget/src/assist/image/widget/ImageClickViewer.h": {
+        "classes": {
+            "ImageClickViewer": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation",
+                    "visual::BaseCustomGUI"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_taskName(_init(\"taskName\",\"task name\"))",
+                            "m_task(std::weak_ptr<ImageClickViewer>())"
+                        ]
+                    },
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_imageIn(_init(\"image\", \"Input image to be displayed\"))",
+                            "d_clickedPoints(_init(\"clickedPoints\", \"Clicked points on the image\"))",
+                            "d_crossSize(_init((unsigned)5, \"crossSize\", \"Size of the cross for points\"))",
+                            "m_open(false)",
+                            "m_init(false)",
+                            "m_deletePoint(false)",
+                            "m_lastImageModifcation(0)",
+                            "m_lastCrossSizeModification(0)",
+                            "m_lastNumberOfPoints(0)"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_clickedPoints": {
+                        "type": "core::DataLinkOut<std::vector<Vec2i>>"
+                    },
+                    "d_crossSize": {
+                        "type": "core::Params<unsigned>"
+                    },
+                    "d_imageIn": {
+                        "type": "core::DataLinkIn<BufferImageData>"
+                    },
+                    "d_taskName": {
+                        "type": "Params<std::string >"
+                    },
+                    "m_crossPoints": {
+                        "type": "std::list<Vec2u>"
+                    },
+                    "m_currImage": {
+                        "type": "image::BufferImageData"
+                    },
+                    "m_deletePoint": {
+                        "type": "bool"
+                    },
+                    "m_image_texture": {
+                        "type": "GLuint"
+                    },
+                    "m_init": {
+                        "type": "bool"
+                    },
+                    "m_lastCrossSizeModification": {
+                        "type": "long"
+                    },
+                    "m_lastImageModifcation": {
+                        "type": "long"
+                    },
+                    "m_lastNumberOfPoints": {
+                        "type": "long"
+                    },
+                    "m_open": {
+                        "type": "bool"
+                    },
+                    "m_task": {
+                        "type": "std::weak_ptr<core::BaseNode>"
+                    }
+                },
+                "methods": [
+                    "ImageClickViewerWidget()",
+                    "~ImageClickViewerWidget()",
+                    "void findTask()",
+                    "void disconnect(std::string name)",
+                    "void parametrize()",
+                    "void draw(assist::visual::MainWindow * ) override",
+                    "ImageClickViewer()",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation *) override",
+                    "void draw()",
+                    "void addCross(image::BufferImageData& in)",
+                    "void drawCross(image::BufferImageData& in, Vec2u Point)",
+                    "void drawPixel(image::BufferImageData& in, Vec2u Point)",
+                    "void addPoint(ImVec2 point)",
+                    "void removeClosest(ImVec2 point)"
+                ],
+                "namespace": "assist::image"
+            },
+            "ImageClickViewerWidget": {
+                "bases": [
+                    "visual::BaseCustomGUI"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_taskName(_init(\"taskName\",\"task name\"))",
+                            "m_task(std::weak_ptr<ImageClickViewer>())"
+                        ]
+                    }
+                ],
+                "internal-class": "ImageClickViewer",
+                "members": {
+                    "d_taskName": {
+                        "type": "Params<std::string >"
+                    },
+                    "m_task": {
+                        "type": "std::weak_ptr<core::BaseNode>"
+                    }
+                },
+                "methods": [
+                    "ImageClickViewerWidget()",
+                    "~ImageClickViewerWidget()",
+                    "void findTask()",
+                    "void disconnect(std::string name)",
+                    "void parametrize()",
+                    "void draw(assist::visual::MainWindow * ) override"
+                ],
+                "namespace": "assist::image"
+            }
+        },
+        "factory": null,
+        "file_timestamp": 1772437437,
+        "include_path": "assist/image/widget/ImageClickViewer.h",
+        "module": "assist_image_widget"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_widget/src/assist/image/widget/ImageDataWidget.cpp": {
+        "factory": null,
+        "file_timestamp": 1760337688,
+        "include_path": "assist/image/widget/ImageDataWidget.cpp",
+        "module": "assist_image_widget"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_widget/src/assist/image/widget/ImageDataWidget.h": {
+        "classes": {
+            "ImageDataWidget": {
+                "bases": [
+                    "visual::TBaseWidgetData<T>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "visual::TBaseWidgetData<T>(d)",
+                            "m_lastNumberOfModification(-1)"
+                        ]
+                    }
+                ],
+                "members": {
+                    "m_image_texture": {
+                        "type": "GLuint"
+                    },
+                    "m_lastNumberOfModification": {
+                        "type": "long"
+                    }
+                },
+                "methods": [
+                    "ImageDataWidget(core::ConnectableData<T> * d)",
+                    "~ImageDataWidget()",
+                    "void update_texture(const T * data)",
+                    "void draw(float width, float height) override"
+                ],
+                "namespace": "assist::image"
+            }
+        },
+        "file_timestamp": 1764842107,
+        "include_path": "assist/image/widget/ImageDataWidget.h",
+        "module": "assist_image_widget"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_widget/src/assist/initPlugin.cpp": {
+        "file_timestamp": 1750403866,
+        "include_path": "assist/initPlugin.cpp",
+        "module": "assist_image_widget"
+    }
+}

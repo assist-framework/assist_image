@@ -26,7 +26,7 @@
 <details open>
 <summary><strong><h3>Parameters & Links</h3></strong></summary>
 <div style='margin-left: 1em'>
-<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>crossSize</strong> (<em>unsigned int</em>): Size of the cross for points</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image to be displayed</li></ul><h3>Output Links:</h3><ul><li><strong>clickedPoints</strong>: Clicked points on the image</li></ul></div>
+<h3>Parameters:</h3><ul><li><strong>name</strong> (<em>assist::core::BaseNode::NodeNameParam</em>): Name of the component</li><li><strong>printLog</strong> (<em>bool</em>): Print the log of the component on terminal</li><li><strong>crossSize</strong> (<em>unsigned int</em>): Size of the cross for points</li></ul><h3>Input Links:</h3><ul><li><strong>image</strong>: Input image to be displayed</li></ul><h3>Output Links:</h3><ul><li><strong>clickedPoints</strong>: Clicked points on the image</li></ul><h3>InOutput Links:</h3><ul></ul><h2>Data List Input:</h2><ul></ul></div>
 </details>
 <hr/>
 <details open>

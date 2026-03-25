@@ -1,0 +1,666 @@
+{
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/streamer/OpenGlStreamer.cpp": {
+        "factory": {
+            "add_task": {
+                "OpenGlStreamer": {
+                    "docs": [
+                        "(* The `OpenGlStreamer` component renders an OpenGL scene to an offscreen framebuffer\n     * and outputs the resulting image as a `BufferImageData`. It allows configuring\n     * the camera, resolution, and near/far planes. Optionally, the image can be vertically\n     * flipped. The task is triggered by a scheduler signal and handles the full\n     * OpenGL context initialization, rendering, and image readback."
+                    ]
+                }
+            },
+            "before_call": "int OpenGlStreamerClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1763367894,
+        "include_path": "assist/image/streamer/OpenGlStreamer.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/streamer/OpenGlStreamer.h": {
+        "classes": {
+            "OpenGlStreamer": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskInput_OnAnySignal"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "core::TaskInput_OnAnySignal(\"scheduler\",\"Signal running the task\")",
+                            "d_resolution(_init(Vec2u(800,600), \"resolution\", \"Resolution of the output image\"))",
+                            "d_cameraId(_init((unsigned)0, \"cameraId\", \"Index of the camera to render\"))",
+                            "d_zNear(_init(1.0, \"zNear\", \"Near plane distance for OpenGL rendering\"))",
+                            "d_zFar(_init(1000.0, \"zFar\", \"Far plane distance for OpenGL rendering\"))",
+                            "d_image(_init(\"image\", \"Rendered image output\"))",
+                            "d_flip(_init(false, \"flip\", \"Flip the output image vertically\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "Pcam": {
+                        "type": "Vector3"
+                    },
+                    "Rcam": {
+                        "type": "Mat3x3d"
+                    },
+                    "cvK": {
+                        "type": "Mat3x3d"
+                    },
+                    "d_cameraId": {
+                        "type": "Params<unsigned>"
+                    },
+                    "d_flip": {
+                        "type": "Params<bool>"
+                    },
+                    "d_image": {
+                        "type": "DataOut<BufferImageData>"
+                    },
+                    "d_resolution": {
+                        "type": "Params<Vec2u>"
+                    },
+                    "d_zFar": {
+                        "type": "Params<double>"
+                    },
+                    "d_zNear": {
+                        "type": "Params<double>"
+                    },
+                    "m_depthrenderbuffer": {
+                        "type": "GLuint"
+                    },
+                    "m_display_flag": {
+                        "type": "gl::VisualFlags"
+                    },
+                    "m_framebuffer": {
+                        "type": "GLuint"
+                    },
+                    "m_initialized": {
+                        "type": "bool"
+                    },
+                    "m_texture": {
+                        "type": "GLuint"
+                    }
+                },
+                "methods": [
+                    "OpenGlStreamer()",
+                    "void on_any_signal() override",
+                    "void initOpenglContext()",
+                    "void draw()"
+                ],
+                "namespace": "assist::image::streamer"
+            }
+        },
+        "file_timestamp": 1772437437,
+        "include_path": "assist/image/streamer/OpenGlStreamer.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/GLProjectionMatrix.cpp": {
+        "factory": {
+            "add_gl": {
+                "GLProjectionMatrix::VisualModel": {
+                    "docs": []
+                }
+            },
+            "add_task": {
+                "GLProjectionMatrix": {
+                    "docs": [
+                        "(* The `GLProjectionMatrix` component captures the current OpenGL viewport\n     * resolution and model-view matrix, storing them as output data. It also\n     * provides a `VisualModel` subclass for visualization, which can compute\n     * the bounding box and draw the projection state in an OpenGL context."
+                    ]
+                }
+            },
+            "before_call": "int GLProjectionMatrixClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1764925574,
+        "include_path": "assist/image/utils/GLProjectionMatrix.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/GLProjectionMatrix.h": {
+        "classes": {
+            "GLProjectionMatrix": {
+                "bases": [
+                    "core::AssistNode",
+                    "assist::gl::VisualModel<GLProjectionMatrix>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "assist::gl::VisualModel<GLProjectionMatrix>(p,parent)"
+                        ]
+                    },
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_resolution(_init(\"resolution\", \"Resolution of the viewport\"))",
+                            "d_projectionMatrix(_init(\"projectionMatrix\", \"Computed projection matrix\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_projectionMatrix": {
+                        "type": "core::DataOut<image::ProjectionMatrixData>"
+                    },
+                    "d_resolution": {
+                        "type": "core::DataOut<Vec2u>"
+                    }
+                },
+                "methods": [
+                    "VisualModel(GLProjectionMatrix * p,BaseVisualModel * parent)",
+                    "void computeBBox(assist::gl::BoundingBox & ) override",
+                    "void draw(gl::VisualFlags *) override",
+                    "GLProjectionMatrix()"
+                ],
+                "namespace": "assist::image::utils"
+            },
+            "VisualModel": {
+                "bases": [
+                    "assist::gl::VisualModel<GLProjectionMatrix>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "assist::gl::VisualModel<GLProjectionMatrix>(p,parent)"
+                        ]
+                    }
+                ],
+                "internal-class": "GLProjectionMatrix",
+                "methods": [
+                    "VisualModel(GLProjectionMatrix * p,BaseVisualModel * parent)",
+                    "void computeBBox(assist::gl::BoundingBox & ) override",
+                    "void draw(gl::VisualFlags *) override"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "file_timestamp": 1767600816,
+        "include_path": "assist/image/utils/GLProjectionMatrix.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix2D3DConverter.cpp": {
+        "factory": {
+            "add_task": {
+                "ProjectionMatrix2D3DConverter": {
+                    "docs": [
+                        "(* The `ProjectionMatrix2D3DConverter` component converts 2D pixel positions from\n     * an input image into 3D coordinates using the defined image corners and resolution.\n     * It outputs a vector of 3D points and reacts to modifications in the input positions,\n     * image resolution, or corner data to update the 3D coordinates dynamically."
+                    ]
+                }
+            },
+            "before_call": "int ProjectionMatrix2D3DConverterClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1763367894,
+        "include_path": "assist/image/utils/ProjectionMatrix2D3DConverter.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix2D3DConverter.h": {
+        "classes": {
+            "ProjectionMatrix2D3DConverter": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskRequirement_DataValid",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_input(_init(\"input\", \"Input 2D positions\"))",
+                            "d_output(_init(\"output\", \"Output 3D positions\"))",
+                            "d_resolution(_init(\"resolution\", \"Resolution of the image\"))",
+                            "d_corners(_init(\"corners\", \"Corners of the image in 3D space\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_corners": {
+                        "type": "core::DataLinkIn<image::CornersData>"
+                    },
+                    "d_input": {
+                        "type": "core::DataLinkIn<std::vector<Vec2i>>"
+                    },
+                    "d_output": {
+                        "type": "core::DataLinkOut<std::vector<Vector3>>"
+                    },
+                    "d_resolution": {
+                        "type": "core::DataLinkIn<Vec2u>"
+                    }
+                },
+                "methods": [
+                    "ProjectionMatrix2D3DConverter()",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation *) override",
+                    "void execute()"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/image/utils/ProjectionMatrix2D3DConverter.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix3D2DConverter.cpp": {
+        "factory": {
+            "add_task": {
+                "OpenCV3D2DConverter": {
+                    "docs": [
+                        "(* The `OpenCV3D2DConverter` component maps 3D positions to 2D pixel coordinates\n     * using an input projection matrix. It takes a vector of 3D points and outputs\n     * the corresponding 2D positions, updating whenever the input points or projection\n     * matrix changes."
+                    ]
+                }
+            },
+            "before_call": "int ProjectionMatrix3D2DConverterClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1763367894,
+        "include_path": "assist/image/utils/ProjectionMatrix3D2DConverter.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix3D2DConverter.h": {
+        "classes": {
+            "OpenCV3D2DConverter": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_input(_init(\"input\", \"Input 3D positions\"))",
+                            "d_output(_init(\"output\", \"Output 2D pixel positions\"))",
+                            "d_projectionMatrix(_init(\"projectionMatrix\", \"Projection matrix for 3D->2D conversion\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_input": {
+                        "type": "core::DataLinkIn<std::vector<Vector3>>"
+                    },
+                    "d_output": {
+                        "type": "core::DataLinkOut<std::vector<Vec2i>>"
+                    },
+                    "d_projectionMatrix": {
+                        "type": "core::DataLinkIn<image::ProjectionMatrixData>"
+                    }
+                },
+                "methods": [
+                    "OpenCV3D2DConverter()",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation *) override",
+                    "void execute()"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/image/utils/ProjectionMatrix3D2DConverter.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixCamera.cpp": {
+        "factory": {
+            "add_task": {
+                "ProjectionMatrixCamera": {
+                    "docs": [
+                        "(* The `ProjectionMatrixCamera` component creates a camera that uses an input\n     * projection matrix and viewport resolution to compute OpenGL model-view\n     * and projection matrices. It supports updating matrices when inputs or\n     * parameters change, maintains aspect ratio, and allows retrieving the\n     * camera position and orientation for rendering purposes."
+                    ]
+                }
+            },
+            "before_call": "int ProjectionMatrixCameraClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1763367894,
+        "include_path": "assist/image/utils/ProjectionMatrixCamera.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixCamera.h": {
+        "classes": {
+            "ProjectionMatrixCamera": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "assist::gl::BaseCamera",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_zNear(_init(1.00, \"drawzNear\", \"Near clipping plane in OpenGL rendering\"))",
+                            "d_zFar(_init(1000.00, \"drawzFar\", \"Far clipping plane in OpenGL rendering\"))",
+                            "d_keepRatio(_init(true, \"keepRatio\", \"Maintain image aspect ratio\"))",
+                            "d_projection(_init(\"projection\", \"Input projection matrix\"))",
+                            "d_resolution(_init(\"resolution\", \"Viewport resolution\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "Pcam": {
+                        "type": "Vector3"
+                    },
+                    "Rcam": {
+                        "type": "Mat3x3d"
+                    },
+                    "cvK": {
+                        "type": "Mat3x3d"
+                    },
+                    "d_keepRatio": {
+                        "type": "core::Params<bool>"
+                    },
+                    "d_projection": {
+                        "type": "core::DataLinkIn<image::ProjectionMatrixData>"
+                    },
+                    "d_resolution": {
+                        "type": "core::DataLinkIn<Vec2u>"
+                    },
+                    "d_zFar": {
+                        "type": "core::Params<double>"
+                    },
+                    "d_zNear": {
+                        "type": "core::Params<double>"
+                    },
+                    "m_projmatrix": {
+                        "type": "Mat4x4"
+                    },
+                    "m_viewmatrix": {
+                        "type": "Mat4x4"
+                    }
+                },
+                "methods": [
+                    "ProjectionMatrixCamera()",
+                    "std::type_info & getTypeInfo() const override",
+                    "char * getName() const override",
+                    "std::string getGlClassName() const",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation *) override",
+                    "void updateOpenGLMatrices()",
+                    "void rebuild_projection_opengl(unsigned w, unsigned h)",
+                    "void rebuild_modelview_opengl()",
+                    "void decompose(const image::ProjectionMatrixData& m)",
+                    "Quat getOrientation() const",
+                    "Vector3 getPosition() const",
+                    "void resetCamera() override",
+                    "void window_size_changed(int, int) override",
+                    "void renderCamera(unsigned, unsigned) override",
+                    "double * getModelViewMatrix()",
+                    "double * getProjectionMatrix()"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "factory": null,
+        "file_timestamp": 1770884102,
+        "include_path": "assist/image/utils/ProjectionMatrixCamera.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixComposite.cpp": {
+        "factory": {
+            "add_task": {
+                "ProjectionMatrixComposite": {
+                    "docs": [
+                        "(* The `ProjectionMatrixComposite` component combines intrinsic and extrinsic camera matrices\n     * to compute the full projection matrix used for 2D-to-3D and 3D-to-2D transformations.\n     * This node outputs a `ProjectionMatrixData` object representing the camera's ModelView transformation."
+                    ]
+                }
+            },
+            "before_call": "int ProjectionMatrixCompositeClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1763367894,
+        "include_path": "assist/image/utils/ProjectionMatrixComposite.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixComposite.h": {
+        "classes": {
+            "ProjectionMatrixComposite": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_intrinsicMatrix(_init(\"intrinsicMatrix\", \"Intrinsic matrix of the camera\"))",
+                            "d_extrinsicMatrix(_init(\"extrinsicMatrix\", \"Extrinsic matrix of the camera\"))",
+                            "d_projectionMatrix(_init(\"projectionMatrix\", \"Computed projection matrix (ModelView)\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_extrinsicMatrix": {
+                        "type": "core::DataLinkIn<image::ExtrinsicMatrixData>"
+                    },
+                    "d_intrinsicMatrix": {
+                        "type": "core::DataLinkIn<image::IntrinsicMatrixData>"
+                    },
+                    "d_projectionMatrix": {
+                        "type": "core::DataLinkOut<image::ProjectionMatrixData>"
+                    }
+                },
+                "methods": [
+                    "ProjectionMatrixComposite()",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation *) override",
+                    "void execute()"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/image/utils/ProjectionMatrixComposite.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixToCorners.cpp": {
+        "factory": {
+            "add_gl": {
+                "ProjectionMatrixToCornersViewer": {
+                    "docs": []
+                }
+            },
+            "add_task": {
+                "ProjectionMatrixToCorners": {
+                    "docs": [
+                        "(* The `ProjectionMatrixToCorners` component calculates the 3D positions of the four corners\n     * of an image given a projection matrix, resolution, and depth. The optional `ProjectionMatrixToCornersViewer`\n     * visualizes the camera frustum and the corner positions for debugging or visualization purposes."
+                    ]
+                }
+            },
+            "before_call": "int ProjectionMatrixToCornersClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1764925836,
+        "include_path": "assist/image/utils/ProjectionMatrixToCorners.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixToCorners.h": {
+        "classes": {
+            "ProjectionMatrixToCorners": {
+                "bases": [
+                    "core::SimpleTaskNode",
+                    "core::TaskRequirement_Connected",
+                    "core::TaskInput_OnModification",
+                    "core::TaskInput_OnTaskValidation"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_depth(_init(1.0, \"depth\", \"Depth for 3D corner calculation\"))",
+                            "d_projectionMatrix(_init(\"projectionMatrix\", \"Model View matrix (can be generated by OpenCVModelViewComposite)\"))",
+                            "d_resolution(_init(\"resolution\", \"Resolution of the image\"))",
+                            "d_corners(_init(\"corners\", \"Computed image corners in 3D\"))",
+                            "d_drawCamera(_init(false, \"drawCamera\", \"Enable visualization of camera frustum\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_corners": {
+                        "type": "core::DataOut<image::CornersData>"
+                    },
+                    "d_depth": {
+                        "type": "core::Params<double>"
+                    },
+                    "d_drawCamera": {
+                        "type": "core::Params<bool>"
+                    },
+                    "d_projectionMatrix": {
+                        "type": "core::DataLinkIn<image::ProjectionMatrixData>"
+                    },
+                    "d_resolution": {
+                        "type": "core::DataLinkIn<Vec2u>"
+                    }
+                },
+                "methods": [
+                    "ProjectionMatrixToCorners()",
+                    "void on_modification(core::TaskEvent_Modification *) override",
+                    "void on_validation(core::TaskEvent_TaskValidation *) override",
+                    "void execute()"
+                ],
+                "namespace": "assist::image::utils"
+            },
+            "ProjectionMatrixToCornersViewer": {
+                "bases": [
+                    "assist::gl::VisualModel<ProjectionMatrixToCorners>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "assist::gl::VisualModel<ProjectionMatrixToCorners>(r,parent)",
+                            "d_activated(_init(true, \"activated\", \"Enable drawing of image corners\"))",
+                            "d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"Color for drawing\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_activated": {
+                        "type": "core::Params<bool>"
+                    },
+                    "d_drawcolor": {
+                        "type": "core::Params<Vector4>"
+                    }
+                },
+                "methods": [
+                    "ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r,BaseVisualModel * parent)",
+                    "void computeBBox(assist::gl::BoundingBox & bbox) override",
+                    "void draw(gl::VisualFlags *) override"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "file_timestamp": 1769415241,
+        "include_path": "assist/image/utils/ProjectionMatrixToCorners.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/TextureRendering.cpp": {
+        "factory": {
+            "add_gl": {
+                "TextureRenderingGL": {
+                    "docs": []
+                }
+            },
+            "add_task": {
+                "TextureRendering": {
+                    "docs": [
+                        "(* The `TextureRendering` component prepares an input image for rendering by\n     * applying corner positioning, optional channel order (BGR), and vertical flipping.\n     * It outputs a texture-ready image for OpenGL visualization. The task reacts\n     * to modifications in input parameters to update the rendered texture."
+                    ]
+                }
+            },
+            "before_call": "int TextureRenderingClass = core::RegisterObject()\n"
+        },
+        "file_timestamp": 1764925589,
+        "include_path": "assist/image/utils/TextureRendering.cpp",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/TextureRendering.h": {
+        "classes": {
+            "TextureRendering": {
+                "bases": [
+                    "core::AssistNode"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "d_inputImage(_init(\"inputImage\", \"Input image to render\"))",
+                            "d_corners(_init(\"corners\", \"Corners defining the image position\"))",
+                            "d_bgr(_init(false, \"bgr\", \"Use BGR channel order for channels 3 and 4\"))",
+                            "d_flipImage(_init(false, \"flipImage\", \"Flip the image vertically\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_bgr": {
+                        "type": "core::Params<bool>"
+                    },
+                    "d_corners": {
+                        "type": "core::DataLinkIn<image::CornersData>"
+                    },
+                    "d_flipImage": {
+                        "type": "core::Params<bool>"
+                    },
+                    "d_inputImage": {
+                        "type": "core::DataLinkIn<BaseImageData>"
+                    }
+                },
+                "methods": [
+                    "TextureRendering()"
+                ],
+                "namespace": "assist::image::utils"
+            },
+            "TextureRenderingGL": {
+                "bases": [
+                    "assist::gl::VisualModel<TextureRendering>"
+                ],
+                "constructors": [
+                    {
+                        "base_calls": [],
+                        "initializers": [
+                            "assist::gl::VisualModel<TextureRendering>(r,parent)",
+                            "d_activated(_init(true, \"activated\", \"If true, draw image on screen\"))",
+                            "d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"this\"))"
+                        ]
+                    }
+                ],
+                "members": {
+                    "d_activated": {
+                        "type": "Params<bool>"
+                    },
+                    "d_drawcolor": {
+                        "type": "Params<Vector4>"
+                    },
+                    "m_channel": {
+                        "type": "unsigned"
+                    },
+                    "m_height": {
+                        "type": "unsigned"
+                    },
+                    "m_nmodifs": {
+                        "type": "unsigned"
+                    },
+                    "m_textureImage": {
+                        "type": "unsigned"
+                    },
+                    "m_width": {
+                        "type": "unsigned"
+                    }
+                },
+                "methods": [
+                    "TextureRenderingGL(TextureRendering * r,BaseVisualModel * parent)",
+                    "~TextureRenderingGL()",
+                    "void computeBBox(assist::gl::BoundingBox & bbox) override",
+                    "bool isDirty()",
+                    "void draw(gl::VisualFlags * ) override",
+                    "void updateTexture()"
+                ],
+                "namespace": "assist::image::utils"
+            }
+        },
+        "file_timestamp": 1769520571,
+        "include_path": "assist/image/utils/TextureRendering.h",
+        "module": "assist_image_gl"
+    },
+    "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/initPlugin.cpp": {
+        "file_timestamp": 1750403866,
+        "include_path": "assist/initPlugin.cpp",
+        "module": "assist_image_gl"
+    }
+}
