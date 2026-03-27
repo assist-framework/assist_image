@@ -2,7 +2,7 @@
     "dependencies": "assist_core",
     "module": "assist_image",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageData.cpp": {
+        "src/assist/image/data/ImageData.cpp": {
             "factory": {
                 "add": {
                     "BufferImageData": {
@@ -22,7 +22,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/data/ImageData.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageData.h": {
+        "src/assist/image/data/ImageData.h": {
             "classes": {
                 "BaseImageData": {
                     "methods": [
@@ -93,11 +93,11 @@
             "file_timestamp": 1753181197,
             "include_path": "assist/image/data/ImageData.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory.cpp": {
+        "src/assist/image/data/ImageFactory.cpp": {
             "file_timestamp": 1750403866,
             "include_path": "assist/image/data/ImageFactory.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageFactory.h": {
+        "src/assist/image/data/ImageFactory.h": {
             "classes": {
                 "BaseCreator": {
                     "internal-class": "FactoryImage",
@@ -177,7 +177,7 @@
             "file_timestamp": 1769523799,
             "include_path": "assist/image/data/ImageFactory.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageTransform.cpp": {
+        "src/assist/image/data/ImageTransform.cpp": {
             "factory": {
                 "add_data": {
                     "ImageTransform": {
@@ -190,7 +190,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/data/ImageTransform.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ImageTransform.h": {
+        "src/assist/image/data/ImageTransform.h": {
             "classes": {
                 "ImageTransform": {
                     "members": {
@@ -212,11 +212,11 @@
             "file_timestamp": 1750403866,
             "include_path": "assist/image/data/ImageTransform.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ProjectionTypes.cpp": {
+        "src/assist/image/data/ProjectionTypes.cpp": {
             "file_timestamp": 1763367894,
             "include_path": "assist/image/data/ProjectionTypes.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/data/ProjectionTypes.h": {
+        "src/assist/image/data/ProjectionTypes.h": {
             "classes": {
                 "CornersData": {
                     "constructors": [
@@ -368,7 +368,7 @@
             "file_timestamp": 1753181197,
             "include_path": "assist/image/data/ProjectionTypes.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ChangeImageResolution.cpp": {
+        "src/assist/image/task/ChangeImageResolution.cpp": {
             "factory": {
                 "add_task": {
                     "ChangeImageResolution": {
@@ -381,7 +381,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/ChangeImageResolution.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ChangeImageResolution.h": {
+        "src/assist/image/task/ChangeImageResolution.h": {
             "classes": {
                 "ChangeImageResolution": {
                     "bases": [
@@ -419,7 +419,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/task/ChangeImageResolution.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageComposite.cpp": {
+        "src/assist/image/task/ImageComposite.cpp": {
             "factory": {
                 "add_task": {
                     "ImageComposite": {
@@ -432,7 +432,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/ImageComposite.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageComposite.h": {
+        "src/assist/image/task/ImageComposite.h": {
             "classes": {
                 "ImageComposite": {
                     "bases": [
@@ -467,7 +467,7 @@
             "file_timestamp": 1770309308,
             "include_path": "assist/image/task/ImageComposite.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageConvertor.cpp": {
+        "src/assist/image/task/ImageConvertor.cpp": {
             "factory": {
                 "add_task": {
                     "ImageConvertor": {
@@ -480,7 +480,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/ImageConvertor.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageConvertor.h": {
+        "src/assist/image/task/ImageConvertor.h": {
             "classes": {
                 "ImageConvertor": {
                     "bases": [
@@ -516,7 +516,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/task/ImageConvertor.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageExport.cpp": {
+        "src/assist/image/task/ImageExport.cpp": {
             "factory": {
                 "add_task": {
                     "ImageExport": {
@@ -529,7 +529,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/ImageExport.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageExport.h": {
+        "src/assist/image/task/ImageExport.h": {
             "classes": {
                 "ImageExport": {
                     "bases": [
@@ -566,7 +566,7 @@
             "file_timestamp": 1770309308,
             "include_path": "assist/image/task/ImageExport.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageFlip.cpp": {
+        "src/assist/image/task/ImageFlip.cpp": {
             "factory": {
                 "add_task": {
                     "ImageFlip": {
@@ -579,7 +579,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/ImageFlip.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageFlip.h": {
+        "src/assist/image/task/ImageFlip.h": {
             "classes": {
                 "ImageFlip": {
                     "bases": [
@@ -611,7 +611,7 @@
             "file_timestamp": 1770309308,
             "include_path": "assist/image/task/ImageFlip.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageInsight.cpp": {
+        "src/assist/image/task/ImageInsight.cpp": {
             "factory": {
                 "add_task": {
                     "ImageInsight": {
@@ -624,7 +624,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/ImageInsight.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/ImageInsight.h": {
+        "src/assist/image/task/ImageInsight.h": {
             "classes": {
                 "ImageInsight": {
                     "bases": [
@@ -661,7 +661,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/task/ImageInsight.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/Stereo3DEstimation.cpp": {
+        "src/assist/image/task/Stereo3DEstimation.cpp": {
             "factory": {
                 "add_task": {
                     "Stereo3DEstimation": {
@@ -674,7 +674,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/Stereo3DEstimation.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/Stereo3DEstimation.h": {
+        "src/assist/image/task/Stereo3DEstimation.h": {
             "classes": {
                 "Stereo3DEstimation": {
                     "bases": [
@@ -717,7 +717,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/task/Stereo3DEstimation.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageSelector.cpp": {
+        "src/assist/image/task/VolumicImageSelector.cpp": {
             "factory": {
                 "add_task": {
                     "VolumicImageSelector": {
@@ -730,7 +730,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/VolumicImageSelector.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageSelector.h": {
+        "src/assist/image/task/VolumicImageSelector.h": {
             "classes": {
                 "VolumicImageSelector": {
                     "bases": [
@@ -767,7 +767,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/task/VolumicImageSelector.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageStreamer.cpp": {
+        "src/assist/image/task/VolumicImageStreamer.cpp": {
             "factory": {
                 "add_task": {
                     "VolumicImageStreamer": {
@@ -780,7 +780,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/task/VolumicImageStreamer.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/image/task/VolumicImageStreamer.h": {
+        "src/assist/image/task/VolumicImageStreamer.h": {
             "classes": {
                 "VolumicImageStreamer": {
                     "bases": [
@@ -822,7 +822,7 @@
             "file_timestamp": 1770309308,
             "include_path": "assist/image/task/VolumicImageStreamer.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image/src/assist/initPlugin.cpp": {
+        "src/assist/initPlugin.cpp": {
             "file_timestamp": 1750403866,
             "include_path": "assist/initPlugin.cpp"
         }

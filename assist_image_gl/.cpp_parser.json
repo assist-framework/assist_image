@@ -2,7 +2,7 @@
     "dependencies": "assist_image;assist_gl",
     "module": "assist_image_gl",
     "sources": {
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/streamer/OpenGlStreamer.cpp": {
+        "src/assist/image/streamer/OpenGlStreamer.cpp": {
             "factory": {
                 "add_task": {
                     "OpenGlStreamer": {
@@ -15,7 +15,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/streamer/OpenGlStreamer.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/streamer/OpenGlStreamer.h": {
+        "src/assist/image/streamer/OpenGlStreamer.h": {
             "classes": {
                 "OpenGlStreamer": {
                     "bases": [
@@ -64,7 +64,7 @@
             "file_timestamp": 1772437437,
             "include_path": "assist/image/streamer/OpenGlStreamer.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/GLProjectionMatrix.cpp": {
+        "src/assist/image/utils/GLProjectionMatrix.cpp": {
             "factory": {
                 "add_gl": {
                     "GLProjectionMatrix::VisualModel": {
@@ -82,7 +82,7 @@
             "file_timestamp": 1764925574,
             "include_path": "assist/image/utils/GLProjectionMatrix.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/GLProjectionMatrix.h": {
+        "src/assist/image/utils/GLProjectionMatrix.h": {
             "classes": {
                 "GLProjectionMatrix": {
                     "bases": [
@@ -140,7 +140,7 @@
             "file_timestamp": 1767600816,
             "include_path": "assist/image/utils/GLProjectionMatrix.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix2D3DConverter.cpp": {
+        "src/assist/image/utils/ProjectionMatrix2D3DConverter.cpp": {
             "factory": {
                 "add_task": {
                     "ProjectionMatrix2D3DConverter": {
@@ -153,7 +153,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/utils/ProjectionMatrix2D3DConverter.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix2D3DConverter.h": {
+        "src/assist/image/utils/ProjectionMatrix2D3DConverter.h": {
             "classes": {
                 "ProjectionMatrix2D3DConverter": {
                     "bases": [
@@ -192,7 +192,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/utils/ProjectionMatrix2D3DConverter.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix3D2DConverter.cpp": {
+        "src/assist/image/utils/ProjectionMatrix3D2DConverter.cpp": {
             "factory": {
                 "add_task": {
                     "OpenCV3D2DConverter": {
@@ -205,7 +205,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/utils/ProjectionMatrix3D2DConverter.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrix3D2DConverter.h": {
+        "src/assist/image/utils/ProjectionMatrix3D2DConverter.h": {
             "classes": {
                 "OpenCV3D2DConverter": {
                     "bases": [
@@ -241,7 +241,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/utils/ProjectionMatrix3D2DConverter.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixCamera.cpp": {
+        "src/assist/image/utils/ProjectionMatrixCamera.cpp": {
             "factory": {
                 "add_task": {
                     "ProjectionMatrixCamera": {
@@ -254,7 +254,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/utils/ProjectionMatrixCamera.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixCamera.h": {
+        "src/assist/image/utils/ProjectionMatrixCamera.h": {
             "classes": {
                 "ProjectionMatrixCamera": {
                     "bases": [
@@ -313,7 +313,7 @@
             "file_timestamp": 1770884102,
             "include_path": "assist/image/utils/ProjectionMatrixCamera.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixComposite.cpp": {
+        "src/assist/image/utils/ProjectionMatrixComposite.cpp": {
             "factory": {
                 "add_task": {
                     "ProjectionMatrixComposite": {
@@ -326,7 +326,7 @@
             "file_timestamp": 1763367894,
             "include_path": "assist/image/utils/ProjectionMatrixComposite.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixComposite.h": {
+        "src/assist/image/utils/ProjectionMatrixComposite.h": {
             "classes": {
                 "ProjectionMatrixComposite": {
                     "bases": [
@@ -362,7 +362,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/utils/ProjectionMatrixComposite.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixToCorners.cpp": {
+        "src/assist/image/utils/ProjectionMatrixToCorners.cpp": {
             "factory": {
                 "add_gl": {
                     "ProjectionMatrixToCornersViewer": {
@@ -380,7 +380,7 @@
             "file_timestamp": 1764925836,
             "include_path": "assist/image/utils/ProjectionMatrixToCorners.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/ProjectionMatrixToCorners.h": {
+        "src/assist/image/utils/ProjectionMatrixToCorners.h": {
             "classes": {
                 "ProjectionMatrixToCorners": {
                     "bases": [
@@ -445,7 +445,7 @@
             "file_timestamp": 1769415241,
             "include_path": "assist/image/utils/ProjectionMatrixToCorners.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/TextureRendering.cpp": {
+        "src/assist/image/utils/TextureRendering.cpp": {
             "factory": {
                 "add_gl": {
                     "TextureRenderingGL": {
@@ -463,7 +463,7 @@
             "file_timestamp": 1764925589,
             "include_path": "assist/image/utils/TextureRendering.cpp"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/image/utils/TextureRendering.h": {
+        "src/assist/image/utils/TextureRendering.h": {
             "classes": {
                 "TextureRendering": {
                     "bases": [
@@ -528,7 +528,7 @@
             "file_timestamp": 1769520571,
             "include_path": "assist/image/utils/TextureRendering.h"
         },
-        "/home/hadrien/travail/Assist-dev/assist/image/assist_image/assist_image_gl/src/assist/initPlugin.cpp": {
+        "src/assist/initPlugin.cpp": {
             "file_timestamp": 1750403866,
             "include_path": "assist/initPlugin.cpp"
         }
