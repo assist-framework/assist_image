@@ -3,8 +3,8 @@
 
 namespace assist::image {
 
-int ImageInsightClass = core::RegisterObject()
-.add_task<ImageInsight>(R"(* The `ImageInsight` node extracts basic metadata from an input image,
+int ImageInsightClass = core::ObjectFactory::RegisterObject()
+.add<ImageInsight>(R"(* The `ImageInsight` node extracts basic metadata from an input image,
    * providing its resolution (width, height, depth) and number of channels.
    * This information can be used downstream for processing or validation
    * within the task graph.)"

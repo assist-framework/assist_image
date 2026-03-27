@@ -4,7 +4,7 @@
 
 namespace assist::image {
 
-int imageWidgets = visual::WidgetFactory::RegisterClass()
-.add_widget<ImageDataWidget<assist::image::BufferImageData> >();
+int imageWidgets = visual::WidgetFactory::RegisterObject()
+.add<ImageDataWidget<assist::image::BufferImageData> >();
 
 }

@@ -3,8 +3,8 @@
 
 namespace assist::image {
 
-int ImageFlipClass = core::RegisterObject()
-.add_task<ImageFlip>(R"(* The `ImageFlip` task vertically flips an input image each time a signal is
+int ImageFlipClass = core::ObjectFactory::RegisterObject()
+.add<ImageFlip>(R"(* The `ImageFlip` task vertically flips an input image each time a signal is
    * received. It mirrors the image along the horizontal axis by reversing the
    * order of scanlines and outputs the resulting flipped `BufferImageData`.)"
 );

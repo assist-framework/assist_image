@@ -3,8 +3,8 @@
 
 namespace assist::image::utils {
 
-int ProjectionMatrixCameraClass = core::RegisterObject()
-.add_task<ProjectionMatrixCamera>(R"(* The `ProjectionMatrixCamera` component creates a camera that uses an input
+int ProjectionMatrixCameraClass = core::ObjectFactory::RegisterObject()
+.add<ProjectionMatrixCamera>(R"(* The `ProjectionMatrixCamera` component creates a camera that uses an input
      * projection matrix and viewport resolution to compute OpenGL model-view
      * and projection matrices. It supports updating matrices when inputs or
      * parameters change, maintains aspect ratio, and allows retrieving the
