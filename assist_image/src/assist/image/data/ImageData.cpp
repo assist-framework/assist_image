@@ -12,8 +12,5 @@ int DataIntClass = core::ObjectFactory::RegisterData()
    * of image bytes while preserving image dimensions and structure, supporting
    * downstream image processing tasks.)");
 
-int BufferImageFactory = image::FactoryImage::RegisterClass()
-.add<BufferImageData>("BufferImageData");
-
 }
 

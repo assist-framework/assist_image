@@ -3,23 +3,30 @@
     "module": "assist_image_widget",
     "sources": {
         "src/assist/image/widget/ImageClickViewer.cpp": {
-            "factory": {
-                "add": {
-                    "ImageClickViewer::ImageClickViewerWidget": {
-                        "docs": [
-                            "ImageClickViewerWidget"
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "ImageClickViewer",
+                            "params": [
+                                "R\"(* The `ImageClickViewer` component displays an input image and allows the user     * to interactively click points on it. It maintains a list of clicked points,     * renders crosses for visual feedback, supports point deletion, and outputs     * the clicked points vector. It reacts to modifications in the image or cross     * size and updates the display accordingly.)\""
+                            ]
+                        }
+                    ]
                 },
-                "add_task": {
-                    "ImageClickViewer": {
-                        "docs": [
-                            "(* The `ImageClickViewer` component displays an input image and allows the user\n     * to interactively click points on it. It maintains a list of clicked points,\n     * renders crosses for visual feedback, supports point deletion, and outputs\n     * the clicked points vector. It reacts to modifications in the image or cross\n     * size and updates the display accordingly."
-                        ]
-                    }
+                "visual::CustomGUIFactory": {
+                    "RegisterClass": [
+                        {
+                            "class": "ImageClickViewerWidget",
+                            "namespace": "ImageClickViewer",
+                            "params": [
+                                "\"ImageClickViewerWidget\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774640444,
             "include_path": "assist/image/widget/ImageClickViewer.cpp"
         },
         "src/assist/image/widget/ImageClickViewer.h": {
@@ -119,11 +126,22 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1772437437,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/widget/ImageClickViewer.h"
         },
         "src/assist/image/widget/ImageDataWidget.cpp": {
-            "file_timestamp": 1760337688,
+            "factories": {
+                "visual::WidgetFactory": {
+                    "RegisterWidget": [
+                        {
+                            "class": "ImageDataWidget",
+                            "params": [],
+                            "template": "assist::image::BufferImageData"
+                        }
+                    ]
+                }
+            },
+            "file_timestamp": 1774702213,
             "include_path": "assist/image/widget/ImageDataWidget.cpp"
         },
         "src/assist/image/widget/ImageDataWidget.h": {
@@ -154,11 +172,11 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1764842107,
+            "file_timestamp": 1764877429,
             "include_path": "assist/image/widget/ImageDataWidget.h"
         },
         "src/assist/initPlugin.cpp": {
-            "file_timestamp": 1750403866,
+            "file_timestamp": 1763160232,
             "include_path": "assist/initPlugin.cpp"
         }
     }

@@ -10,7 +10,7 @@ int ProjectionMatrixToCornersClass = core::ObjectFactory::RegisterObject()
      * visualizes the camera frustum and the corner positions for debugging or visualization purposes.)"
 );
 
-int ProjectionMatrixToCornersViewerClass = assist::gl::VisualFactory::RegisterClass()
+int ProjectionMatrixToCornersViewerClass = assist::gl::VisualFactory::RegisterGL()
 .add<ProjectionMatrixToCornersViewer>();
 
 }

@@ -3,23 +3,19 @@
     "module": "assist_image",
     "sources": {
         "src/assist/image/data/ImageData.cpp": {
-            "factory": {
-                "add": {
-                    "BufferImageData": {
-                        "docs": [
-                            "BufferImageData"
-                        ]
-                    }
-                },
-                "add_data": {
-                    "BufferImageData": {
-                        "docs": [
-                            "(* The `BufferImageData` class represents an image buffer storing pixel data\n   * in memory, supporting 2D and volumetric images. It manages width, height,\n   * number of channels, pixel depth, and volume depth, and provides methods to\n   * resize, copy, and access raw image data. The class enables direct manipulation\n   * of image bytes while preserving image dimensions and structure, supporting\n   * downstream image processing tasks."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterData": [
+                        {
+                            "class": "BufferImageData",
+                            "params": [
+                                "R\"(* The `BufferImageData` class represents an image buffer storing pixel data   * in memory, supporting 2D and volumetric images. It manages width, height,   * number of channels, pixel depth, and volume depth, and provides methods to   * resize, copy, and access raw image data. The class enables direct manipulation   * of image bytes while preserving image dimensions and structure, supporting   * downstream image processing tasks.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774702710,
             "include_path": "assist/image/data/ImageData.cpp"
         },
         "src/assist/image/data/ImageData.h": {
@@ -90,19 +86,15 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1753181197,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/data/ImageData.h"
         },
         "src/assist/image/data/ImageFactory.cpp": {
-            "file_timestamp": 1750403866,
+            "file_timestamp": 1774702700,
             "include_path": "assist/image/data/ImageFactory.cpp"
         },
         "src/assist/image/data/ImageFactory.h": {
             "classes": {
-                "BaseCreator": {
-                    "internal-class": "FactoryImage",
-                    "namespace": "assist::image"
-                },
                 "CopyImageDataToT": {
                     "bases": [
                         "DataImage"
@@ -129,65 +121,30 @@
                     ],
                     "namespace": "assist::image"
                 },
-                "Creator": {
-                    "bases": [
-                        "BaseCreator"
-                    ],
-                    "internal-class": "FactoryImage",
-                    "methods": [
-                        "Creator()",
-                        "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * owner) override"
-                    ],
-                    "namespace": "assist::image"
-                },
                 "DataImage": {
                     "methods": [
                         "void update(const BaseImageData* )"
                     ],
                     "namespace": "assist::image"
-                },
-                "FactoryImage": {
-                    "bases": [
-                        "BaseCreator"
-                    ],
-                    "members": {
-                        "m_creators": "std::map<std::string, std::shared_ptr<BaseCreator> >",
-                        "m_keys": "std::vector<std::string>"
-                    },
-                    "methods": [
-                        "Creator()",
-                        "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * owner) override",
-                        "RegisterClass add(std::string typeName)",
-                        "operator int()",
-                        "DataImage::SPtr createDataToT(std::string ros_type,core::TaskNode * container)",
-                        "std::vector<std::string> &  getRegisteredKeys()",
-                        "FactoryImage()"
-                    ],
-                    "namespace": "assist::image"
-                },
-                "RegisterClass": {
-                    "internal-class": "FactoryImage",
-                    "methods": [
-                        "RegisterClass add(std::string typeName)",
-                        "operator int()"
-                    ],
-                    "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1769523799,
+            "file_timestamp": 1774702661,
             "include_path": "assist/image/data/ImageFactory.h"
         },
         "src/assist/image/data/ImageTransform.cpp": {
-            "factory": {
-                "add_data": {
-                    "ImageTransform": {
-                        "docs": [
-                            "(* The `ImageTransform` class encapsulates a 3D transformation for an image or object,\n   * including translation (position), scaling, and rotation (orientation). It provides\n   * simple getter and setter methods to manipulate or retrieve the position vector,\n   * scale vector, and orientation quaternion, enabling consistent geometric transformations\n   * within a 3D space or image processing pipeline."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterData": [
+                        {
+                            "class": "ImageTransform",
+                            "params": [
+                                "R\"(* The `ImageTransform` class encapsulates a 3D transformation for an image or object,   * including translation (position), scaling, and rotation (orientation). It provides   * simple getter and setter methods to manipulate or retrieve the position vector,   * scale vector, and orientation quaternion, enabling consistent geometric transformations   * within a 3D space or image processing pipeline.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639607,
             "include_path": "assist/image/data/ImageTransform.cpp"
         },
         "src/assist/image/data/ImageTransform.h": {
@@ -209,11 +166,35 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1750403866,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/data/ImageTransform.h"
         },
         "src/assist/image/data/ProjectionTypes.cpp": {
-            "file_timestamp": 1763367894,
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterData": [
+                        {
+                            "class": "IntrinsicMatrixData ",
+                            "params": [
+                                "R\"(* The `IntrinsicMatrixData` class encapsulates the intrinsic parameters of a camera,   * including focal lengths (fx, fy), skew (s), and principal point coordinates (x0, y0),   * along with optional distortion coefficients. It provides constructors from explicit   * parameters or 3×3 matrices, accessor methods, streaming operators, and a method to   * generate the corresponding 3×3 camera matrix, allowing integration with computer   * vision and 3D reconstruction pipelines.)\""
+                            ]
+                        },
+                        {
+                            "class": "CornersData ",
+                            "params": [
+                                "R\"(* The `CornersData` class represents the four corner points of a quadrilateral in 3D space,   * providing constructors from origin and edge vectors or explicit corner points. It offers   * accessors for individual corners, as well as for the X and Y edge vectors, and supports   * streaming operators for serialization and deserialization. This class is useful for   * geometric calculations, planar transformations, and calibration tasks in 3D space.)\""
+                            ]
+                        },
+                        {
+                            "class": "ProjectionMatrixData ",
+                            "params": [
+                                "R\"(* The `ProjectionMatrixData` class encapsulates a 3x4 camera projection matrix, providing   * constructors from 3x4, 4x4, intrinsic/extrinsic matrices, and stream operators for I/O.   * It enables projecting 3D points to 2D image coordinates and back, decomposing the projection   * matrix into intrinsic (K) and extrinsic (R, camera position) components, and generating   * OpenGL-compatible projection and modelview matrices. This class is essential for 3D computer   * vision, camera calibration, and graphics pipelines involving perspective transformations.)\""
+                            ]
+                        }
+                    ]
+                }
+            },
+            "file_timestamp": 1774639691,
             "include_path": "assist/image/data/ProjectionTypes.cpp"
         },
         "src/assist/image/data/ProjectionTypes.h": {
@@ -365,20 +346,23 @@
                     "namespace": "image"
                 }
             },
-            "file_timestamp": 1753181197,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/data/ProjectionTypes.h"
         },
         "src/assist/image/task/ChangeImageResolution.cpp": {
-            "factory": {
-                "add_task": {
-                    "ChangeImageResolution": {
-                        "docs": [
-                            "(* The `ChangeImageResolution` node rescales an input image to a target\n   * resolution using bilinear interpolation. It reacts to modifications or\n   * validation events on the input image or resolution and produces a resized\n   * `BufferImageData` with preserved channel structure."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "ChangeImageResolution",
+                            "params": [
+                                "R\"(* The `ChangeImageResolution` node rescales an input image to a target   * resolution using bilinear interpolation. It reacts to modifications or   * validation events on the input image or resolution and produces a resized   * `BufferImageData` with preserved channel structure.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639641,
             "include_path": "assist/image/task/ChangeImageResolution.cpp"
         },
         "src/assist/image/task/ChangeImageResolution.h": {
@@ -416,20 +400,23 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/ChangeImageResolution.h"
         },
         "src/assist/image/task/ImageComposite.cpp": {
-            "factory": {
-                "add_task": {
-                    "ImageComposite": {
-                        "docs": [
-                            "(* The `ImageComposite` task builds a mosaic image from a list of input images.\n   * Images are arranged in rows according to a user-defined number of images\n   * per line. The node computes the maximal dimensions within each column and\n   * row, allocates a large output buffer, and copies each image into its proper\n   * location to generate a composite grid."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "ImageComposite",
+                            "params": [
+                                "R\"(* The `ImageComposite` task builds a mosaic image from a list of input images.   * Images are arranged in rows according to a user-defined number of images   * per line. The node computes the maximal dimensions within each column and   * row, allocates a large output buffer, and copies each image into its proper   * location to generate a composite grid.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639706,
             "include_path": "assist/image/task/ImageComposite.cpp"
         },
         "src/assist/image/task/ImageComposite.h": {
@@ -464,69 +451,31 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1770309308,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/ImageComposite.h"
         },
         "src/assist/image/task/ImageConvertor.cpp": {
-            "factory": {
-                "add_task": {
-                    "ImageConvertor": {
-                        "docs": [
-                            "(* The `ImageConvertor` component transforms an incoming `BufferImageData`\n   * into another image representation selected by the user. It listens for\n   * modifications of the input image, validates that the data is ready, and\n   * invokes the proper conversion backend dynamically based on the configured\n   * output type."
-                        ]
-                    }
-                }
-            },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774702695,
             "include_path": "assist/image/task/ImageConvertor.cpp"
         },
         "src/assist/image/task/ImageConvertor.h": {
-            "classes": {
-                "ImageConvertor": {
-                    "bases": [
-                        "core::SimpleTaskNode",
-                        "core::TaskRequirement_Connected",
-                        "core::TaskRequirement_DataValid",
-                        "core::TaskInput_OnModification",
-                        "core::TaskInput_OnTaskValidation"
-                    ],
-                    "constructors": [
-                        {
-                            "base_calls": [],
-                            "initializers": [
-                                "d_type(_init(core::ListOption<std::string>(&FactoryImage::getRegisteredKeys()),\"type\",\"Select the output image type\"))",
-                                "d_input(_init(\"input\", \"Input image data to convert\"))",
-                                "m_toImageT(nullptr)"
-                            ]
-                        }
-                    ],
-                    "members": {
-                        "d_input": "core::DataLinkIn<BufferImageData>",
-                        "d_type": "core::Params<core::ListOption<std::string>>",
-                        "m_toImageT": "DataImage::SPtr"
-                    },
-                    "methods": [
-                        "ImageConvertor()",
-                        "void on_modification(core::TaskEvent_Modification*) override",
-                        "void on_validation(core::TaskEvent_TaskValidation*) override"
-                    ],
-                    "namespace": "assist::image"
-                }
-            },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774702691,
             "include_path": "assist/image/task/ImageConvertor.h"
         },
         "src/assist/image/task/ImageExport.cpp": {
-            "factory": {
-                "add_task": {
-                    "ImageExport": {
-                        "docs": [
-                            "(* The `ImageExport` node exports a 2D input image to a specified file path\n   * in PGM (grayscale) or PPM (RGB) format when a scheduler signal is received.\n   * It handles 8-bit single-slice images and ensures the file is saved only\n   * once per unique path to avoid redundant writes."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "ImageExport",
+                            "params": [
+                                "R\"(* The `ImageExport` node exports a 2D input image to a specified file path   * in PGM (grayscale) or PPM (RGB) format when a scheduler signal is received.   * It handles 8-bit single-slice images and ensures the file is saved only   * once per unique path to avoid redundant writes.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639714,
             "include_path": "assist/image/task/ImageExport.cpp"
         },
         "src/assist/image/task/ImageExport.h": {
@@ -563,20 +512,23 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1770309308,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/ImageExport.h"
         },
         "src/assist/image/task/ImageFlip.cpp": {
-            "factory": {
-                "add_task": {
-                    "ImageFlip": {
-                        "docs": [
-                            "(* The `ImageFlip` task vertically flips an input image each time a signal is\n   * received. It mirrors the image along the horizontal axis by reversing the\n   * order of scanlines and outputs the resulting flipped `BufferImageData`."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "ImageFlip",
+                            "params": [
+                                "R\"(* The `ImageFlip` task vertically flips an input image each time a signal is   * received. It mirrors the image along the horizontal axis by reversing the   * order of scanlines and outputs the resulting flipped `BufferImageData`.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639791,
             "include_path": "assist/image/task/ImageFlip.cpp"
         },
         "src/assist/image/task/ImageFlip.h": {
@@ -608,20 +560,23 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1770309308,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/ImageFlip.h"
         },
         "src/assist/image/task/ImageInsight.cpp": {
-            "factory": {
-                "add_task": {
-                    "ImageInsight": {
-                        "docs": [
-                            "(* The `ImageInsight` node extracts basic metadata from an input image,\n   * providing its resolution (width, height, depth) and number of channels.\n   * This information can be used downstream for processing or validation\n   * within the task graph."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "ImageInsight",
+                            "params": [
+                                "R\"(* The `ImageInsight` node extracts basic metadata from an input image,   * providing its resolution (width, height, depth) and number of channels.   * This information can be used downstream for processing or validation   * within the task graph.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639806,
             "include_path": "assist/image/task/ImageInsight.cpp"
         },
         "src/assist/image/task/ImageInsight.h": {
@@ -658,20 +613,23 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/ImageInsight.h"
         },
         "src/assist/image/task/Stereo3DEstimation.cpp": {
-            "factory": {
-                "add_task": {
-                    "Stereo3DEstimation": {
-                        "docs": [
-                            "(* The `Stereo3DEstimation` node computes 3D points from corresponding 2D\n   * points in two camera views using their projection matrices. For each\n   * point pair, it iteratively refines the 3D position by projecting between\n   * the two camera rays and averaging the result. The number of iterations\n   * is configurable through a parameter."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "Stereo3DEstimation",
+                            "params": [
+                                "R\"(* The `Stereo3DEstimation` node computes 3D points from corresponding 2D   * points in two camera views using their projection matrices. For each   * point pair, it iteratively refines the 3D position by projecting between   * the two camera rays and averaging the result. The number of iterations   * is configurable through a parameter.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639987,
             "include_path": "assist/image/task/Stereo3DEstimation.cpp"
         },
         "src/assist/image/task/Stereo3DEstimation.h": {
@@ -714,20 +672,23 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/Stereo3DEstimation.h"
         },
         "src/assist/image/task/VolumicImageSelector.cpp": {
-            "factory": {
-                "add_task": {
-                    "VolumicImageSelector": {
-                        "docs": [
-                            "(* The `VolumicImageSelector` node outputs a single 2D slice from a volumetric\n   * image input based on a user-specified ID. The ID parameter is clamped to the\n   * available slice range and selecting a slice automatically updates the output\n   * image for any modifications, validations, or parameter changes."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "VolumicImageSelector",
+                            "params": [
+                                "R\"(* The `VolumicImageSelector` node outputs a single 2D slice from a volumetric   * image input based on a user-specified ID. The ID parameter is clamped to the   * available slice range and selecting a slice automatically updates the output   * image for any modifications, validations, or parameter changes.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639797,
             "include_path": "assist/image/task/VolumicImageSelector.cpp"
         },
         "src/assist/image/task/VolumicImageSelector.h": {
@@ -764,20 +725,23 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1769415241,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/VolumicImageSelector.h"
         },
         "src/assist/image/task/VolumicImageStreamer.cpp": {
-            "factory": {
-                "add_task": {
-                    "VolumicImageStreamer": {
-                        "docs": [
-                            "(* The `VolumicImageStreamer` node extracts 2D slices from a volumetric input\n   * image. It iterates through a configurable range of slice indices, wraps\n   * around when reaching the end, and outputs each slice as a 2D image on\n   * scheduler signals, modification events, or validation triggers."
-                        ]
-                    }
+            "factories": {
+                "core::ObjectFactory": {
+                    "RegisterObject": [
+                        {
+                            "class": "VolumicImageStreamer",
+                            "params": [
+                                "R\"(* The `VolumicImageStreamer` node extracts 2D slices from a volumetric input   * image. It iterates through a configurable range of slice indices, wraps   * around when reaching the end, and outputs each slice as a 2D image on   * scheduler signals, modification events, or validation triggers.)\""
+                            ]
+                        }
+                    ]
                 }
             },
-            "file_timestamp": 1763367894,
+            "file_timestamp": 1774639817,
             "include_path": "assist/image/task/VolumicImageStreamer.cpp"
         },
         "src/assist/image/task/VolumicImageStreamer.h": {
@@ -819,11 +783,11 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1770309308,
+            "file_timestamp": 1774364897,
             "include_path": "assist/image/task/VolumicImageStreamer.h"
         },
         "src/assist/initPlugin.cpp": {
-            "file_timestamp": 1750403866,
+            "file_timestamp": 1763160232,
             "include_path": "assist/initPlugin.cpp"
         }
     }

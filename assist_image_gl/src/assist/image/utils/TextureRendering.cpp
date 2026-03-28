@@ -11,7 +11,7 @@ int TextureRenderingClass = core::ObjectFactory::RegisterObject()
      * to modifications in input parameters to update the rendered texture.)"
 );
 
-int TextureRenderingGLClass = assist::gl::VisualFactory::RegisterClass()
+int TextureRenderingGLClass = assist::gl::VisualFactory::RegisterGL()
 .add<TextureRenderingGL>();
 
 }
