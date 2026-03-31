@@ -26,7 +26,7 @@
                     ]
                 }
             },
-            "file_timestamp": 1774640444,
+            "file_hash": "46349a53f68df2",
             "include_path": "assist/image/widget/ImageClickViewer.cpp"
         },
         "src/assist/image/widget/ImageClickViewer.h": {
@@ -126,7 +126,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1774364897,
+            "file_hash": "25313f737d21dc31",
             "include_path": "assist/image/widget/ImageClickViewer.h"
         },
         "src/assist/image/widget/ImageDataWidget.cpp": {
@@ -141,7 +141,7 @@
                     ]
                 }
             },
-            "file_timestamp": 1774702213,
+            "file_hash": "3138637c4dda02e0",
             "include_path": "assist/image/widget/ImageDataWidget.cpp"
         },
         "src/assist/image/widget/ImageDataWidget.h": {
@@ -172,11 +172,11 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_timestamp": 1764877429,
+            "file_hash": "6a7a59322420079f",
             "include_path": "assist/image/widget/ImageDataWidget.h"
         },
         "src/assist/initPlugin.cpp": {
-            "file_timestamp": 1763160232,
+            "file_hash": "fcdb94a9dd5bee08",
             "include_path": "assist/initPlugin.cpp"
         }
     }
