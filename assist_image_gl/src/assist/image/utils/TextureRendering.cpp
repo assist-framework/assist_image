@@ -1,6 +1,6 @@
 #include <assist/image/utils/TextureRendering.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 
 namespace assist::image::utils {
 
@@ -11,7 +11,7 @@ int TextureRenderingClass = core::ObjectFactory::RegisterObject()
      * to modifications in input parameters to update the rendered texture.)"
 );
 
-int TextureRenderingGLClass = assist::gl::VisualFactory::RegisterGL()
+int TextureRenderingGLClass = assist::gl::OpenglFactory::RegisterGL()
 .add<TextureRenderingGL>();
 
 }

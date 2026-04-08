@@ -1,6 +1,6 @@
 #include <assist/image/utils/GLProjectionMatrix.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 
 namespace assist::image::utils {
 

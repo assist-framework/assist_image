@@ -1,6 +1,6 @@
 #include <assist/image/utils/ProjectionMatrixToCorners.h>
 #include <assist/core/ObjectFactory.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 
 namespace assist::image::utils {
 
@@ -10,7 +10,7 @@ int ProjectionMatrixToCornersClass = core::ObjectFactory::RegisterObject()
      * visualizes the camera frustum and the corner positions for debugging or visualization purposes.)"
 );
 
-int ProjectionMatrixToCornersViewerClass = assist::gl::VisualFactory::RegisterGL()
+int ProjectionMatrixToCornersViewerClass = assist::gl::OpenglFactory::RegisterGL()
 .add<ProjectionMatrixToCornersViewer>();
 
 }

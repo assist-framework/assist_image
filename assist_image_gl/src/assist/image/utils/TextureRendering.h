@@ -6,7 +6,7 @@
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/gl/visual/VisualModel.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 #include <GL/glew.h>
 #include <GL/gl.h>
 
@@ -36,8 +36,8 @@ public:
     Params<bool> d_activated;
     Params<Vector4> d_drawcolor;
 
-    TextureRenderingGL(TextureRendering * r,BaseVisualModel * parent)
-    : assist::gl::VisualModel<TextureRendering>(r,parent)
+    TextureRenderingGL(TextureRendering * r)
+    : assist::gl::VisualModel<TextureRendering>(r)
     , d_activated(_init(true, "activated", "If true, draw image on screen"))
     , d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
 

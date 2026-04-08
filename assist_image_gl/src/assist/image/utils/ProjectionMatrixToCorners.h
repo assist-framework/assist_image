@@ -8,7 +8,7 @@
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/core/model/tasks/TaskRequirements.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 #include <Eigen/Eigen>
 
 namespace assist::image::utils {
@@ -62,8 +62,8 @@ public:
     core::Params<bool> d_activated;
     core::Params<Vector4> d_drawcolor;
 
-    ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r,BaseVisualModel * parent)
-    : assist::gl::VisualModel<ProjectionMatrixToCorners>(r,parent)
+    ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r)
+    : assist::gl::VisualModel<ProjectionMatrixToCorners>(r)
     , d_activated(_init(true, "activated", "Enable drawing of image corners"))
     , d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "Color for drawing"))
     {}

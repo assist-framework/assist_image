@@ -6,7 +6,7 @@
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/gl/visual/VisualModel.h>
-#include <assist/gl/visual/VisualFactory.h>
+#include <assist/gl/visual/OpenglFactory.h>
 #include <GL/glew.h>
 #include <GL/gl.h>
 
@@ -19,8 +19,8 @@ public:
     class VisualModel : public assist::gl::VisualModel<GLProjectionMatrix> {
     public:
 
-        VisualModel(GLProjectionMatrix * p,BaseVisualModel * parent)
-        : assist::gl::VisualModel<GLProjectionMatrix>(p,parent) {}
+        VisualModel(GLProjectionMatrix * p)
+        : assist::gl::VisualModel<GLProjectionMatrix>(p) {}
 
         void computeBBox(assist::gl::BoundingBox & /*bbox*/) override {}
 
