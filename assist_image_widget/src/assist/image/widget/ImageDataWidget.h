@@ -12,7 +12,7 @@ template <class T>
 class ImageDataWidget : public visual::TBaseWidgetData<T> {
 public:
 
-    ImageDataWidget(core::ConnectableData<T> * d)
+    ImageDataWidget(core::TBaseData<T> * d)
     : visual::TBaseWidgetData<T>(d)
     , m_lastNumberOfModification(-1) {
 		glGenTextures(1, &m_image_texture);
