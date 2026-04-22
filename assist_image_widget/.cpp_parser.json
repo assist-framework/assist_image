@@ -164,7 +164,7 @@
                         "m_lastNumberOfModification": "long"
                     },
                     "methods": [
-                        "ImageDataWidget(core::ConnectableData<T> * d)",
+                        "ImageDataWidget(core::Base * d)",
                         "~ImageDataWidget()",
                         "void update_texture(const T * data)",
                         "void draw(float width, float height) override"
@@ -172,7 +172,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "6a7a59322420079f",
+            "file_hash": "33823400fdd86779",
             "include_path": "assist/image/widget/ImageDataWidget.h"
         },
         "src/assist/initPlugin.cpp": {

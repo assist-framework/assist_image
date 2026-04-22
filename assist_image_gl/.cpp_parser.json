@@ -64,7 +64,7 @@
                     "namespace": "assist::image::streamer"
                 }
             },
-            "file_hash": "6388a3475ae68046",
+            "file_hash": "18e37f67fa4d7f07",
             "include_path": "assist/image/streamer/OpenGlStreamer.h"
         },
         "src/assist/image/utils/GLProjectionMatrix.cpp": {
@@ -80,7 +80,7 @@
                     ]
                 }
             },
-            "file_hash": "6a55e5df70bf64fb",
+            "file_hash": "74342f519710239d",
             "include_path": "assist/image/utils/GLProjectionMatrix.cpp"
         },
         "src/assist/image/utils/GLProjectionMatrix.h": {
@@ -94,7 +94,7 @@
                         {
                             "base_calls": [],
                             "initializers": [
-                                "assist::gl::VisualModel<GLProjectionMatrix>(p,parent)"
+                                "assist::gl::VisualModel<GLProjectionMatrix>(p)"
                             ]
                         },
                         {
@@ -110,7 +110,7 @@
                         "d_resolution": "core::DataOut<Vec2u>"
                     },
                     "methods": [
-                        "VisualModel(GLProjectionMatrix * p,BaseVisualModel * parent)",
+                        "VisualModel(GLProjectionMatrix * p)",
                         "void computeBBox(assist::gl::BoundingBox & ) override",
                         "void draw(gl::VisualFlags *) override",
                         "GLProjectionMatrix()"
@@ -125,20 +125,20 @@
                         {
                             "base_calls": [],
                             "initializers": [
-                                "assist::gl::VisualModel<GLProjectionMatrix>(p,parent)"
+                                "assist::gl::VisualModel<GLProjectionMatrix>(p)"
                             ]
                         }
                     ],
                     "internal-class": "GLProjectionMatrix",
                     "methods": [
-                        "VisualModel(GLProjectionMatrix * p,BaseVisualModel * parent)",
+                        "VisualModel(GLProjectionMatrix * p)",
                         "void computeBBox(assist::gl::BoundingBox & ) override",
                         "void draw(gl::VisualFlags *) override"
                     ],
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "e26056bd3df5af54",
+            "file_hash": "af1eebe62a3b1241",
             "include_path": "assist/image/utils/GLProjectionMatrix.h"
         },
         "src/assist/image/utils/ProjectionMatrix2D3DConverter.cpp": {
@@ -377,7 +377,7 @@
         },
         "src/assist/image/utils/ProjectionMatrixToCorners.cpp": {
             "factories": {
-                "assist::gl::VisualFactory": {
+                "assist::gl::OpenglFactory": {
                     "RegisterGL": [
                         {
                             "class": "ProjectionMatrixToCornersViewer",
@@ -396,7 +396,7 @@
                     ]
                 }
             },
-            "file_hash": "fd4ba6013259bf6e",
+            "file_hash": "933a35d9cd5a43b5",
             "include_path": "assist/image/utils/ProjectionMatrixToCorners.cpp"
         },
         "src/assist/image/utils/ProjectionMatrixToCorners.h": {
@@ -443,7 +443,7 @@
                         {
                             "base_calls": [],
                             "initializers": [
-                                "assist::gl::VisualModel<ProjectionMatrixToCorners>(r,parent)",
+                                "assist::gl::VisualModel<ProjectionMatrixToCorners>(r)",
                                 "d_activated(_init(true, \"activated\", \"Enable drawing of image corners\"))",
                                 "d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"Color for drawing\"))"
                             ]
@@ -454,19 +454,19 @@
                         "d_drawcolor": "core::Params<Vector4>"
                     },
                     "methods": [
-                        "ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r,BaseVisualModel * parent)",
+                        "ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r)",
                         "void computeBBox(assist::gl::BoundingBox & bbox) override",
                         "void draw(gl::VisualFlags *) override"
                     ],
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "81b0a19bcf346801",
+            "file_hash": "107fc0ace2da3d41",
             "include_path": "assist/image/utils/ProjectionMatrixToCorners.h"
         },
         "src/assist/image/utils/TextureRendering.cpp": {
             "factories": {
-                "assist::gl::VisualFactory": {
+                "assist::gl::OpenglFactory": {
                     "RegisterGL": [
                         {
                             "class": "TextureRenderingGL",
@@ -485,7 +485,7 @@
                     ]
                 }
             },
-            "file_hash": "56892a88969a8479",
+            "file_hash": "bfeff4aad2300cfd",
             "include_path": "assist/image/utils/TextureRendering.cpp"
         },
         "src/assist/image/utils/TextureRendering.h": {
@@ -524,7 +524,7 @@
                         {
                             "base_calls": [],
                             "initializers": [
-                                "assist::gl::VisualModel<TextureRendering>(r,parent)",
+                                "assist::gl::VisualModel<TextureRendering>(r)",
                                 "d_activated(_init(true, \"activated\", \"If true, draw image on screen\"))",
                                 "d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"this\"))"
                             ]
@@ -540,7 +540,7 @@
                         "m_width": "unsigned"
                     },
                     "methods": [
-                        "TextureRenderingGL(TextureRendering * r,BaseVisualModel * parent)",
+                        "TextureRenderingGL(TextureRendering * r)",
                         "~TextureRenderingGL()",
                         "void computeBBox(assist::gl::BoundingBox & bbox) override",
                         "bool isDirty()",
@@ -550,7 +550,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "3126df56badedb3e",
+            "file_hash": "52730c8ea28f7239",
             "include_path": "assist/image/utils/TextureRendering.h"
         },
         "src/assist/initPlugin.cpp": {
