@@ -43,7 +43,7 @@ public:
 
     const char* getName() const override { return core::TaskNode::getName(); }
 
-    std::string getGlClassName() const { return "ProjectionMatrixCamera"; }
+    std::string getGlClassName() const override { return "ProjectionMatrixCamera"; }
 
 protected:
     void on_modification(core::TaskEvent_Modification *) override {

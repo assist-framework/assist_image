@@ -94,8 +94,8 @@ public:
         : d_imageIn(_init("image", "Input image to be displayed"))
         , d_clickedPoints(_init("clickedPoints", "Clicked points on the image"))
         , d_crossSize(_init((unsigned)5, "crossSize", "Size of the cross for points"))
-        , m_open(false)
-        , m_init(false)
+//        , m_open(false)
+//        , m_init(false)
         , m_deletePoint(false)
         , m_lastImageModifcation(0)
         , m_lastCrossSizeModification(0)
@@ -196,8 +196,8 @@ public:
     }
 
 private:
-    bool m_open;
-    bool m_init;
+//    bool m_open;
+//    bool m_init;
     bool m_deletePoint;
     GLuint m_image_texture;
     std::list<Vec2u> m_crossPoints;
