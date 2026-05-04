@@ -302,7 +302,7 @@
                         "ProjectionMatrixCamera()",
                         "std::type_info & getTypeInfo() const override",
                         "char * getName() const override",
-                        "std::string getGlClassName() const",
+                        "std::string getGlClassName() const override",
                         "void on_modification(core::TaskEvent_Modification *) override",
                         "void on_validation(core::TaskEvent_TaskValidation *) override",
                         "void updateOpenGLMatrices()",
@@ -320,7 +320,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "dc9c0792cf67a72b",
+            "file_hash": "f97e5982f18ea3fc",
             "include_path": "assist/image/utils/ProjectionMatrixCamera.h"
         },
         "src/assist/image/utils/ProjectionMatrixComposite.cpp": {
@@ -461,7 +461,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "107fc0ace2da3d41",
+            "file_hash": "dd9801f47519977f",
             "include_path": "assist/image/utils/ProjectionMatrixToCorners.h"
         },
         "src/assist/image/utils/TextureRendering.cpp": {
