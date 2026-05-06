@@ -18,11 +18,9 @@ file(GLOB_RECURSE SOURCE_FILES
 find_package(assist_core REQUIRED)
 find_package(assist_imgui REQUIRED)
 find_package(assist_image REQUIRED)
-find_package(glfw3 3.3 REQUIRED)
 
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
-target_link_libraries(${PROJECT_NAME} assist_core assist_imgui assist_image glfw GL GLU GLEW)
-set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
+target_link_libraries(${PROJECT_NAME} assist_core assist_imgui assist_image)
 
 assist_create_autoload(${PROJECT_NAME}
     assist_imgui
