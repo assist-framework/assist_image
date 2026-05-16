@@ -25,10 +25,6 @@ public:
 
     bool empty() const { return buffersize() == 0; }
 
-    friend inline std::istream& operator >> ( std::istream& in, BaseImageData & ) { return in; }
-
-    friend inline std::ostream& operator << (std::ostream& out, const BaseImageData &) { return out; }
-
 };
 
 class BufferImageData : public BaseImageData  {
