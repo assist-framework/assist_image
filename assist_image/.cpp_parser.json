@@ -23,9 +23,7 @@
                 "BaseImageData": {
                     "methods": [
                         "unsigned buffersize() const",
-                        "bool empty() const",
-                        "std::istream & operator >> ( std::istream& in, BaseImageData & )",
-                        "std::ostream & operator << (std::ostream& out, const BaseImageData &)"
+                        "bool empty() const"
                     ],
                     "namespace": "assist::image"
                 },
@@ -86,7 +84,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "9b934c4b146c9a8c",
+            "file_hash": "3271f89e364fc023",
             "include_path": "assist/image/data/ImageData.h"
         },
         "src/assist/image/data/ImageFactory.cpp": {
