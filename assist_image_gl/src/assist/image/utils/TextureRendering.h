@@ -219,6 +219,78 @@ public:
             }
         }
 
+        // GLenum format = GL_RED;
+        // GLenum internalFormat = GL_R8;
+        // GLenum type = GL_UNSIGNED_BYTE;
+
+        // //
+        // // CHANNELS
+        // //
+
+        // switch (image.channels())
+        // {
+        // case 1:
+        //     format = GL_RED;
+        //     break;
+
+        // case 3:
+        //     format = getThis()->d_bgr.getValue() ? GL_BGR : GL_RGB;
+        //     break;
+
+        // case 4:
+        //     format = getThis()->d_bgr.getValue() ? GL_BGRA : GL_RGBA;
+        //     break;
+
+        // default:
+        //     std::cerr << "[TextureRenderingGL] Unsupported channel count: "
+        //               << image.channels() << std::endl;
+        //     return;
+        // }
+
+        // //
+        // // DEPTH / PIXEL TYPE
+        // //
+
+        // switch (image.depth())
+        // {
+        // case 1:
+        //     type = GL_UNSIGNED_BYTE;
+
+        //     if (image.channels() == 1) internalFormat = GL_R8;
+        //     if (image.channels() == 3) internalFormat = GL_RGB8;
+        //     if (image.channels() == 4) internalFormat = GL_RGBA8;
+        //     break;
+
+        // case 4:
+        //     type = GL_FLOAT;
+
+        //     if (image.channels() == 1) internalFormat = GL_R32F;
+        //     if (image.channels() == 3) internalFormat = GL_RGB32F;
+        //     if (image.channels() == 4) internalFormat = GL_RGBA32F;
+        //     break;
+
+        // default:
+        //     std::cerr << "[TextureRenderingGL] Unsupported depth: "
+        //               << image.depth() << std::endl;
+        //     return;
+        // }
+
+        // //
+        // // UPLOAD
+        // //
+
+        // glTexImage2D(
+        //     GL_TEXTURE_2D,
+        //     0,
+        //     internalFormat,
+        //     image.width(),
+        //     image.height(),
+        //     0,
+        //     format,
+        //     type,
+        //     image.data()
+        //     );
+
         glGenerateMipmap(GL_TEXTURE_2D);
 
 //        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
