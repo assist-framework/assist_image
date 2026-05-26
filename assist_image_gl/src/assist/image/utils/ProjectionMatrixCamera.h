@@ -37,10 +37,6 @@ public:
         d_zFar.add_callback(update);
     }
 
-    const std::type_info& getTypeInfo() const override { return typeid(*this); }
-
-//    std::string getClassName() const override { return "ProjectionCamera"; }
-
     const char* getName() const override { return core::TaskNode::getName(); }
 
     std::string getGlClassName() const override { return "ProjectionMatrixCamera"; }
