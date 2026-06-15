@@ -4,7 +4,6 @@
 #include <assist/core/model/Base.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/image/data/ImageData.h>
-#include <assist/core/components/RTScheduler.h>
 
 namespace assist::image {
 

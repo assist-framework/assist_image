@@ -398,7 +398,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "950a7ca9dccee897",
+            "file_hash": "f15e4db41d4f548a",
             "include_path": "assist/image/task/ChangeImageResolution.h"
         },
         "src/assist/image/task/ImageComposite.cpp": {
@@ -449,7 +449,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "3c6643b2594f8c2a",
+            "file_hash": "f6cc4cf6882c0b92",
             "include_path": "assist/image/task/ImageComposite.h"
         },
         "src/assist/image/task/ImageConvertor.cpp": {
@@ -457,7 +457,7 @@
             "include_path": "assist/image/task/ImageConvertor.cpp"
         },
         "src/assist/image/task/ImageConvertor.h": {
-            "file_hash": "c08de1265b2ab629",
+            "file_hash": "4f23ad88b1fad2a8",
             "include_path": "assist/image/task/ImageConvertor.h"
         },
         "src/assist/image/task/ImageExport.cpp": {
@@ -510,7 +510,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "2266c3358b454906",
+            "file_hash": "f027b38133b1c49c",
             "include_path": "assist/image/task/ImageExport.h"
         },
         "src/assist/image/task/ImageFlip.cpp": {
@@ -558,7 +558,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "27df7c9df7af45be",
+            "file_hash": "644271d8c25a89b7",
             "include_path": "assist/image/task/ImageFlip.h"
         },
         "src/assist/image/task/ImageInsight.cpp": {
@@ -781,7 +781,7 @@
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "46fea383c6242e4a",
+            "file_hash": "ed69f3a7ff2226d",
             "include_path": "assist/image/task/VolumicImageStreamer.h"
         },
         "src/assist/initPlugin.cpp": {
