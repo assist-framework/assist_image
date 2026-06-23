@@ -150,21 +150,21 @@
                 "ImageTransform": {
                     "members": {
                         "m_orientation": "Quat",
-                        "m_position": "Vector3",
-                        "m_scale": "Vector3"
+                        "m_position": "Vec3d",
+                        "m_scale": "Vec3d"
                     },
                     "methods": [
-                        "void setPos(const Vector3 & p)",
-                        "void setScale(const Vector3 & s)",
+                        "void setPos(const Vec3d & p)",
+                        "void setScale(const Vec3d & s)",
                         "void setOrientation(const Quat & q)",
-                        "Vector3 getPos() const",
-                        "Vector3 getScale() const",
+                        "Vec3d getPos() const",
+                        "Vec3d getScale() const",
                         "Quat getOrientation() const"
                     ],
                     "namespace": "assist::image"
                 }
             },
-            "file_hash": "1bf994a36e5c4a35",
+            "file_hash": "677937fe568d1ea9",
             "include_path": "assist/image/data/ImageTransform.h"
         },
         "src/assist/image/data/ProjectionTypes.cpp": {
@@ -216,23 +216,23 @@
                         }
                     ],
                     "members": {
-                        "p00": "Vector3",
-                        "p0y": "Vector3",
-                        "px0": "Vector3",
-                        "pxy": "Vector3"
+                        "p00": "Vec3d",
+                        "p0y": "Vec3d",
+                        "px0": "Vec3d",
+                        "pxy": "Vec3d"
                     },
                     "methods": [
                         "CornersData()",
-                        "CornersData(const Vector3 & O,const  Vector3 & X,const Vector3 & Y)",
-                        "CornersData(const Vector3 & _p00,const Vector3 & _px0,const Vector3 & _pxy,const Vector3 & _p0y)",
+                        "CornersData(const Vec3d & O,const  Vec3d & X,const Vec3d & Y)",
+                        "CornersData(const Vec3d & _p00,const Vec3d & _px0,const Vec3d & _pxy,const Vec3d & _p0y)",
                         "std::istream &operator>>(std::istream &in, CornersData &d)",
                         "std::ostream &operator<<(std::ostream &out, const CornersData &d)",
-                        "Vector3 &getP00() const",
-                        "Vector3 &getPX0() const",
-                        "Vector3 &getPXY() const",
-                        "Vector3 &getP0Y() const",
-                        "Vector3 getX() const",
-                        "Vector3 getY() const"
+                        "Vec3d &getP00() const",
+                        "Vec3d &getPX0() const",
+                        "Vec3d &getPXY() const",
+                        "Vec3d &getP0Y() const",
+                        "Vec3d getX() const",
+                        "Vec3d getY() const"
                     ],
                     "namespace": "image"
                 },
@@ -332,19 +332,19 @@
                         "ProjectionMatrixData(const Mat3x4d &M)",
                         "ProjectionMatrixData(const Mat4x4d &P)",
                         "ProjectionMatrixData(const IntrinsicMatrixData &intrinsicMatrix, const ExtrinsicMatrixData &extrinsicMatrix)",
-                        "Vector3 get3DFrom2DPosition(double x, double y, double depth) const",
-                        "Vector2 get2DFrom3DPosition(const Vector3 &p) const",
+                        "Vec3d get3DFrom2DPosition(double x, double y, double depth) const",
+                        "Vec2d get2DFrom3DPosition(const Vec3d &p) const",
                         "Mat3x4d &getMatrix() const",
                         "void decompose(double * MP, double * MM, Vec2u resolution, double zNear = 1.0, double zFar = 1000.0) const",
-                        "void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const",
+                        "void decompose(Vec3d & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const",
                         "void build_opengl_projection_matrix(const Mat3x3d & cvK,double * MP, unsigned width, unsigned height, double znear = 1.0, double zfar = 1000.0,double x0 = 0.0,double y0 = 0.0)",
-                        "void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM)",
+                        "void build_opengl_modelview_matrix(const Vec3d & Pcam, const Mat3x3d & Rcam,double * MM)",
                         "void decompose(double * MP, double * MM, unsigned width, unsigned height, double zNear = 1.0, double zFar = 1000.0) const"
                     ],
                     "namespace": "image"
                 }
             },
-            "file_hash": "663e16b8f3631701",
+            "file_hash": "b82e10ee59add524",
             "include_path": "assist/image/data/ProjectionTypes.h"
         },
         "src/assist/image/task/ChangeImageResolution.cpp": {

@@ -48,8 +48,8 @@ protected:
 
 private:
     void execute() {
-        Vector3 C = d_corners.getValue().getP00();
-        Vector3 X = d_corners.getValue().getX();
+        Vec3d C = d_corners.getValue().getP00();
+        Vec3d X = d_corners.getValue().getX();
         Vector3 Y = d_corners.getValue().getY();
 
         double w = d_resolution.getValue()[0];

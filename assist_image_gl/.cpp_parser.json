@@ -193,7 +193,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "c2be4d3509c20682",
+            "file_hash": "655de82972c8bc9a",
             "include_path": "assist/image/utils/ProjectionMatrix2D3DConverter.h"
         },
         "src/assist/image/utils/ProjectionMatrix3D2DConverter.cpp": {
@@ -444,13 +444,13 @@
                             "initializers": [
                                 "assist::gl::VisualModel<ProjectionMatrixToCorners>(r)",
                                 "d_activated(_init(true, \"activated\", \"Enable drawing of image corners\"))",
-                                "d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"Color for drawing\"))"
+                                "d_drawcolor(_init(Vec4d(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"Color for drawing\"))"
                             ]
                         }
                     ],
                     "members": {
                         "d_activated": "core::Params<bool>",
-                        "d_drawcolor": "core::Params<Vector4>"
+                        "d_drawcolor": "core::Params<Vec4d>"
                     },
                     "methods": [
                         "ProjectionMatrixToCornersViewer(ProjectionMatrixToCorners * r)",
@@ -460,7 +460,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "dd9801f47519977f",
+            "file_hash": "e44c5b9b8f4d32c5",
             "include_path": "assist/image/utils/ProjectionMatrixToCorners.h"
         },
         "src/assist/image/utils/TextureRendering.cpp": {
@@ -525,13 +525,13 @@
                             "initializers": [
                                 "assist::gl::VisualModel<TextureRendering>(r)",
                                 "d_activated(_init(true, \"activated\", \"If true, draw image on screen\"))",
-                                "d_drawcolor(_init(Vector4(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"this\"))"
+                                "d_drawcolor(_init(Vec4d(1.0f, 1.0f, 1.0f, 1.0f), \"drawcolor\", \"this\"))"
                             ]
                         }
                     ],
                     "members": {
                         "d_activated": "Params<bool>",
-                        "d_drawcolor": "Params<Vector4>",
+                        "d_drawcolor": "Params<Vec4d>",
                         "m_channel": "unsigned",
                         "m_height": "unsigned",
                         "m_nmodifs": "unsigned",
@@ -549,7 +549,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "f8c7679f2021d4e9",
+            "file_hash": "ff660ccad85686b8",
             "include_path": "assist/image/utils/TextureRendering.h"
         },
         "src/assist/initPlugin.cpp": {

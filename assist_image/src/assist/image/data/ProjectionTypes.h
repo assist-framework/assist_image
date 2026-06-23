@@ -121,10 +121,10 @@ class CornersData
 public:
     CornersData() {}
 
-    CornersData(const Vector3 & O,const  Vector3 & X,const Vector3 & Y)
+    CornersData(const Vec3d & O,const  Vec3d & X,const Vec3d & Y)
     : CornersData(O,O+X,O+X+Y,O+Y) {}
 
-    CornersData(const Vector3 & _p00,const Vector3 & _px0,const Vector3 & _pxy,const Vector3 & _p0y)
+    CornersData(const Vec3d & _p00,const Vec3d & _px0,const Vec3d & _pxy,const Vec3d & _p0y)
     : p00(_p00)
     , px0(_px0)
     , pxy(_pxy)
@@ -142,20 +142,20 @@ public:
         return out;
     }
 
-    const Vector3 &getP00() const { return p00; }
+    const Vec3d &getP00() const { return p00; }
 
-    const Vector3 &getPX0() const { return px0; }
+    const Vec3d &getPX0() const { return px0; }
 
-    const Vector3 &getPXY() const { return pxy; }
+    const Vec3d &getPXY() const { return pxy; }
 
-    const Vector3 &getP0Y() const { return p0y; }
+    const Vec3d &getP0Y() const { return p0y; }
 
-    const Vector3 getX() const { return px0-p00; }
+    const Vec3d getX() const { return px0-p00; }
 
-    const Vector3 getY() const { return p0y-p00; }
+    const Vec3d getY() const { return p0y-p00; }
 
 private:
-    Vector3 p00, px0, pxy, p0y;
+    Vec3d p00, px0, pxy, p0y;
 };
 
 
@@ -187,14 +187,14 @@ public:
         K = intrinsicMatrix.getCameraMatrix();
 
         Quatd camera_ori = extrinsicMatrix.getOrientation();
-        Vector3 camera_pos = extrinsicMatrix.getCenter();
+        Vec3d camera_pos = extrinsicMatrix.getCenter();
 
-        Quatd Orig = camera_ori;// * Quat(Vector3(0,0,1),M_PI);// *  Quat(Vector3(1,0,0),M_PI);
+        Quatd Orig = camera_ori;// * Quat(Vec3d(0,0,1),M_PI);// *  Quat(Vec3d(1,0,0),M_PI);
         Mat3x3d Rq;
         Orig.toMatrix(Rq);
 
         Mat3x3d C = K * Rq.transposed();
-        Vector3 T = -C * camera_pos;
+        Vec3d T = -C * camera_pos;
 
         Mat3x4d M;
 
@@ -209,10 +209,10 @@ public:
         m_projectionMatrix = M;
     }
 
-    Vector3 get3DFrom2DPosition(double x, double y, double depth) const
+    Vec3d get3DFrom2DPosition(double x, double y, double depth) const
     {
         Mat3x3d C;
-        Vector3 T;
+        Vec3d T;
 
         for (unsigned j = 0; j < 3; j++)
         {
@@ -223,18 +223,18 @@ public:
             T[j] = m_projectionMatrix[j][3];
         }
 
-        if (oneNorm(C) == 0) return Vector3();
+        if (oneNorm(C) == 0) return Vec3d();
 
         Mat3x3d iC;
         if (!iC.invert(C))
             std::cerr << "Error non invertible matrix in ProjectionMatrixData::get3DFrom2DPosition" << std::endl;
 
-        Vector3 camera_pos = -iC * T;
+        Vec3d camera_pos = -iC * T;
 
-        return iC * Vector3(x, y, 1) * depth + camera_pos;
+        return iC * Vec3d(x, y, 1) * depth + camera_pos;
     }
 
-    Vector2 get2DFrom3DPosition(const Vector3 &p) const
+    Vec2d get2DFrom3DPosition(const Vec3d &p) const
     {
         const Mat3x4d &P = m_projectionMatrix;
 
@@ -242,7 +242,7 @@ public:
         double ry = P[1][0] * p[0] + P[1][1] * p[1] + P[1][2] * p[2] + P[1][3];
         double rz = P[2][0] * p[0] + P[2][1] * p[1] + P[2][2] * p[2] + P[2][3];
 
-        return Vector2(rx, ry) * 1.0 / rz;
+        return Vec2d(rx, ry) * 1.0 / rz;
     }
 
     const Mat3x4d &getMatrix() const { return m_projectionMatrix; }
@@ -254,7 +254,7 @@ public:
 
     //These matrices only depends on the projection matrix.
     //It can be stored to keep width/height later
-    void decompose(Vector3 & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const {
+    void decompose(Vec3d & Pcam, Mat3x3d & Rcam,Mat3x3d & K) const {
         const Mat3x4d &M = m_projectionMatrix;
         if (M[0].norm() + M[1].norm() + M[2].norm() == 0.0) return;
 
@@ -331,7 +331,7 @@ public:
 //        cvR.col(2) = cvR.col(0).cross(cvR.col(1));
 
         //Extrinsic
-        Vector3 camera_pos = Vector3(cvT(0, 0), cvT(1, 0), cvT(2, 0)) * 1.0;
+        Vec3d camera_pos = Vec3d(cvT(0, 0), cvT(1, 0), cvT(2, 0)) * 1.0;
 
 //        Mat3x3d R;
         for (unsigned j = 0; j < 3; j++)
@@ -387,7 +387,7 @@ public:
         MP[3*4+3] = 0;
     }
 
-    static void build_opengl_modelview_matrix(const Vector3 & Pcam, const Mat3x3d & Rcam,double * MM) {
+    static void build_opengl_modelview_matrix(const Vec3d & Pcam, const Mat3x3d & Rcam,double * MM) {
         Quat camera_ori;
         camera_ori.fromMatrix(Rcam);
         camera_ori.normalize();
@@ -432,7 +432,7 @@ public:
         if (M[0].norm() + M[1].norm() + M[2].norm() == 0.0) return;
 
         Mat3x3d cvK;
-        Vector3 Pcam;
+        Vec3d Pcam;
         Mat3x3d Rcam;
 
         decompose(Pcam,Rcam,cvK);

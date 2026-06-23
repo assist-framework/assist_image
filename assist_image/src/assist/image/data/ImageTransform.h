@@ -12,21 +12,21 @@ namespace assist::image {
 
     class ImageTransform {
     public:
-        void setPos(const Vector3 & p) { m_position = p; }
+        void setPos(const Vec3d & p) { m_position = p; }
 
-        void setScale(const Vector3 & s) { m_scale = s; }
+        void setScale(const Vec3d & s) { m_scale = s; }
 
         void setOrientation(const Quat & q) { m_orientation = q; }
 
-        Vector3 getPos() const { return m_position; }
+        Vec3d getPos() const { return m_position; }
 
-        Vector3 getScale() const { return m_scale; }
+        Vec3d getScale() const { return m_scale; }
 
         Quat getOrientation() const { return m_orientation; }
 
     private:
-        Vector3 m_position;
-        Vector3 m_scale;
+        Vec3d m_position;
+        Vec3d m_scale;
         Quat m_orientation;
 
 
