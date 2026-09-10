@@ -41,7 +41,7 @@ public:
 
         void findTask()
         {
-            auto task = core::Context::getRootContext()->getTask(d_taskName.getValue());
+            auto task = core::RootContext::getRootContext()->getTask(d_taskName.getValue());
             if(! dynamic_cast<ImageClickViewer*>(task)) {
                 std::cout << "ERROR ImageClickViewerWidget : "<<"no ImageClickViewer task called "<<d_taskName.getValue()<<std::endl;
             }
@@ -58,7 +58,7 @@ public:
         {
             std::vector<std::string> ICVNames;
             ImageClickViewer::SPtr test;
-            for (auto t : core::Context::getRootContext()->getTasks()) {
+            for (auto t : core::RootContext::getRootContext()->getTasks()) {
                 if (auto test = dynamic_cast<ImageClickViewer*>(t)) {
                     ICVNames.push_back(test->getName());
                 }
