@@ -49,7 +49,7 @@ public:
         m_nmodifs = 0;
     }
 
-    virtual ~TextureRenderingGL() {
+    ~TextureRenderingGL() override {
         if (m_textureImage) glDeleteTextures(1, &m_textureImage);
         m_textureImage = 0;
     }

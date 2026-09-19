@@ -540,7 +540,7 @@
                     },
                     "methods": [
                         "TextureRenderingGL(TextureRendering * r)",
-                        "~TextureRenderingGL()",
+                        "~TextureRenderingGL() override",
                         "void computeBBox(assist::gl::BoundingBox & bbox) override",
                         "bool isDirty()",
                         "void draw(gl::VisualFlags * ) override",
@@ -549,7 +549,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "ff660ccad85686b8",
+            "file_hash": "f6cc195881a72ab",
             "include_path": "assist/image/utils/TextureRendering.h"
         },
         "src/assist/initPlugin.cpp": {

@@ -37,7 +37,7 @@ public:
             d_taskName.add_callback([this](){findTask();});
         }
 
-        ~ImageClickViewerWidget() = default;
+        ~ImageClickViewerWidget() override = default;
 
         void findTask()
         {
@@ -77,7 +77,7 @@ public:
                 d_taskName.setValue(ICVNames[selected]);
         }
 
-        virtual void draw(assist::visual::MainWindow * /*mw*/) override
+        void draw(assist::visual::MainWindow * /*mw*/) override
         {
             auto t = m_task.lock();
             if(t) {
