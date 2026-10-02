@@ -160,14 +160,15 @@ public:
 
         if (image.channels() == 1)
         {
+            const bool floating = image.depth() == sizeof(float);
             glTexImage2D(GL_TEXTURE_2D,       // Type of texture
                          0,                   // Pyramid level (for mip-mapping) - 0 is the top level
-                         GL_LUMINANCE,        // Internal colour format to convert to
+                         floating ? GL_R32F : GL_LUMINANCE,
                          image.width(),            // Image width  i.e. 640 for Kinect in standard mode
                          image.height(),            // Image height i.e. 480 for Kinect in standard mode
                          0,                   // Border width in pixels (can either be 1 or 0)
-                         GL_LUMINANCE,        // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
-                         GL_UNSIGNED_BYTE,    // Image data type
+                         floating ? GL_RED : GL_LUMINANCE,
+                         floating ? GL_FLOAT : GL_UNSIGNED_BYTE,
                          image.data());  // The actual image data itself
         }
         else if (image.channels() == 3)
@@ -306,5 +307,4 @@ private:
 };
 
 }
-
 

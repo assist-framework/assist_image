@@ -549,7 +549,7 @@
                     "namespace": "assist::image::utils"
                 }
             },
-            "file_hash": "f6cc195881a72ab",
+            "file_hash": "d829d89be8becb2c",
             "include_path": "assist/image/utils/TextureRendering.h"
         },
         "src/assist/initPlugin.cpp": {
