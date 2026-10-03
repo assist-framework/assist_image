@@ -90,3 +90,27 @@ For open source projects, say how it is licensed.
 
 ## Project status
 If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+
+## Imaging geometry and volume display additions
+
+`TextureRendering` consumes `assist::image::CornersData` directly. Scalar float32 and uint16 inputs can be automatically normalized for display while the original image buffer remains unchanged.
+
+For volumetric images, the storage convention is now documented explicitly as **X = width, Y = height, Z = volumeDepth**. `depth()` remains the historical storage size in bytes per channel; `bytesPerChannel()` and `slices()` are clearer aliases.
+
+Two new components are provided:
+
+- `VolumeOrthogonalSlices`: extracts axial (XY), coronal (XZ), and sagittal (YZ) images simultaneously. `indices = X Y Z` is zero-based.
+- `VolumeRendering`: OpenGL 3D-texture visualization with alpha-composited volume rendering and independently switchable axial/coronal/sagittal cut planes. `origin`, `spacing`, and `rotation` define the volume placement; cut positions are normalized to `[0,1]`.
+
+The legacy `VolumicImageSelector` and `VolumicImageStreamer` remain available for compatibility.
+
+## Zero-copy image views
+
+`BaseImageData` now exposes optional `PixelType`, row-stride and slice-stride
+metadata with backward-compatible defaults. `BufferImageData` keeps its
+historical owned/deep-copy behaviour for constructors, assignment, `resize()`,
+`copyFrom()` and mutable `dataVector()`, and additionally supports explicit
+external read-mostly views through `setExternalView()`.
+
+`TextureRendering` uses the explicit scalar type/stride when available. Existing
+8-bit RGB/RGBA and BGR/BGRA paths are unchanged. Scalar display windowing is performed by the legacy OpenGL pixel-transfer stage during texture upload, so float X-ray/ultrasound buffers can be rendered without a second CPU image copy and without introducing a shader path. A fallback packing copy is used only for exotic row strides that OpenGL cannot express with `GL_UNPACK_ROW_LENGTH`.

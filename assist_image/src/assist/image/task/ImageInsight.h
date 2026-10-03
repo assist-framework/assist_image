@@ -19,8 +19,8 @@ public:
 
     ImageInsight()
         : d_imageIn(_init("image","Input image data"))
-        , d_resolution(_init("resolution","Resolution of the input image (width, height, depth)"))
-        , d_channels(_init("channels","Number of channels in the input image"))
+        , d_resolution(_init("resolution","Image voxel resolution (X=width, Y=height, Z=number of slices)"))
+        , d_channels(_init("channels","Number of channels per voxel/pixel"))
     {
         addRequirementsConnected({&d_imageIn,&d_resolution,&d_channels});
         addRequirementsDataValid({&d_imageIn});
@@ -35,7 +35,7 @@ private:
 
     void updateInfo() {
         const auto & img = d_imageIn.getValue();
-        d_resolution.setValue(Vec3u(img.width(), img.height(), img.depth()));
+        d_resolution.setValue(Vec3u(img.width(), img.height(), img.volumeDepth()));
         d_channels.setValue(img.channels());
     }
 };

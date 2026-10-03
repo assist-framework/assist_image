@@ -1,19 +1,25 @@
 #pragma once
 
 #include <assist/core/model/Base.h>
-#include <assist/core/model/nodes/SimpleTaskNode.h>
-#include <assist/core/model/tasks/TaskRequirements.h>
 #include <assist/image/data/ImageData.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/gl/visual/VisualModel.h>
 #include <assist/gl/visual/OpenglFactory.h>
+
 #include <GL/glew.h>
 #include <GL/gl.h>
 
-#define TEXTURE_UNASSIGNED ((unsigned)-1)
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+#include <limits>
+#include <type_traits>
+#include <vector>
 
 namespace assist::image::utils {
 
+/** Render one 2D ASSIST image on a world-space quadrilateral. */
 class TextureRendering : public core::AssistNode
 {
 public:
@@ -21,290 +27,485 @@ public:
     core::DataLinkIn<image::CornersData> d_corners;
     core::Params<bool> d_bgr;
     core::Params<bool> d_flipImage;
+    core::Params<bool> d_autoNormalizeScalar;
+    core::Params<double> d_windowMin;
+    core::Params<double> d_windowMax;
 
     TextureRendering()
-        : d_inputImage(_init("inputImage", "Input image to render"))
-        , d_corners(_init("corners", "Corners defining the image position"))
-        , d_bgr(_init(false, "bgr", "Use BGR channel order for channels 3 and 4"))
-        , d_flipImage(_init(false, "flipImage", "Flip the image vertically"))
+        : d_inputImage(_init("inputImage", "2D image to render"))
+        , d_corners(_init("corners", "World-space image corners in (00, 10, 11, 01) texture order"))
+        , d_bgr(_init(false, "bgr", "Interpret 3/4-channel byte images as BGR/BGRA"))
+        , d_flipImage(_init(false, "flipImage", "Flip texture coordinates vertically"))
+        , d_autoNormalizeScalar(_init(false, "auto_normalize_scalar", "Normalize scalar images for display; already-normalized [0,1] float images stay on the direct zero-copy upload path"))
+        , d_windowMin(_init(0.0, "window_min", "Scalar display minimum for floating-point images when automatic normalization is disabled"))
+        , d_windowMax(_init(1.0, "window_max", "Scalar display maximum for floating-point images when automatic normalization is disabled"))
     {}
 };
-
 
 class TextureRenderingGL : public assist::gl::VisualModel<TextureRendering> {
 public:
     Params<bool> d_activated;
     Params<Vec4d> d_drawcolor;
 
-    TextureRenderingGL(TextureRendering * r)
-    : assist::gl::VisualModel<TextureRendering>(r)
-    , d_activated(_init(true, "activated", "If true, draw image on screen"))
-    , d_drawcolor(_init(Vec4d(1.0f, 1.0f, 1.0f, 1.0f), "drawcolor", "this"))
-
-    {
-        m_textureImage = 0;
-        m_width = 0;
-        m_height = 0;
-        m_channel = 0;
-        m_nmodifs = 0;
-    }
+    explicit TextureRenderingGL(TextureRendering* r)
+        : assist::gl::VisualModel<TextureRendering>(r)
+        , d_activated(_init(true, "activated", "Draw the image plane"))
+        , d_drawcolor(_init(Vec4d(1.0, 1.0, 1.0, 1.0), "drawcolor", "Texture modulation color and opacity"))
+    {}
 
     ~TextureRenderingGL() override {
-        if (m_textureImage) glDeleteTextures(1, &m_textureImage);
-        m_textureImage = 0;
+        if (m_textureImage)
+            glDeleteTextures(1, &m_textureImage);
     }
 
-    void computeBBox(assist::gl::BoundingBox & bbox) override {
-        if (!d_activated.getValue()) return;
-        if (!getThis()->d_corners.isConnected()) return;
+    void computeBBox(assist::gl::BoundingBox& bbox) override {
+        if (!d_activated.getValue() || !getThis()->d_corners.isConnected())
+            return;
 
-        const Vector3 & C = getThis()->d_corners.getValue().getP00();
-        const Vector3 & X = getThis()->d_corners.getValue().getX();
-        const Vector3 & Y = getThis()->d_corners.getValue().getY();
-
-        bbox.include(C);
-        bbox.include(C+X);
-        bbox.include(C+X+Y);
-        bbox.include(C+Y);
+        const auto& corners = getThis()->d_corners.getValue();
+        bbox.include(corners.getP00());
+        bbox.include(corners.getPX0());
+        bbox.include(corners.getPXY());
+        bbox.include(corners.getP0Y());
     }
 
-    bool isDirty() {
-        const auto & image = getThis()->d_inputImage.getValue();
-        return m_textureImage == 0 ||
-               getThis()->d_inputImage.getNbModification() != m_nmodifs ||
-               image.width() != m_width ||
-               image.height() != m_height ||
-               image.channels() != m_channel;
-    }
+    void draw(gl::VisualFlags*) override {
+        if (!d_activated.getValue())
+            return;
+        if (!getThis()->d_inputImage.isConnected() || !getThis()->d_corners.isConnected())
+            return;
 
-    void draw(gl::VisualFlags * ) override {
-        if (!d_activated.getValue()) return;
-        if (!getThis()->d_inputImage.isConnected()) return;
-        if (!getThis()->d_corners.isConnected()) return;
+        const auto& image = getThis()->d_inputImage.getValue();
+        if (image.volumeDepth() != 1 || image.empty())
+            return;
 
-        const Vector3 & p1 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getP0Y() : getThis()->d_corners.getValue().getP00();
-        const Vector3 & p2 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getP00() : getThis()->d_corners.getValue().getP0Y();
-        const Vector3 & p3 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getPX0() : getThis()->d_corners.getValue().getPXY();
-        const Vector3 & p4 = getThis()->d_flipImage.getValue() ? getThis()->d_corners.getValue().getPXY() : getThis()->d_corners.getValue().getPX0();
+        if (isDirty())
+            updateTexture();
+        if (!m_textureImage)
+            return;
+
+        const auto& corners = getThis()->d_corners.getValue();
+        const Vector3& p1 = getThis()->d_flipImage.getValue() ? corners.getP0Y() : corners.getP00();
+        const Vector3& p2 = getThis()->d_flipImage.getValue() ? corners.getP00() : corners.getP0Y();
+        const Vector3& p3 = getThis()->d_flipImage.getValue() ? corners.getPX0() : corners.getPXY();
+        const Vector3& p4 = getThis()->d_flipImage.getValue() ? corners.getPXY() : corners.getPX0();
 
         glDisable(GL_LIGHTING);
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        glEnable(GL_TEXTURE_2D);
+        glBindTexture(GL_TEXTURE_2D, m_textureImage);
+        glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 
-        // glColor4f(1, 1, 1, 1);
-
-        if (isDirty()) updateTexture();
-
-        if (m_textureImage)
-        {
-            glEnable(GL_BLEND);
-            glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-            glEnable(GL_TEXTURE_2D);
-            glBindTexture(GL_TEXTURE_2D, m_textureImage);
-            glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
-        }
-
-        glColor4f(d_drawcolor.getValue()[0], d_drawcolor.getValue()[1], d_drawcolor.getValue()[2], d_drawcolor.getValue()[3]);
+        const auto color = d_drawcolor.getValue();
+        glColor4f(static_cast<float>(color[0]), static_cast<float>(color[1]),
+                  static_cast<float>(color[2]), static_cast<float>(color[3]));
 
         glBegin(GL_QUADS);
-        glTexCoord2f(0, 0);
-        glVertex3dv(p1.data());
-        glTexCoord2f(0, 1);
-        glVertex3dv(p2.data());
-        glTexCoord2f(1, 1);
-        glVertex3dv(p3.data());
-        glTexCoord2f(1, 0);
-        glVertex3dv(p4.data());
+        glTexCoord2f(0.f, 0.f); glVertex3dv(p1.data());
+        glTexCoord2f(0.f, 1.f); glVertex3dv(p2.data());
+        glTexCoord2f(1.f, 1.f); glVertex3dv(p3.data());
+        glTexCoord2f(1.f, 0.f); glVertex3dv(p4.data());
         glEnd();
 
         glBindTexture(GL_TEXTURE_2D, 0);
         glDisable(GL_TEXTURE_2D);
-        glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+        glColor4f(1.f, 1.f, 1.f, 1.f);
     }
 
+public:
+    // Explicit upload hook used by OpenGL regression tests. Normal rendering
+    // calls the same path lazily from draw().
+    void updateTexture() { updateTextureImpl(); }
 
-    void updateTexture() {
-        const auto & image = getThis()->d_inputImage.getValue();
+private:
+    bool isDirty() const {
+        const auto& image = getThis()->d_inputImage.getValue();
+        return m_textureImage == 0 ||
+               getThis()->d_inputImage.getNbModification() != m_nmodifs ||
+               image.width() != m_width || image.height() != m_height ||
+               image.channels() != m_channels || image.depth() != m_depth ||
+               image.volumeDepth() != m_volumeDepth ||
+               image.pixelType() != m_pixelType ||
+               image.rowStrideBytes() != m_rowStride ||
+               getThis()->d_bgr.getValue() != m_bgr ||
+               getThis()->d_autoNormalizeScalar.getValue() != m_autoNormalize ||
+               getThis()->d_windowMin.getValue() != m_windowMin ||
+               getThis()->d_windowMax.getValue() != m_windowMax;
+    }
+
+    template<class T>
+    bool scalarRange(const BaseImageData& image, double& lo, double& hi) const
+    {
+        const auto* base = image.data();
+        if (!base)
+            return false;
+
+        lo = std::numeric_limits<double>::infinity();
+        hi = -std::numeric_limits<double>::infinity();
+
+        for (unsigned y = 0; y < image.height(); ++y) {
+            const auto* row = reinterpret_cast<const T*>(
+                base + static_cast<std::size_t>(y) * image.rowStrideBytes());
+            for (unsigned x = 0; x < image.width(); ++x) {
+                const double value = static_cast<double>(row[x]);
+                if constexpr (std::is_floating_point_v<T>) {
+                    if (!std::isfinite(value))
+                        continue;
+                }
+                lo = std::min(lo, value);
+                hi = std::max(hi, value);
+            }
+        }
+        return std::isfinite(lo) && std::isfinite(hi);
+    }
+
+    /**
+     * Resolve the scalar display interval in the value domain seen by the
+     * OpenGL pixel-transfer stage. Unsigned integer source values are converted
+     * by OpenGL to [0,1] before RED_SCALE/RED_BIAS are applied, hence the
+     * explicit normalization of their min/max here.
+     */
+    bool scalarDisplayInterval(const BaseImageData& image, double& lo, double& hi) const
+    {
+        bool valid = false;
+        if (getThis()->d_autoNormalizeScalar.getValue()) {
+            switch (image.pixelType()) {
+            case PixelType::UInt8:
+                valid = scalarRange<std::uint8_t>(image, lo, hi);
+                if (valid) { lo /= 255.0; hi /= 255.0; }
+                break;
+            case PixelType::UInt16:
+                valid = scalarRange<std::uint16_t>(image, lo, hi);
+                if (valid) { lo /= 65535.0; hi /= 65535.0; }
+                break;
+            case PixelType::Float32:
+                valid = scalarRange<float>(image, lo, hi);
+                break;
+            case PixelType::Float64:
+                valid = scalarRange<double>(image, lo, hi);
+                break;
+            case PixelType::Unknown:
+                if (image.depth() == sizeof(float))
+                    valid = scalarRange<float>(image, lo, hi);
+                else if (image.depth() == sizeof(std::uint16_t)) {
+                    valid = scalarRange<std::uint16_t>(image, lo, hi);
+                    if (valid) { lo /= 65535.0; hi /= 65535.0; }
+                } else if (image.depth() == 1) {
+                    valid = scalarRange<std::uint8_t>(image, lo, hi);
+                    if (valid) { lo /= 255.0; hi /= 255.0; }
+                }
+                break;
+            default:
+                break;
+            }
+        } else if (image.pixelType() == PixelType::Float32 ||
+                   image.pixelType() == PixelType::Float64 ||
+                   (image.pixelType() == PixelType::Unknown && image.depth() == sizeof(float))) {
+            lo = getThis()->d_windowMin.getValue();
+            hi = getThis()->d_windowMax.getValue();
+            valid = std::isfinite(lo) && std::isfinite(hi) && hi > lo;
+        }
+
+        if (!valid)
+            return false;
+        if (hi <= lo)
+            hi = lo + 1.0;
+        return true;
+    }
+
+    template<class T>
+    const void* normalizeScalarToByte(const BaseImageData& image, double lo, double hi)
+    {
+        if (!std::isfinite(lo) || !std::isfinite(hi) || hi <= lo)
+            return nullptr;
+
+        const auto* base = image.data();
+        if (!base)
+            return nullptr;
+
+        const std::size_t count =
+            static_cast<std::size_t>(image.width()) * image.height();
+        m_scalarStaging.resize(count);
+        const double inv = 1.0 / (hi - lo);
+
+        for (unsigned y = 0; y < image.height(); ++y) {
+            const auto* row = reinterpret_cast<const T*>(
+                base + static_cast<std::size_t>(y) * image.rowStrideBytes());
+            auto* dst = m_scalarStaging.data() +
+                        static_cast<std::size_t>(y) * image.width();
+            for (unsigned x = 0; x < image.width(); ++x) {
+                const double value = static_cast<double>(row[x]);
+                if constexpr (std::is_floating_point_v<T>) {
+                    if (!std::isfinite(value)) {
+                        dst[x] = 0;
+                        continue;
+                    }
+                }
+                const double normalized = std::clamp((value - lo) * inv, 0.0, 1.0);
+                dst[x] = static_cast<std::uint8_t>(std::lround(normalized * 255.0));
+            }
+        }
+
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        return m_scalarStaging.data();
+    }
+
+    bool prepareUnpack(const BaseImageData& image, const void*& upload)
+    {
+        upload = image.data();
+        if (!upload)
+            return false;
+
+        const std::size_t bytesPerPixel =
+            static_cast<std::size_t>(image.channels()) * image.depth();
+        const std::size_t packedRow =
+            static_cast<std::size_t>(image.width()) * bytesPerPixel;
+        const std::size_t stride = image.rowStrideBytes();
+        if (stride < packedRow)
+            return false;
+
+        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+        if (stride == packedRow) {
+            glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+            return true;
+        }
+
+        if (bytesPerPixel != 0 && stride % bytesPerPixel == 0) {
+            glPixelStorei(GL_UNPACK_ROW_LENGTH,
+                          static_cast<GLint>(stride / bytesPerPixel));
+            return true;
+        }
+
+        // Compatibility fallback for an unusual byte stride that cannot be
+        // represented by GL_UNPACK_ROW_LENGTH. Normal cv::Mat strides and
+        // gVXR's packed fluence remain zero-copy on the CPU side.
+        m_byteStaging.resize(packedRow * image.height());
+        const auto* source = image.data();
+        for (unsigned y = 0; y < image.height(); ++y) {
+            std::memcpy(
+                m_byteStaging.data() + static_cast<std::size_t>(y) * packedRow,
+                source + static_cast<std::size_t>(y) * stride,
+                packedRow);
+        }
+        upload = m_byteStaging.data();
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        return true;
+    }
+
+    void updateTextureImpl()
+    {
+        const auto& image = getThis()->d_inputImage.getValue();
         m_nmodifs = getThis()->d_inputImage.getNbModification();
 
-        if (m_width != image.width() ||
-            m_height != image.height() ||
-            m_channel != image.channels()) {
-
-            if (m_textureImage) {
-                glDeleteTextures(1, &m_textureImage);
-                m_textureImage = 0;
-            }
+        const bool shapeChanged = m_width != image.width() || m_height != image.height() ||
+                                  m_channels != image.channels() || m_depth != image.depth() ||
+                                  m_volumeDepth != image.volumeDepth() ||
+                                  m_pixelType != image.pixelType();
+        if (shapeChanged && m_textureImage) {
+            glDeleteTextures(1, &m_textureImage);
+            m_textureImage = 0;
         }
 
         m_width = image.width();
         m_height = image.height();
-        m_channel = image.channels();
-        if (m_width == 0 || m_height == 0 || m_channel == 0) return;
+        m_channels = image.channels();
+        m_depth = image.depth();
+        m_volumeDepth = image.volumeDepth();
+        m_pixelType = image.pixelType();
+        m_rowStride = image.rowStrideBytes();
+        m_bgr = getThis()->d_bgr.getValue();
+        m_autoNormalize = getThis()->d_autoNormalizeScalar.getValue();
+        m_windowMin = getThis()->d_windowMin.getValue();
+        m_windowMax = getThis()->d_windowMax.getValue();
 
+        if (m_width == 0 || m_height == 0 || m_channels == 0 ||
+            m_volumeDepth != 1 || !image.data())
+            return;
 
-        if (m_textureImage == 0) glGenTextures(1, &m_textureImage);
+        if (m_textureImage == 0)
+            glGenTextures(1, &m_textureImage);
+
+        GLint previousUnpackAlignment = 4;
+        GLint previousUnpackRowLength = 0;
+        glGetIntegerv(GL_UNPACK_ALIGNMENT, &previousUnpackAlignment);
+        glGetIntegerv(GL_UNPACK_ROW_LENGTH, &previousUnpackRowLength);
 
         glBindTexture(GL_TEXTURE_2D, m_textureImage);
-
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
 
-        // Set texture clamping method
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP);
-
-        // use fast 4-byte alignment (default anyway) if possible
-        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-
-        // set length of one complete row in data (doesn't need to equal image.cols)
-//        glPixelStorei(GL_UNPACK_ROW_LENGTH, (GLint)(img.step / img.elemSize()));
-
-        if (image.channels() == 1)
-        {
-            const bool floating = image.depth() == sizeof(float);
-            glTexImage2D(GL_TEXTURE_2D,       // Type of texture
-                         0,                   // Pyramid level (for mip-mapping) - 0 is the top level
-                         floating ? GL_R32F : GL_LUMINANCE,
-                         image.width(),            // Image width  i.e. 640 for Kinect in standard mode
-                         image.height(),            // Image height i.e. 480 for Kinect in standard mode
-                         0,                   // Border width in pixels (can either be 1 or 0)
-                         floating ? GL_RED : GL_LUMINANCE,
-                         floating ? GL_FLOAT : GL_UNSIGNED_BYTE,
-                         image.data());  // The actual image data itself
+        const void* upload = nullptr;
+        if (!prepareUnpack(image, upload)) {
+            glPixelStorei(GL_UNPACK_ROW_LENGTH, previousUnpackRowLength);
+            glPixelStorei(GL_UNPACK_ALIGNMENT, previousUnpackAlignment);
+            glBindTexture(GL_TEXTURE_2D, 0);
+            return;
         }
-        else if (image.channels() == 3)
-        {
-            if (getThis()->d_bgr.getValue()) {
-                glTexImage2D(GL_TEXTURE_2D,     // Type of texture
-                             0,                 // Pyramid level (for mip-mapping) - 0 is the top level
-                             GL_RGB,            // Internal colour format to convert to
-                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
-                             0,                 // Border width in pixels (can either be 1 or 0)
-                             GL_BGR,            // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
-                             GL_UNSIGNED_BYTE,  // Image data type
-                             image.data());        // The actual image data itself
-            } else {
-                glTexImage2D(GL_TEXTURE_2D,     // Type of texture
-                             0,                 // Pyramid level (for mip-mapping) - 0 is the top level
-                             GL_RGB,            // Internal colour format to convert to
-                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
-                             0,                 // Border width in pixels (can either be 1 or 0)
-                             GL_RGB,            // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
-                             GL_UNSIGNED_BYTE,  // Image data type
-                             image.data());        // The actual image data itself
+
+        if (m_channels == 1) {
+            GLenum internalFormat = 0;
+            GLenum type = 0;
+
+            // Keep already display-ready scalar buffers on the direct upload
+            // path. In particular, X-ray publishes flat-fielded Float32 values
+            // in [0,1], so no CPU copy is needed for normal rendering.
+            bool needsDisplayConversion = getThis()->d_autoNormalizeScalar.getValue();
+            double lo = 0.0;
+            double hi = 1.0;
+
+            if (!needsDisplayConversion &&
+                (image.pixelType() == PixelType::Float32 ||
+                 image.pixelType() == PixelType::Float64 ||
+                 (image.pixelType() == PixelType::Unknown && m_depth == sizeof(float)))) {
+                lo = getThis()->d_windowMin.getValue();
+                hi = getThis()->d_windowMax.getValue();
+                needsDisplayConversion = !(lo == 0.0 && hi == 1.0);
             }
-        }
-        else if (image.channels() == 4)
-        {
-            if (getThis()->d_bgr.getValue()) {
-                glTexImage2D(GL_TEXTURE_2D,     // Type of texture
-                             0,                 // Pyramid level (for mip-mapping) - 0 is the top level
-                             GL_RGBA,           // Internal colour format to convert to
-                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
-                             0,                 // Border width in pixels (can either be 1 or 0)
-                             GL_BGRA,           // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
-                             GL_UNSIGNED_BYTE,  // Image data type
-                             image.data());        // The actual image data itself
+
+            if (needsDisplayConversion) {
+                if (getThis()->d_autoNormalizeScalar.getValue()) {
+                    if (!scalarDisplayInterval(image, lo, hi)) {
+                        glPixelStorei(GL_UNPACK_ROW_LENGTH, previousUnpackRowLength);
+                        glPixelStorei(GL_UNPACK_ALIGNMENT, previousUnpackAlignment);
+                        glBindTexture(GL_TEXTURE_2D, 0);
+                        return;
+                    }
+                    // scalarDisplayInterval expresses integer auto-ranges in
+                    // normalized OpenGL units. Convert them back to the native
+                    // CPU value domain because the fallback below reads the
+                    // original samples directly.
+                    if (image.pixelType() == PixelType::UInt8) {
+                        lo *= 255.0; hi *= 255.0;
+                    } else if (image.pixelType() == PixelType::UInt16) {
+                        lo *= 65535.0; hi *= 65535.0;
+                    }
+                }
+
+                switch (image.pixelType()) {
+                case PixelType::UInt8:
+                    upload = normalizeScalarToByte<std::uint8_t>(image, lo, hi);
+                    break;
+                case PixelType::UInt16:
+                    upload = normalizeScalarToByte<std::uint16_t>(image, lo, hi);
+                    break;
+                case PixelType::Float32:
+                    upload = normalizeScalarToByte<float>(image, lo, hi);
+                    break;
+                case PixelType::Float64:
+                    upload = normalizeScalarToByte<double>(image, lo, hi);
+                    break;
+                case PixelType::Unknown:
+                    if (m_depth == sizeof(float))
+                        upload = normalizeScalarToByte<float>(image, lo, hi);
+                    else if (m_depth == sizeof(std::uint16_t))
+                        upload = normalizeScalarToByte<std::uint16_t>(image, lo, hi);
+                    else if (m_depth == 1)
+                        upload = normalizeScalarToByte<std::uint8_t>(image, lo, hi);
+                    else
+                        upload = nullptr;
+                    break;
+                default:
+                    upload = nullptr;
+                    break;
+                }
+                internalFormat = GL_R8;
+                type = GL_UNSIGNED_BYTE;
             } else {
-                glTexImage2D(GL_TEXTURE_2D,     // Type of texture
-                             0,                 // Pyramid level (for mip-mapping) - 0 is the top level
-                             GL_RGBA,           // Internal colour format to convert to
-                             image.width(),          // Image width  i.e. 640 for Kinect in standard mode
-                             image.height(),          // Image height i.e. 480 for Kinect in standard mode
-                             0,                 // Border width in pixels (can either be 1 or 0)
-                             GL_RGBA,           // Input image format (i.e. GL_RGB, GL_RGBA, GL_BGR etc.)
-                             GL_UNSIGNED_BYTE,  // Image data type
-                             image.data());        // The actual image data itself
+                switch (image.pixelType()) {
+                case PixelType::UInt8:
+                    internalFormat = GL_R8;
+                    type = GL_UNSIGNED_BYTE;
+                    break;
+                case PixelType::UInt16:
+                    internalFormat = GL_R16;
+                    type = GL_UNSIGNED_SHORT;
+                    break;
+                case PixelType::Float32:
+                    // Float source -> normalized byte texture is a standard
+                    // OpenGL conversion. Values are already in [0,1].
+                    internalFormat = GL_R8;
+                    type = GL_FLOAT;
+                    break;
+                case PixelType::Float64:
+                    // GL_DOUBLE is not a legal glTexImage2D source type in the
+                    // compatibility target used here. Convert only this rare
+                    // path; normal X-ray/US Float32 views remain direct.
+                    upload = normalizeScalarToByte<double>(image, 0.0, 1.0);
+                    internalFormat = GL_R8;
+                    type = GL_UNSIGNED_BYTE;
+                    break;
+                case PixelType::Unknown:
+                    if (m_depth == sizeof(float)) {
+                        internalFormat = GL_R8;
+                        type = GL_FLOAT;
+                    } else if (m_depth == sizeof(std::uint16_t)) {
+                        internalFormat = GL_R16;
+                        type = GL_UNSIGNED_SHORT;
+                    } else if (m_depth == 1) {
+                        internalFormat = GL_R8;
+                        type = GL_UNSIGNED_BYTE;
+                    }
+                    break;
+                default:
+                    break;
+                }
             }
+
+            if (internalFormat == 0 || type == 0 || !upload) {
+                glPixelStorei(GL_UNPACK_ROW_LENGTH, previousUnpackRowLength);
+                glPixelStorei(GL_UNPACK_ALIGNMENT, previousUnpackAlignment);
+                glBindTexture(GL_TEXTURE_2D, 0);
+                glDeleteTextures(1, &m_textureImage);
+                m_textureImage = 0;
+                return;
+            }
+
+            glTexImage2D(GL_TEXTURE_2D, 0, internalFormat,
+                         static_cast<GLsizei>(m_width), static_cast<GLsizei>(m_height), 0,
+                         GL_RED, type, upload);
+
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_R, GL_RED);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_G, GL_RED);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_B, GL_RED);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_A, GL_ONE);
+        } else if (m_depth == 1 && (m_channels == 3 || m_channels == 4)) {
+            // Historical OpenCV/RGB/BGR byte-image path: unchanged.
+            const GLenum format = m_channels == 3
+                                      ? (getThis()->d_bgr.getValue() ? GL_BGR : GL_RGB)
+                                      : (getThis()->d_bgr.getValue() ? GL_BGRA : GL_RGBA);
+            const GLenum internalFormat = m_channels == 3 ? GL_RGB8 : GL_RGBA8;
+            glTexImage2D(GL_TEXTURE_2D, 0, internalFormat,
+                         static_cast<GLsizei>(m_width), static_cast<GLsizei>(m_height), 0,
+                         format, GL_UNSIGNED_BYTE, upload);
+        } else {
+            glBindTexture(GL_TEXTURE_2D, 0);
+            glDeleteTextures(1, &m_textureImage);
+            m_textureImage = 0;
         }
 
-        // GLenum format = GL_RED;
-        // GLenum internalFormat = GL_R8;
-        // GLenum type = GL_UNSIGNED_BYTE;
-
-        // //
-        // // CHANNELS
-        // //
-
-        // switch (image.channels())
-        // {
-        // case 1:
-        //     format = GL_RED;
-        //     break;
-
-        // case 3:
-        //     format = getThis()->d_bgr.getValue() ? GL_BGR : GL_RGB;
-        //     break;
-
-        // case 4:
-        //     format = getThis()->d_bgr.getValue() ? GL_BGRA : GL_RGBA;
-        //     break;
-
-        // default:
-        //     std::cerr << "[TextureRenderingGL] Unsupported channel count: "
-        //               << image.channels() << std::endl;
-        //     return;
-        // }
-
-        // //
-        // // DEPTH / PIXEL TYPE
-        // //
-
-        // switch (image.depth())
-        // {
-        // case 1:
-        //     type = GL_UNSIGNED_BYTE;
-
-        //     if (image.channels() == 1) internalFormat = GL_R8;
-        //     if (image.channels() == 3) internalFormat = GL_RGB8;
-        //     if (image.channels() == 4) internalFormat = GL_RGBA8;
-        //     break;
-
-        // case 4:
-        //     type = GL_FLOAT;
-
-        //     if (image.channels() == 1) internalFormat = GL_R32F;
-        //     if (image.channels() == 3) internalFormat = GL_RGB32F;
-        //     if (image.channels() == 4) internalFormat = GL_RGBA32F;
-        //     break;
-
-        // default:
-        //     std::cerr << "[TextureRenderingGL] Unsupported depth: "
-        //               << image.depth() << std::endl;
-        //     return;
-        // }
-
-        // //
-        // // UPLOAD
-        // //
-
-        // glTexImage2D(
-        //     GL_TEXTURE_2D,
-        //     0,
-        //     internalFormat,
-        //     image.width(),
-        //     image.height(),
-        //     0,
-        //     format,
-        //     type,
-        //     image.data()
-        //     );
-
-        glGenerateMipmap(GL_TEXTURE_2D);
-
-//        glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-        glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);
+        glPixelStorei(GL_UNPACK_ROW_LENGTH, previousUnpackRowLength);
+        glPixelStorei(GL_UNPACK_ALIGNMENT, previousUnpackAlignment);
     }
 
-private:
-    unsigned m_textureImage;
-    unsigned m_width;
-    unsigned m_height;
-    unsigned m_channel;
-    unsigned m_nmodifs;
+    unsigned m_textureImage = 0;
+    unsigned m_width = 0;
+    unsigned m_height = 0;
+    unsigned m_channels = 0;
+    unsigned m_depth = 0;
+    unsigned m_volumeDepth = 0;
+    unsigned m_nmodifs = 0;
+    PixelType m_pixelType = PixelType::Unknown;
+    std::size_t m_rowStride = 0;
+    bool m_bgr = false;
+    bool m_autoNormalize = false;
+    double m_windowMin = 0.0;
+    double m_windowMax = 1.0;
+    std::vector<unsigned char> m_byteStaging;
+    std::vector<std::uint8_t> m_scalarStaging;
 };
 
-}
-
+} // namespace assist::image::utils

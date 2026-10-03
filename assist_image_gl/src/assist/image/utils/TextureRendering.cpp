@@ -5,14 +5,12 @@
 namespace assist::image::utils {
 
 int TextureRenderingClass = core::ObjectFactory::RegisterObject()
-.add<TextureRendering>(R"(* The `TextureRendering` component prepares an input image for rendering by
-     * applying corner positioning, optional channel order (BGR), and vertical flipping.
-     * It outputs a texture-ready image for OpenGL visualization. The task reacts
-     * to modifications in input parameters to update the rendered texture.)"
-);
+.add<TextureRendering>(R"(* Renders a 2D image on the quadrilateral supplied as
+assist::image::CornersData. Scalar float and 16-bit images can be normalized for
+display without modifying the underlying image data; this makes raw simulation
+outputs such as gVirtualXRay energy fluence directly visible.)");
 
 int TextureRenderingGLClass = assist::gl::OpenglFactory::RegisterGL()
 .add<TextureRenderingGL>();
 
-}
-
+} // namespace assist::image::utils

@@ -5,8 +5,9 @@ namespace assist::image {
 
 int ImageInsightClass = core::ObjectFactory::RegisterObject()
 .add<ImageInsight>(R"(* The `ImageInsight` node extracts basic metadata from an input image,
-   * providing its resolution (width, height, depth) and number of channels.
-   * This information can be used downstream for processing or validation
+   * providing its voxel resolution (X=width, Y=height, Z=number of slices) and
+   * channel count. Z is deliberately kept separate from the storage
+   * depth/bytes-per-channel metadata. This information can be used downstream for processing or validation
    * within the task graph.)"
 );
 
