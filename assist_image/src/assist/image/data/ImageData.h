@@ -189,6 +189,27 @@ public:
     }
 
     /**
+     * Allocate an owned packed image while explicitly describing its scalar
+     * type. This is intended for file formats such as DICOM where signed and
+     * unsigned samples can use the same byte depth and therefore cannot be
+     * distinguished by the legacy depth-based inference.
+     */
+    inline void resizeTyped(unsigned w, unsigned h, unsigned c,
+                            PixelType type, unsigned bytesPerChannel,
+                            unsigned volumeDepth = 1)
+    {
+        resize(w, h, c, bytesPerChannel, volumeDepth);
+        m_pixelType = type;
+    }
+
+    template<class T>
+    inline void resizeTyped(unsigned w, unsigned h, unsigned c = 1,
+                            unsigned volumeDepth = 1)
+    {
+        resizeTyped(w, h, c, pixelTypeOf<T>(), sizeof(T), volumeDepth);
+    }
+
+    /**
      * Publish externally owned image memory without copying it.
      *
      * The producer is responsible for keeping ptr valid until it replaces or
