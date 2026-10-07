@@ -23,8 +23,10 @@ find_package(assist_gl REQUIRED)
 add_library(${PROJECT_NAME} SHARED ${SOURCE_FILES} ${HEADER_FILES})
 target_link_libraries(${PROJECT_NAME} assist_image assist_gl)
 
-assist_create_autoload(${PROJECT_NAME}
-    assist_image
-    assist_gl
-)
+assist_create_plugin(${PROJECT_NAME}
+    persistence [[silent]]
+    auto-load [[
+assist_image
+assist_gl
+]])
             
