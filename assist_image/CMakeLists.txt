@@ -13,7 +13,7 @@ file(GLOB_RECURSE HEADER_FILES
         "src/*.inl"
         )
 
-file(GLOB_RECURSE SOURCE_FILES
+file(GLOB_RECURSE SOURCE_FILES CONFIGURE_DEPENDS
         "src/*.cpp"
         )
 
