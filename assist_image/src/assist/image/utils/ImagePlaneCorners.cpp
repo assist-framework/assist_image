@@ -8,12 +8,13 @@
 namespace assist::image::utils {
 
 ImagePlaneCorners::ImagePlaneCorners()
-    : core::TaskInput_OnModification(&p_center, &p_size, &p_orientation)
-    , p_center(_init(Vec3d(0.0, 0.0, 0.0), "center", "World-space image plane center"))
+    : p_center(_init(Vec3d(0.0, 0.0, 0.0), "center", "World-space image plane center"))
     , p_size(_init(Vec2d(1.0, 1.0), "size", "Physical width and height"))
     , p_orientation(_init(Vec4d(0.0, 0.0, 0.0, 1.0), "orientation", "Quaternion xyzw"))
     , d_corners(_init("corners", "Corners in 00, 10, 11, 01 texture order"))
-{}
+{
+    addInputModification({&p_center, &p_size, &p_orientation});
+}
 
 void ImagePlaneCorners::on_modification(core::TaskEvent_Modification*) { execute(); }
 void ImagePlaneCorners::on_validation(core::TaskEvent_TaskValidation*) { execute(); }
