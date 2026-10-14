@@ -29,7 +29,10 @@ public:
     {}
 
     ~TextureRenderingGL() override {
-        if (m_textureImage)
+        // Scene/window teardown may happen after the GLFW context is released.
+        // An empty image never creates a texture, and GL deletion must not be
+        // called without a live current context.
+        if (m_textureImage && glGetString(GL_VERSION))
             glDeleteTextures(1, &m_textureImage);
     }
 
@@ -65,7 +68,10 @@ public:
         const Vector3& p3 = getThis()->d_flipImage.getValue() ? corners.getPX0() : corners.getPXY();
         const Vector3& p4 = getThis()->d_flipImage.getValue() ? corners.getPXY() : corners.getPX0();
 
+        // Render the detector on both sides. The plane is a projection result,
+        // not a one-sided polygon whose winding depends on the camera.
         glDisable(GL_LIGHTING);
+        glDisable(GL_CULL_FACE);
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glEnable(GL_TEXTURE_2D);
