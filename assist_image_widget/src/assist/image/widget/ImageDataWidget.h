@@ -23,13 +23,12 @@ public:
 
     ImageDataWidget(core::Base * d)
     : visual::TBaseWidgetData<T>(d)
-    , m_lastNumberOfModification(-1) {}
+    , m_lastNumberOfModification(-1) {
+        glGenTextures(1, &m_image_texture);
+    }
 
     ~ImageDataWidget() override {
-        // Widgets may be destroyed after their GLFW window/context is gone.
-        // Creation is lazy (see draw), so an unopened/empty image owns no GL ID.
-        if (m_image_texture && glGetString(GL_VERSION))
-            glDeleteTextures(1, &m_image_texture);
+        glDeleteTextures(1,&m_image_texture);
     }
 
     void update_texture(const T * data) {
@@ -150,27 +149,16 @@ public:
             return;
         }
 
-        if (height < 0.0f)
-            height = width / static_cast<float>(data->width()) * data->height();
+        // Zero means auto-sized preview, not a zero-pixel image.
+        if (height <= 0.0f)
+            height = data->width() > 0
+                ? width / static_cast<float>(data->width()) * data->height()
+                : std::max(80.0f, width * 0.6f);
+        height = std::max(1.0f, height);
 
         if (isAllZero(data)) {
             drawEmpty(width, height, "Image is all zero", data->width(), data->height());
             return;
-        }
-
-        // The editor can instantiate image widgets before its OpenGL window
-        // is current. Never allocate or upload GL textures in the constructor,
-        // and do not attempt it for empty/invalid image data.
-        if (!glGetString(GL_VERSION)) {
-            drawEmpty(width, height, "OpenGL context unavailable");
-            return;
-        }
-        if (!m_image_texture) {
-            glGenTextures(1, &m_image_texture);
-            if (!m_image_texture) {
-                drawEmpty(width, height, "Cannot create GL texture");
-                return;
-            }
         }
 
         if(m_lastNumberOfModification != this->m_data->getNbModification()) {
@@ -201,7 +189,7 @@ private:
 
     void drawEmpty(float width, float height, const char* message,
                    unsigned imageWidth = 0, unsigned imageHeight = 0) const {
-        if (height < 0.0f)
+        if (height <= 0.0f)
             height = std::max(80.0f, width * 0.6f);
         height = std::max(height, 60.0f);
 
@@ -247,7 +235,7 @@ private:
     }
 
     long m_lastNumberOfModification;
-    GLuint m_image_texture = 0;
+    GLuint m_image_texture;
     std::vector<unsigned char> m_display_buffer;
 };
 
