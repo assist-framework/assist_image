@@ -57,6 +57,8 @@ public:
         if (image.volumeDepth() != 1 || image.empty())
             return;
 
+        ScopedFixedFunctionState state;
+
         if (isDirty())
             updateTexture();
         if (!m_textureImage)
@@ -100,6 +102,33 @@ public:
     void updateTexture() { updateTextureImpl(); }
 
 private:
+    struct ScopedFixedFunctionState {
+        GLint program = 0;
+        GLint activeTexture = GL_TEXTURE0;
+
+        ScopedFixedFunctionState() {
+            glGetIntegerv(GL_CURRENT_PROGRAM, &program);
+            glGetIntegerv(GL_ACTIVE_TEXTURE, &activeTexture);
+            glPushAttrib(GL_ENABLE_BIT | GL_TEXTURE_BIT | GL_LIGHTING_BIT |
+                         GL_COLOR_BUFFER_BIT | GL_CURRENT_BIT | GL_DEPTH_BUFFER_BIT);
+            glUseProgram(0);
+            GLint textureUnits = 1;
+            glGetIntegerv(GL_MAX_TEXTURE_UNITS, &textureUnits);
+            for (GLint unit = 1; unit < textureUnits; ++unit) {
+                glActiveTexture(GL_TEXTURE0 + unit);
+                glDisable(GL_TEXTURE_2D);
+                glDisable(GL_TEXTURE_CUBE_MAP);
+            }
+            glActiveTexture(GL_TEXTURE0);
+        }
+
+        ~ScopedFixedFunctionState() {
+            glPopAttrib();
+            glUseProgram(static_cast<GLuint>(program));
+            glActiveTexture(static_cast<GLenum>(activeTexture));
+        }
+    };
+
     bool isDirty() const {
         const auto& image = getThis()->d_inputImage.getValue();
         return m_textureImage == 0 ||
