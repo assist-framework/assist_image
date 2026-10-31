@@ -1,8 +1,7 @@
 #pragma once
 
-#include <assist/core/model/Base.h>
+#include <assist/image/utils/VolumeRenderingModel.h>
 #include <assist/core/type/Quat.h>
-#include <assist/image/data/ImageData.h>
 #include <assist/gl/visual/VisualModel.h>
 #include <assist/gl/visual/OpenglFactory.h>
 
@@ -17,63 +16,13 @@
 
 namespace assist::image::utils {
 
-/**
- * Display a scalar volume and/or its orthogonal medical-image cut planes.
- *
- * The image convention is X=width, Y=height, Z=volumeDepth.  World placement
- * is controlled by origin, voxel spacing and Euler rotation.  Cut positions are
- * normalized in [0,1], so 0 and 1 denote the first and last face of the volume.
- */
-class VolumeRendering : public core::AssistNode {
-public:
-    core::DataLinkIn<BaseImageData> d_volume;
-
-    core::Params<Vec3d> p_origin;
-    core::Params<Vec3d> p_spacing;
-    core::Params<Vec3d> p_rotation;
-
-    core::Params<bool> p_showVolume;
-    core::Params<bool> p_showAxial;
-    core::Params<bool> p_showCoronal;
-    core::Params<bool> p_showSagittal;
-
-    core::Params<double> p_axialPosition;
-    core::Params<double> p_coronalPosition;
-    core::Params<double> p_sagittalPosition;
-
-    core::Params<unsigned> p_samples;
-    core::Params<double> p_opacity;
-    core::Params<bool> p_autoNormalize;
-    core::Params<double> p_windowMin;
-    core::Params<double> p_windowMax;
-
-    VolumeRendering()
-        : d_volume(_init("volume", "Volumetric image (X=width, Y=height, Z=volumeDepth)"))
-        , p_origin(_init(Vec3d(0.0, 0.0, 0.0), "origin", "World position of the volume corner at voxel coordinate (0,0,0)"))
-        , p_spacing(_init(Vec3d(1.0, 1.0, 1.0), "spacing", "Voxel spacing along local X, Y and Z"))
-        , p_rotation(_init(Vec3d(0.0, 0.0, 0.0), "rotation", "Euler rotation of the volume local axes in radians"))
-        , p_showVolume(_init(true, "show_volume", "Display alpha-composited volume rendering"))
-        , p_showAxial(_init(false, "show_axial", "Display the axial XY cut plane"))
-        , p_showCoronal(_init(false, "show_coronal", "Display the coronal XZ cut plane"))
-        , p_showSagittal(_init(false, "show_sagittal", "Display the sagittal YZ cut plane"))
-        , p_axialPosition(_init(0.5, "axial_position", "Normalized axial Z position in [0,1]"))
-        , p_coronalPosition(_init(0.5, "coronal_position", "Normalized coronal Y position in [0,1]"))
-        , p_sagittalPosition(_init(0.5, "sagittal_position", "Normalized sagittal X position in [0,1]"))
-        , p_samples(_init(192u, "volume_samples", "Number of compositing planes used for volume rendering"))
-        , p_opacity(_init(0.08, "opacity", "Global opacity multiplier for volume compositing"))
-        , p_autoNormalize(_init(true, "auto_normalize", "Automatically normalize scalar values to the display range"))
-        , p_windowMin(_init(0.0, "window_min", "Scalar display minimum when auto_normalize is false"))
-        , p_windowMax(_init(1.0, "window_max", "Scalar display maximum when auto_normalize is false"))
-    {}
-};
-
 class VolumeRenderingGL : public assist::gl::VisualModel<VolumeRendering> {
 public:
     explicit VolumeRenderingGL(VolumeRendering* model)
         : assist::gl::VisualModel<VolumeRendering>(model) {}
 
     ~VolumeRenderingGL() override {
-        if (m_texture)
+        if (m_texture && glGetString(GL_VERSION))
             glDeleteTextures(1, &m_texture);
     }
 
@@ -97,7 +46,7 @@ public:
         bbox.include(add(add(add(o, x), y), z));
     }
 
-    void draw(gl::VisualFlags*) override
+    void drawTransparent(gl::VisualFlags*) override
     {
         if (!getThis()->d_volume.isConnected())
             return;
@@ -115,6 +64,8 @@ public:
 
         glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_TEXTURE_BIT | GL_DEPTH_BUFFER_BIT | GL_CURRENT_BIT);
         glDisable(GL_LIGHTING);
+        glDisable(GL_DEPTH_TEST);
+        glDepthMask(GL_FALSE);
         glEnable(GL_BLEND);
         glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
         glEnable(GL_TEXTURE_3D);
@@ -124,7 +75,8 @@ public:
         if (getThis()->p_showVolume.getValue())
             drawVolume(o, x, y, z);
 
-        glColor4f(1.f, 1.f, 1.f, 1.f);
+        glColor4f(1.f, 1.f, 1.f,
+                  static_cast<float>(clamp01(getThis()->p_sliceOpacity.getValue())));
         if (getThis()->p_showAxial.getValue())
             drawPlane(2, clamp01(getThis()->p_axialPosition.getValue()), o, x, y, z);
         if (getThis()->p_showCoronal.getValue())
@@ -164,10 +116,13 @@ private:
 
     void volumeAxes(const BaseImageData& volume, Vec3d& origin, Vec3d& x, Vec3d& y, Vec3d& z) const
     {
-        origin = getThis()->p_origin.getValue();
-        const Vec3d spacing = getThis()->p_spacing.getValue();
+        const bool hasTransform = getThis()->d_transform.isConnected();
+        const Vec3d originOffset = getThis()->p_origin.getValue();
+        const Vec3d spacing = hasTransform ? getThis()->d_transform.getValue().getScale() : getThis()->p_spacing.getValue();
         const Vec3d rotation = getThis()->p_rotation.getValue();
-        const Quatd q = Quat::fromEuler(rotation[0], rotation[1], rotation[2]);
+        const Quatd q = hasTransform ? getThis()->d_transform.getValue().getOrientation()
+                                     : Quat::fromEuler(rotation[0], rotation[1], rotation[2]);
+        origin = hasTransform ? add(getThis()->d_transform.getValue().getPos(), originOffset) : originOffset;
 
         x = q.rotate(Vec3d(spacing[0] * static_cast<double>(volume.width()), 0.0, 0.0));
         y = q.rotate(Vec3d(0.0, spacing[1] * static_cast<double>(volume.height()), 0.0));
@@ -354,7 +309,6 @@ private:
             drawPlane(axis, t, o, x, y, z);
         }
 
-        glDepthMask(GL_TRUE);
     }
 
     GLuint m_texture = 0;

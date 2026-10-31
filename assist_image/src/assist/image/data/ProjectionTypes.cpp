@@ -1,8 +1,12 @@
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/model/nodes/DataNode.h>
+#include <assist/image/utils/ProjectiveSceneCamera.h>
 
 namespace assist::image {
+
+int ProjectiveSceneCameraClass = core::ObjectFactory::RegisterObject()
+    .add<utils::ProjectiveSceneCamera>("Calibrated projective camera selectable in the ASSIST OpenGL viewer");
 
 
 int OpenProjectionDataClass = core::ObjectFactory::RegisterData()
@@ -27,4 +31,3 @@ int OpenProjectionDataClass = core::ObjectFactory::RegisterData()
 
 
 }
-

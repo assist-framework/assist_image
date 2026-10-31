@@ -19,6 +19,12 @@ public:
     core::Params<Vec3d> p_center;
     core::Params<Vec2d> p_size;
     core::Params<Vec4d> p_orientation;
+
+    ~ImagePlaneCorners() override {
+        get_modification_policy().delInput(&p_center);
+        get_modification_policy().delInput(&p_size);
+        get_modification_policy().delInput(&p_orientation);
+    }
     core::DataOut<CornersData> d_corners;
 
     ImagePlaneCorners();
