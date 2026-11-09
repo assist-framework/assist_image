@@ -84,6 +84,10 @@ public:
         glColor4f(static_cast<float>(color[0]), static_cast<float>(color[1]),
                   static_cast<float>(color[2]), static_cast<float>(color[3]));
 
+        // transparent pixels write neither colour nor depth
+        glEnable(GL_ALPHA_TEST);
+        glAlphaFunc(GL_GREATER, 0.5f);
+
         glBegin(GL_QUADS);
         glTexCoord2f(0.f, 0.f); glVertex3dv(p1.data());
         glTexCoord2f(0.f, 1.f); glVertex3dv(p2.data());
@@ -91,6 +95,7 @@ public:
         glTexCoord2f(1.f, 0.f); glVertex3dv(p4.data());
         glEnd();
 
+        glDisable(GL_ALPHA_TEST);
         glBindTexture(GL_TEXTURE_2D, 0);
         glDisable(GL_TEXTURE_2D);
         glColor4f(1.f, 1.f, 1.f, 1.f);
@@ -236,24 +241,33 @@ private:
 
         const std::size_t count =
             static_cast<std::size_t>(image.width()) * image.height();
-        m_scalarStaging.resize(count);
+        // Optional RGBA output (L, L, L, alpha): the no-data marker (lowest float) becomes transparent.
+        // RGBA, because the fixed pipeline forces alpha to 1 for RED/RG textures.
+        const bool mask = std::is_floating_point_v<T> && getThis()->d_transparentNoData.getValue();
+        const std::size_t channels = mask ? 4 : 1;
+        m_scalarAlpha = mask;
+        m_scalarStaging.resize(count * channels);
         const double inv = 1.0 / (hi - lo);
 
         for (unsigned y = 0; y < image.height(); ++y) {
             const auto* row = reinterpret_cast<const T*>(
                 base + static_cast<std::size_t>(y) * image.rowStrideBytes());
             auto* dst = m_scalarStaging.data() +
-                        static_cast<std::size_t>(y) * image.width();
+                        static_cast<std::size_t>(y) * image.width() * channels;
             for (unsigned x = 0; x < image.width(); ++x) {
                 const double value = static_cast<double>(row[x]);
+                if (mask)
+                    dst[x * 4 + 3] = (row[x] == std::numeric_limits<T>::lowest()) ? 0 : 255;
                 if constexpr (std::is_floating_point_v<T>) {
                     if (!std::isfinite(value)) {
-                        dst[x] = 0;
+                        dst[x * channels] = 0;
+                        if (mask) dst[x * 4 + 1] = dst[x * 4 + 2] = 0;
                         continue;
                     }
                 }
                 const double normalized = std::clamp((value - lo) * inv, 0.0, 1.0);
-                dst[x] = static_cast<std::uint8_t>(std::lround(normalized * 255.0));
+                dst[x * channels] = static_cast<std::uint8_t>(std::lround(normalized * 255.0));
+                if (mask) dst[x * 4 + 1] = dst[x * 4 + 2] = dst[x * 4];
             }
         }
 
@@ -363,6 +377,7 @@ private:
             // Keep already display-ready scalar buffers on the direct upload
             // path. In particular, X-ray publishes flat-fielded Float32 values
             // in [0,1], so no CPU copy is needed for normal rendering.
+            m_scalarAlpha = false;
             bool needsDisplayConversion = getThis()->d_autoNormalizeScalar.getValue();
             double lo = 0.0;
             double hi = 1.0;
@@ -422,7 +437,7 @@ private:
                     upload = nullptr;
                     break;
                 }
-                internalFormat = GL_R8;
+                internalFormat = m_scalarAlpha ? GL_RGBA8 : GL_R8;
                 type = GL_UNSIGNED_BYTE;
             } else {
                 switch (image.pixelType()) {
@@ -445,7 +460,7 @@ private:
                     // compatibility target used here. Convert only this rare
                     // path; normal X-ray/US Float32 views remain direct.
                     upload = normalizeScalarToByte<double>(image, 0.0, 1.0);
-                    internalFormat = GL_R8;
+                    internalFormat = m_scalarAlpha ? GL_RGBA8 : GL_R8;
                     type = GL_UNSIGNED_BYTE;
                     break;
                 case PixelType::Unknown:
@@ -476,12 +491,12 @@ private:
 
             glTexImage2D(GL_TEXTURE_2D, 0, internalFormat,
                          static_cast<GLsizei>(m_width), static_cast<GLsizei>(m_height), 0,
-                         GL_RED, type, upload);
+                         m_scalarAlpha ? GL_RGBA : GL_RED, type, upload);
 
             glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_R, GL_RED);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_G, GL_RED);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_B, GL_RED);
-            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_A, GL_ONE);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_G, m_scalarAlpha ? GL_GREEN : GL_RED);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_B, m_scalarAlpha ? GL_BLUE : GL_RED);
+            glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_SWIZZLE_A, m_scalarAlpha ? GL_ALPHA : GL_ONE);
         } else if (m_depth == 1 && (m_channels == 3 || m_channels == 4)) {
             // Historical OpenCV/RGB/BGR byte-image path: unchanged.
             const GLenum format = m_channels == 3
@@ -516,6 +531,7 @@ private:
     double m_windowMax = 1.0;
     std::vector<unsigned char> m_byteStaging;
     std::vector<std::uint8_t> m_scalarStaging;
+    bool m_scalarAlpha = false;   // m_scalarStaging holds RGBA pixels (L, L, L, alpha)
 };
 
 } // namespace assist::image::utils
