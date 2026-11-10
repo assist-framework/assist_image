@@ -26,7 +26,7 @@ public:
         , d_autoNormalizeScalar(_init(false, "auto_normalize_scalar", "Normalize scalar images for display"))
         , d_windowMin(_init(0.0, "window_min", "Scalar display minimum"))
         , d_windowMax(_init(1.0, "window_max", "Scalar display maximum"))
-        , d_transparentNoData(_init(false, "transparent_no_data", "Scalar pixels with the lowest float value (no-data marker, e.g. outside the ultrasound sector) are transparent"))
+        , d_transparentNoData(_init(true, "transparent_no_data", "Scalar pixels with the lowest float value (no-data marker, e.g. outside the ultrasound sector) are transparent"))
     {}
 };
 
