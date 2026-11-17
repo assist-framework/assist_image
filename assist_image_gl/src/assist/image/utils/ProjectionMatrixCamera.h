@@ -37,6 +37,14 @@ public:
         d_zFar.add_callback(update);
     }
 
+    ~ProjectionMatrixCamera() override {
+        auto& policy = get_modification_policy();
+        policy.delInput(&d_resolution);
+        policy.delInput(&d_projection);
+        policy.delInput(&d_zNear);
+        policy.delInput(&d_zFar);
+    }
+
     const char* getName() const override { return core::TaskNode::getName(); }
 
     std::string getGlClassName() const override { return "ProjectionMatrixCamera"; }

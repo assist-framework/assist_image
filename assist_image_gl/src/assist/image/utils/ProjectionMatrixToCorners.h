@@ -35,6 +35,13 @@ public:
         addInputModification({&d_depth});
     }
 
+    ~ProjectionMatrixToCorners() override {
+        auto& policy = get_modification_policy();
+        policy.delInput(&d_projectionMatrix);
+        policy.delInput(&d_resolution);
+        policy.delInput(&d_depth);
+    }
+
 protected:
     void on_modification(core::TaskEvent_Modification *) override { execute(); }
     void on_validation(core::TaskEvent_TaskValidation *) override { execute(); }

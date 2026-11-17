@@ -27,6 +27,12 @@ public:
         addInputModification({&d_intrinsicMatrix, &d_extrinsicMatrix});
     }
 
+    ~ProjectionMatrixComposite() override {
+        auto& policy = get_modification_policy();
+        policy.delInput(&d_intrinsicMatrix);
+        policy.delInput(&d_extrinsicMatrix);
+    }
+
 protected:
     void on_modification(core::TaskEvent_Modification *) override { execute(); }
     void on_validation(core::TaskEvent_TaskValidation *) override { execute(); }

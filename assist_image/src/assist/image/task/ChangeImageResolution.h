@@ -27,6 +27,12 @@ public:
         addInputModification({&d_image_in,&d_resolution});
     }
 
+    ~ChangeImageResolution() override {
+        auto& policy = get_modification_policy();
+        policy.delInput(&d_image_in);
+        policy.delInput(&d_resolution);
+    }
+
 protected:
 
     unsigned char getPixelValue(const std::vector<unsigned char>& img,int width,int height,int channels,int depth,int x,int y,int channel,int byteIndex=0) {

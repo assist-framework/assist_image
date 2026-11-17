@@ -1,5 +1,6 @@
 #pragma once
 
+#include <cmath>
 #include <vector>
 #include <assist/core/model/Base.h>
 #include <assist/core/type/Mat.h>
@@ -223,11 +224,11 @@ public:
             T[j] = m_projectionMatrix[j][3];
         }
 
-        if (oneNorm(C) == 0) return Vec3d();
+        const double det = determinant(C);
+        if (!std::isfinite(det) || std::abs(det) <= 1.0e-100) return Vec3d();
 
         Mat3x3d iC;
-        if (!iC.invert(C))
-            std::cerr << "Error non invertible matrix in ProjectionMatrixData::get3DFrom2DPosition" << std::endl;
+        if (!iC.invert(C)) return Vec3d();
 
         Vec3d camera_pos = -iC * T;
 
