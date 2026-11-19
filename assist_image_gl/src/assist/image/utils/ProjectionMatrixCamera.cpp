@@ -1,5 +1,6 @@
 #include <assist/image/utils/ProjectionMatrixCamera.h>
 #include <assist/image/utils/ProjectiveSceneCamera.h>
+#include <assist/image/utils/PoseCameraGL.h>
 #include <assist/core/ObjectFactory.h>
 #include <assist/gl/visual/OpenglFactory.h>
 
@@ -42,6 +43,9 @@ private:
 
 int ProjectiveSceneCameraGLClass = assist::gl::OpenglFactory::RegisterGL()
     .add<ProjectiveSceneCameraGL>();
+
+int PoseCameraGLClass = assist::gl::OpenglFactory::RegisterGL()
+    .add<PoseCameraGL>();
 
 int ProjectionMatrixCameraClass = core::ObjectFactory::RegisterObject()
 .add<ProjectionMatrixCamera>(R"(* The `ProjectionMatrixCamera` component creates a camera that uses an input
