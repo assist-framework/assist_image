@@ -17,6 +17,7 @@ public:
     core::Params<double> d_windowMin;
     core::Params<double> d_windowMax;
     core::Params<bool> d_transparentNoData;
+    core::Params<std::string> d_category;
 
     TextureRendering()
         : d_inputImage(_init("inputImage", "2D image to render"))
@@ -27,6 +28,7 @@ public:
         , d_windowMin(_init(0.0, "window_min", "Scalar display minimum"))
         , d_windowMax(_init(1.0, "window_max", "Scalar display maximum"))
         , d_transparentNoData(_init(true, "transparent_no_data", "Scalar pixels with the lowest float value (no-data marker, e.g. outside the ultrasound sector) are transparent"))
+        , d_category(_init(std::string{}, "category", "Default OpenGL visibility category for this image plane"))
     {}
 };
 

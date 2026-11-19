@@ -28,6 +28,11 @@ public:
         , d_drawcolor(_init(Vec4d(1.0, 1.0, 1.0, 1.0), "drawcolor", "Texture modulation color and opacity"))
     {}
 
+    std::string getDisplayCategory() const override {
+        const auto& viewCategory = d_category.getValue();
+        return viewCategory.empty() ? getThis()->d_category.getValue() : viewCategory;
+    }
+
     ~TextureRenderingGL() override {
         // Scene/window teardown may happen after the GLFW context is released.
         // An empty image never creates a texture, and GL deletion must not be
