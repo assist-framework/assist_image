@@ -34,7 +34,13 @@ public:
         addRequirementsDataValid({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
         addInputModification({&d_pointsA,&d_pointsB,&d_cameraAProjection,&d_cameraBProjection});
 
-        p_iterations.add_callback([this](){ doDetection(); });
+        // Parameters are restored before AST links are connected.  Running the
+        // detector from that intermediate state dereferences the still-null
+        // point/projection links.  Once the task is valid this keeps the exact
+        // historical behaviour for interactive parameter changes.
+        p_iterations.add_callback([this](){
+            if (isTaskValid()) doDetection();
+        });
     }
 
 protected:
