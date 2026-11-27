@@ -4,9 +4,7 @@
 #include <assist/core/model/nodes/SimpleTaskNode.h>
 #include <assist/image/data/ProjectionTypes.h>
 #include <assist/image/data/ImageData.h>
-#include <GL/glew.h>
-#include <GL/gl.h>
-#include <GL/glu.h>
+#include <assist/gl/OpenGL.h>
 #include <assist/core/helper/Scheduler.h>
 #include <assist/gl/visual/OpenglFactory.h>
 #include <assist/core/model/Context.h>
