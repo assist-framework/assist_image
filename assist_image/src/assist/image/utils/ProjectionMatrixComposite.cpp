@@ -1,5 +1,4 @@
 #include <assist/image/utils/ProjectionMatrixComposite.h>
-#include <assist/core/ObjectFactory.h>
 
 namespace assist::image::utils {
 

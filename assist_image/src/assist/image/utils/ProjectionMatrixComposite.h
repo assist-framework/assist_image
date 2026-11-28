@@ -1,7 +1,6 @@
 #pragma once
 
 #include <assist/image/data/ProjectionTypes.h>
-#include <assist/image/data/ImageData.h>
 #include <assist/core/type/RangeData.h>
 #include <assist/core/ObjectFactory.h>
 #include <assist/core/model/nodes/SimpleTaskNode.h>
