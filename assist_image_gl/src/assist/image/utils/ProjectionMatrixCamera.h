@@ -59,6 +59,11 @@ protected:
     }
 
     void updateOpenGLMatrices() {
+        // Scene attributes are loaded before input links. In particular, changing
+        // drawzNear/drawzFar invokes their callbacks while neither input exists.
+        if (!d_projection.isConnected() || !d_resolution.isConnected()) return;
+        const auto& resolution = d_resolution.getValue();
+        if (resolution[0] == 0 || resolution[1] == 0) return;
         decompose(d_projection.getValue());
     }
 
