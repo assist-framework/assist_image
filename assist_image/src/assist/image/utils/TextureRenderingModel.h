@@ -18,6 +18,7 @@ public:
     core::Params<double> d_windowMax;
     core::Params<bool> d_transparentNoData;
     core::Params<std::string> d_category;
+    core::Params<Vec4d> d_drawcolor;
 
     TextureRendering()
         : d_inputImage(_init("inputImage", "2D image to render"))
@@ -29,6 +30,7 @@ public:
         , d_windowMax(_init(1.0, "window_max", "Scalar display maximum"))
         , d_transparentNoData(_init(true, "transparent_no_data", "Scalar pixels with the lowest float value (no-data marker, e.g. outside the ultrasound sector) are transparent"))
         , d_category(_init(std::string{}, "category", "Default OpenGL visibility category for this image plane"))
+        , d_drawcolor(_init(Vec4d(1.0, 1.0, 1.0, 1.0), "drawcolor", "Texture modulation color and opacity"))
     {}
 };
 

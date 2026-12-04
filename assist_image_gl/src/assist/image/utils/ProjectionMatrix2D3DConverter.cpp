@@ -9,4 +9,8 @@ int ProjectionMatrix2D3DConverterClass = core::ObjectFactory::RegisterObject()
      * image resolution, or corner data to update the 3D coordinates dynamically.)"
 );
 
+int ProjectionMatrix2D3DConverterVec2dClass = core::ObjectFactory::RegisterObject()
+    .add<ProjectionMatrix2D3DConverterVec2d>(
+        "Place subpixel camera coordinates on a world-space image plane without rounding");
+
 }

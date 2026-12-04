@@ -86,8 +86,9 @@ public:
         glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_MODULATE);
 
         const auto color = d_drawcolor.getValue();
-        glColor4f(static_cast<float>(color[0]), static_cast<float>(color[1]),
-                  static_cast<float>(color[2]), static_cast<float>(color[3]));
+        const auto sceneColor = getThis()->d_drawcolor.getValue();
+        glColor4f(static_cast<float>(color[0] * sceneColor[0]), static_cast<float>(color[1] * sceneColor[1]),
+                  static_cast<float>(color[2] * sceneColor[2]), static_cast<float>(color[3] * sceneColor[3]));
 
         // transparent pixels write neither colour nor depth
         glEnable(GL_ALPHA_TEST);
